@@ -692,9 +692,6 @@
   "icu:SafetyNumberViewer__KeyTransparency__popup--unavailable__body": {
     "messageformat": "Signal सिर्फ़ ऐसे चैट में एनक्रिप्शन को ऑटोमैटिक तरीके से वेरिफ़ाई कर सकता है जहां आप फ़ोन नंबर के ज़रिए किसी से कनेक्ट हुए हों। अगर किसी यूज़रनेम या कॉमन ग्रुप के ज़रिए चैट शुरू हुई हो, तो पिछली स्क्रीन पर दिख रहे नंबरों की तुलना करके या उनके डिवाइस पर मौजूद कोड को स्कैन करके एंड-टू-एंड एनक्रिप्शन वेरिफ़ाई करें।"
   },
-  "icu:SafetyNumberViewer__KeyTransparency__popup__okay": {
-    "messageformat": "ठीक है"
-  },
   "icu:SafetyNumberNotReady__body": {
     "messageformat": "चैट करने पर इस व्यक्ति के साथ आपका सेफ़्टी नंबर बन जाएगा।"
   },
@@ -721,9 +718,6 @@
   },
   "icu:KeyTransparencyOnboardingDialog__Title": {
     "messageformat": "Signal अब एनक्रिप्शन को ऑटोमैटिक तरीके से वेरिफ़ाई कर सकता है"
-  },
-  "icu:KeyTransparencyOnboardingDialog__Description": {
-    "messageformat": "जिन कॉन्टैक्ट से आप फ़ोन नंबर के ज़रिए कनेक्ट हैं, उनके लिए 'की ट्रांसपेरेंसी' प्रोसेस के ज़रिए Signal अपने-आप यह पुष्टि कर लेता है कि कनेक्शन सिक्योर है या नहीं। अतिरिक्त सुरक्षा के लिए, आपके पास भी QR कोड या सेफ़्टी नंबर के ज़रिए कनेक्शन को वेरिफ़ाई करने का विकल्प मौजूद है।"
   },
   "icu:KeyTransparencyOnboardingDialog__Description-v2": {
     "messageformat": "<paragraph>जिन कॉन्टैक्ट से आप फ़ोन नंबर के ज़रिए कनेक्ट हैं, उनके लिए 'की ट्रांसपेरेंसी' प्रोसेस के ज़रिए Signal अपने-आप यह पुष्टि कर लेता है कि कनेक्शन सिक्योर है या नहीं।</paragraph><paragraph>अतिरिक्त सुरक्षा के लिए, आपके पास भी QR कोड या सेफ़्टी नंबर के ज़रिए कनेक्शन को वेरिफ़ाई करने का विकल्प मौजूद है।</paragraph>"
@@ -808,6 +802,18 @@
   },
   "icu:Toast--ChatFolderCreated": {
     "messageformat": "{chatFolderName} फ़ोल्डर जोड़ा गया"
+  },
+  "icu:Toast--LinkedDeviceAdded": {
+    "messageformat": "नया डिवाइस \"{name}\" लिंक हो गया"
+  },
+  "icu:Toast--LinkedDeviceRemoved": {
+    "messageformat": "\"{name}\" को अनलिंक किया गया"
+  },
+  "icu:Toast--LinkedDeviceNameUpdated": {
+    "messageformat": "डिवाइस का नाम अपडेट किया गया"
+  },
+  "icu:Toast--LinkedDeviceSyncComplete": {
+    "messageformat": "मैसेज सिंक हो गया"
   },
   "icu:cannotSelectPhotosAndVideosAlongWithFiles": {
     "messageformat": "फ़ाइलों के साथ फ़ोटो और वीडियो नहीं चुने जा सकते।"
@@ -977,24 +983,6 @@
   "icu:sendMessageToContact": {
     "messageformat": "मैसेज भेजें"
   },
-  "icu:home": {
-    "messageformat": "घर"
-  },
-  "icu:work": {
-    "messageformat": "ऑफ़िस"
-  },
-  "icu:mobile": {
-    "messageformat": "मोबाइल"
-  },
-  "icu:email": {
-    "messageformat": "ई-मेल"
-  },
-  "icu:phone": {
-    "messageformat": "फ़ोन"
-  },
-  "icu:address": {
-    "messageformat": "पता"
-  },
   "icu:poBox": {
     "messageformat": "PO बॉक्स"
   },
@@ -1051,6 +1039,9 @@
   },
   "icu:videoCallingPermissionNeeded": {
     "messageformat": "वीडियो कॉल करने के लिए, Signal डेस्कटॉप को कैमरे का ऐक्सेस दें।"
+  },
+  "icu:cameraPermissionNeeded": {
+    "messageformat": "Signal डेस्कटॉप को अपने कैमरे का ऐक्सेस दें।"
   },
   "icu:allowAccess": {
     "messageformat": "ऐक्सेस दें"
@@ -1405,9 +1396,6 @@
   },
   "icu:PinMessageDisappearingMessagesWarningDialog__Description": {
     "messageformat": "टाइमर पूरा होने पर गायब होने वाले मैसेज अनपिन हो जाएंगे और मैसेज चैट से हट जाएगा।"
-  },
-  "icu:PinMessageDisappearingMessagesWarningDialog__Okay": {
-    "messageformat": "ठीक है"
   },
   "icu:PinnedMessagesBar__AccessibilityLabel": {
     "messageformat": "{pinsCount, plural, one {पिन किया गया मैसेज} other {पिन किए गए मैसेज}}"
@@ -2351,6 +2339,24 @@
   "icu:notificationPollVoteMessage": {
     "messageformat": "{sender} ने इस पोल में वोट दिया है: \"{pollQuestion}\""
   },
+  "icu:notification--YouLinkedDevice--title": {
+    "messageformat": "आपने नया डिवाइस लिंक किया है"
+  },
+  "icu:notification--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}. Click to view."
+  },
+  "icu:megaphone--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}"
+  },
+  "icu:notification--YouLinkedDevice--view-button": {
+    "messageformat": "डिवाइस देखें"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--title": {
+    "messageformat": "डिवाइस अनलिंक हो गया"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--description": {
+    "messageformat": "The device that was linked on {day} at {time} is no longer linked."
+  },
   "icu:sendFailed": {
     "messageformat": "भेजा नहीं जा सका"
   },
@@ -2509,6 +2515,9 @@
   },
   "icu:ConversationDetails__GroupTerminatedBanner": {
     "messageformat": "यह ग्रुप बंद हो गया है"
+  },
+  "icu:ConversationDetails__NoLongerMemberBanner": {
+    "messageformat": "अब आप इस ग्रुप के मेंबर नहीं हैं"
   },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "सेफ़्टी नंबर देखें"
@@ -2903,6 +2912,15 @@
   "icu:stickers--StickerManager--ReceivedPacksDescription": {
     "messageformat": "आपको जब भी किसी से कोई स्टिकर मिलेगा, तो स्टिकर पैक यहां दिखाई देगा।"
   },
+  "icu:stickers--StickerManager--HiddenPacks": {
+    "messageformat": "हाइड किए हुए स्टिकर पैक"
+  },
+  "icu:stickers--StickerManager--ShowHiddenPacks": {
+    "messageformat": "हाइड किए हुए स्टिकर पैक दिखाएं"
+  },
+  "icu:stickers--StickerManager--HideHiddenPacks": {
+    "messageformat": "हाइड किए हुए स्टिकर पैक न दिखाएं"
+  },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "इंस्टॉल करें"
   },
@@ -2915,17 +2933,44 @@
   "icu:stickers--StickerManager--UninstallWarning": {
     "messageformat": "अगर आपके पास मूल मैसेज नहीं है, तो आपके पास इस स्टिकर पैक को दोबारा इंस्टॉल करने का विकल्प नहीं होगा।"
   },
+  "icu:stickers--StickerManager--UninstallWarning--Title": {
+    "messageformat": "स्टिकर पैक हटाना है?"
+  },
+  "icu:stickers--StickerManager--UninstallWarning--Body": {
+    "messageformat": "इससे स्टिकर पैक हट जाएगा। फिर इन्हें बिना लिंक या स्टिकर मैसेज के दोबारा जोड़ना मुमकिन नहीं होगा।"
+  },
+  "icu:stickers--StickerManager--UninstallWarning--Remove": {
+    "messageformat": "हटाएं"
+  },
   "icu:stickers--StickerManagerHeader--All": {
     "messageformat": "सभी"
   },
   "icu:stickers--StickerManagerHeader--MyStickers": {
     "messageformat": "मेरे स्टिकर"
   },
+  "icu:stickers--StickerManagerHidePackDialog--Title": {
+    "messageformat": "स्टिकर पैक छिपाना है?"
+  },
+  "icu:stickers--StickerManagerHidePackDialog--Body": {
+    "messageformat": "इससे स्टिकर पैक हट जाएगा। फिर इन्हें बिना लिंक या स्टिकर मैसेज के दोबारा जोड़ना मुमकिन नहीं होगा।"
+  },
+  "icu:stickers--StickerManagerHidePackDialog--Body-2": {
+    "messageformat": "ऐसा करने से यह स्टिकर पैक आपकी पैक सूची में दिखाई देना बंद हो जाएगा।"
+  },
+  "icu:stickers--StickerManagerHidePackDialog--Hide": {
+    "messageformat": "छिपाएं"
+  },
   "icu:stickers--StickerManagerPackContextMenu--Add": {
     "messageformat": "जोड़ें"
   },
   "icu:stickers--StickerManagerPackContextMenu--Remove": {
     "messageformat": "हटाएं"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Hide": {
+    "messageformat": "छिपाएं"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Unhide": {
+    "messageformat": "अनहाइड करें"
   },
   "icu:stickers--StickerManagerPackDragHandle--Label": {
     "messageformat": "स्टिकर पैक का क्रम बदलने के लिए खींचें"
@@ -2984,8 +3029,20 @@
   "icu:stickers--Toast--StickerFavoriteRemoved": {
     "messageformat": "स्टिकर को 'पसंदीदा' से हटाया गया"
   },
+  "icu:stickers--Toast--StickerFavoritesHint": {
+    "messageformat": "किसी स्टिकर को 'पसंदीदा' में जोड़ने के लिए उस पर राइट क्लिक करें"
+  },
   "icu:stickers--Toast--StickerFavoritesTooMany": {
     "messageformat": "{count, plural, one {'पसंदीदा' में सिर्फ़ {count,number} स्टिकर ही जोड़ा जा सकता है} other {'पसंदीदा' में सिर्फ़ {count,number} स्टिकर ही जोड़े जा सकते हैं}}"
+  },
+  "icu:stickers--Toast--StickerPackHidden": {
+    "messageformat": "स्टिकर पैक छिपा हुआ है"
+  },
+  "icu:stickers--Toast--StickerPackHidden--Undo": {
+    "messageformat": "पहले जैसा करें"
+  },
+  "icu:stickers--Toast--StickerPackUnhidden": {
+    "messageformat": "स्टिकर पैक अनहाइड किया"
   },
   "icu:stickers--ViewPack": {
     "messageformat": "पैक देखें"
@@ -3211,18 +3268,6 @@
   },
   "icu:FunButton__Label--StickerPicker": {
     "messageformat": "कोई स्टिकर जोड़ें"
-  },
-  "icu:FunPicker__Label--StickerReply": {
-    "messageformat": "जवाब दें"
-  },
-  "icu:FunPicker__Label--SendStickerReply": {
-    "messageformat": "भेजें"
-  },
-  "icu:FunPicker__Label--CancelStickerReply": {
-    "messageformat": "कैंसिल करें"
-  },
-  "icu:FunPicker__Label--Sticker": {
-    "messageformat": "स्टिकर"
   },
   "icu:confirmation-dialog--Cancel": {
     "messageformat": "रद्द करें"
@@ -3458,6 +3503,9 @@
   "icu:FormatMenu--guide--spoiler": {
     "messageformat": "स्पॉइलर"
   },
+  "icu:FormatMenu__ToolbarLabel": {
+    "messageformat": "टेक्स्ट फ़ॉर्मैटिंग"
+  },
   "icu:Keyboard--scroll-to-top": {
     "messageformat": "लिस्ट में सबसे ऊपर तक स्क्रॉल करें"
   },
@@ -3538,6 +3586,9 @@
   },
   "icu:ReactionsViewer--all": {
     "messageformat": "सभी"
+  },
+  "icu:ReactionViewer__Label": {
+    "messageformat": "रिएक्शन"
   },
   "icu:SafetyTipsModal__Title-v2": {
     "messageformat": "सुरक्षा से जुड़े सुझाव"
@@ -3974,9 +4025,6 @@
   "icu:CallControls__MenuItemRaiseHand--lower": {
     "messageformat": "हाथ नीचे करें"
   },
-  "icu:callingDeviceSelection__settings": {
-    "messageformat": "सेटिंग"
-  },
   "icu:callingDeviceSelection__settings-v2": {
     "messageformat": "कॉल सेटिंग"
   },
@@ -4006,6 +4054,9 @@
   },
   "icu:calling__pip--off": {
     "messageformat": "कॉल को पूरी स्क्रीन पर देखें"
+  },
+  "icu:CallingPip__RegionLabel": {
+    "messageformat": "{conversationTitle} के साथ कॉल"
   },
   "icu:calling__preview--maximize": {
     "messageformat": "प्रीव्यू बड़ा करें"
@@ -4081,9 +4132,6 @@
   },
   "icu:callingDeviceSelection__select--no-device": {
     "messageformat": "कोई डिवाइस उपलब्ध नहीं हैं"
-  },
-  "icu:callingDeviceSelection__select--default": {
-    "messageformat": "डिफ़ॉल्ट"
   },
   "icu:callingDeviceSelection__select--default-nonwin": {
     "messageformat": "डिफ़ॉल्ट: {deviceName}"
@@ -4162,9 +4210,6 @@
   },
   "icu:DebugLogErrorModal__SubmitDebugLog__Cancel": {
     "messageformat": "नहीं, रहने दें"
-  },
-  "icu:Confirmation--confirm": {
-    "messageformat": "ठीक है"
   },
   "icu:MessageMaxEditsModal__Title": {
     "messageformat": "मैसेज एडिट नहीं हो सकता"
@@ -4454,17 +4499,26 @@
   "icu:GroupV2--member-remove--other--other": {
     "messageformat": "{adminName} ने {memberName} को हटा दिया है।"
   },
+  "icu:GroupV2--member-super-remove--other--other": {
+    "messageformat": "{adminName} ने {memberName} को हटा दिया है और उनके डिवाइस से ग्रुप मैसेज डिलीट कर दिए हैं।"
+  },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "{memberName} ने ग्रुप छोड़ दिया है।"
   },
   "icu:GroupV2--member-remove--other--you": {
     "messageformat": "आपने {memberName} को हटा दिया है।"
   },
+  "icu:GroupV2--member-remove-super--other--you": {
+    "messageformat": "आपने {memberName} को हटा दिया है और उनके डिवाइस से ग्रुप मैसेज डिलीट कर दिए हैं।"
+  },
   "icu:GroupV2--member-remove--other--unknown": {
     "messageformat": "किसी सदस्य ने {memberName} को हटा दिया है।"
   },
   "icu:GroupV2--member-remove--you--other": {
     "messageformat": "{adminName} ने आपको हटा दिया है।"
+  },
+  "icu:GroupV2--member-remove-super--you--other": {
+    "messageformat": "{adminName} ने आपको हटा दिया है और आपके डिवाइस से ग्रुप मैसेज डिलीट कर दिए हैं।"
   },
   "icu:GroupV2--member-remove--you--you": {
     "messageformat": "आपने ग्रुप छोड़ दिया है।"
@@ -4703,8 +4757,14 @@
   "icu:GroupV2--terminated--you": {
     "messageformat": "आपने यह ग्रुप बंद कर दिया है"
   },
+  "icu:GroupV2--terminated-super--you": {
+    "messageformat": "आपने ग्रुप बंद कर दिया है और ग्रुप मैसेज डिलीट कर दिए हैं।"
+  },
   "icu:GroupV2--terminated--other": {
     "messageformat": "{memberName} ने यह ग्रुप बंद कर दिया है"
+  },
+  "icu:GroupV2--terminated-super--other": {
+    "messageformat": "{memberName} ने ग्रुप बंद कर दिया है और ग्रुप मैसेज डिलीट कर दिए हैं।"
   },
   "icu:GroupV2--terminated--unknown": {
     "messageformat": "यह ग्रुप बंद हो गया है"
@@ -4718,23 +4778,14 @@
   "icu:GroupV1--Migration--learn-more": {
     "messageformat": "और जानें"
   },
-  "icu:GroupV1--Migration--migrate": {
-    "messageformat": "अपग्रेड करें"
-  },
   "icu:GroupV1--Migration--info--title": {
     "messageformat": "नए ग्रुप क्या हैं?"
-  },
-  "icu:GroupV1--Migration--migrate--title": {
-    "messageformat": "नए ग्रुप में अपग्रेड करें"
   },
   "icu:GroupV1--Migration--info--summary": {
     "messageformat": "नए ग्रुप में @mentions और ग्रुप ऐडमिन जैसी कई सुविधाएं मौजूद हैं। यही नहीं, भविष्य में इनमें और भी फ़ीचर जोड़े जाएंगे।"
   },
   "icu:GroupV1--Migration--info--keep-history": {
     "messageformat": "अपग्रेड करने के बाद भी आपके पुराने मैसेज और मीडिया सुरक्षित हैं।"
-  },
-  "icu:GroupV1--Migration--migrate--keep-history": {
-    "messageformat": "अपग्रेड करने के बाद भी आपके पुराने मैसेज और मीडिया सुरक्षित रहेंगे।"
   },
   "icu:GroupV1--Migration--info--invited--you": {
     "messageformat": "इस ग्रुप में वापस आने के लिए आपको नया इनवाइट स्वीकार करना पड़ेगा। इनवाइट स्वीकार करने तक आपको ग्रुप के मैसेज नहीं मिलेंगे।"
@@ -4747,15 +4798,6 @@
   },
   "icu:GroupV1--Migration--info--invited--count": {
     "messageformat": "{count, plural, one {ग्रुप में दोबारा शामिल होने के लिए {count,number} सदस्य को इनवाइट स्वीकार करना होगा। स्वीकार किए जाने तक उसे ग्रुप के मैसेज नहीं मिलेंगे।} other {ग्रुप में दोबारा शामिल होने के लिए {count,number} सदस्यों को इनवाइट स्वीकार करना होगा। स्वीकार किए जाने तक उन्हें ग्रुप के मैसेज नहीं मिलेंगे।}}"
-  },
-  "icu:GroupV1--Migration--info--removed--before--many": {
-    "messageformat": "ये सदस्य नए ग्रुप में शामिल नहीं हो सकते, इसलिए इन्हें ग्रुप से हटाया जा रहा है:"
-  },
-  "icu:GroupV1--Migration--info--removed--before--one": {
-    "messageformat": "यह सदस्य नए ग्रुप में शामिल नहीं हो सकता, इसलिए इन्हें ग्रुप से हटाया जा रहा है:"
-  },
-  "icu:GroupV1--Migration--info--removed--before--count": {
-    "messageformat": "{count, plural, one {{count,number} सदस्य के पास नए ग्रुप से जुड़ने की सुविधा नहीं है, इसलिए उसे इस ग्रुप से हटा दिया जाएगा।} other {{count,number} सदस्यों के पास नए ग्रुप से जुड़ने की सुविधा नहीं है, इसलिए उसे इस ग्रुप से हटा दिया जाएगा।}}"
   },
   "icu:GroupV1--Migration--info--removed--after--many": {
     "messageformat": "ये सदस्य नए ग्रुप में शामिल नहीं हो सकते, इसलिए इन्हें ग्रुप से हटाया गया:"
@@ -4865,6 +4907,9 @@
   "icu:BackupMediaDownloadProgress__title-paused": {
     "messageformat": "सिंक की प्रक्रिया रुक गई"
   },
+  "icu:BackupMediaDownloadProgress__title-paused-for-call": {
+    "messageformat": "कॉल के दौरान सिंक रुक गया"
+  },
   "icu:BackupMediaDownloadProgress__title-idle": {
     "messageformat": "{totalSize} में से {currentSize} को रीस्टोर किया गया"
   },
@@ -4909,6 +4954,9 @@
   },
   "icu:BackupMediaDownloadProgressSettings__paused--description": {
     "messageformat": "सिंक जारी रखने के लिए ''{resumeButtonText}' पर क्लिक करें"
+  },
+  "icu:BackupMediaDownloadProgressSettings__paused-for-call--description": {
+    "messageformat": "आपकी कॉल के बाद सिंक होना फिर से शुरू हो जाएगा"
   },
   "icu:BackupMediaDownloadProgressSettings__button-resume": {
     "messageformat": "फिर से शुरू करें"
@@ -5038,6 +5086,9 @@
   },
   "icu:CompositionArea--group-terminated": {
     "messageformat": "मैसेज भेज पाना संभव नहीं है, क्योंकि यह ग्रुप बंद हो गया है।"
+  },
+  "icu:CompositionArea--group-no-longer-member": {
+    "messageformat": "अब आप इस ग्रुप में मेंबर नहीं हैं, इसलिए आपके पास मैसेज भेजने का विकल्प मौजूद नहीं है।"
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "व्यू वन्स"
@@ -5241,13 +5292,31 @@
     "messageformat": "छोड़ें"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-title": {
-    "messageformat": "\"{groupName}\" ग्रुप बंद करना है?"
+    "messageformat": "“{groupName}” ग्रुप बंद करना है?"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-content": {
-    "messageformat": "इसके बाद, मेंबर के पास इस ग्रुप में मैसेज भेजने या पाने की सुविधा मौजूद नहीं रहेगी। उन्हें यह नोटिफ़िकेशन मिल जाएगा कि आपने यह ग्रुप बंद कर दिया है। हालांकि, इसके बावजूद वे पुराने मैसेज देख पाएंगे।"
+    "messageformat": "इसके बाद, मेंबर के पास इस ग्रुप में मैसेज भेजने या पाने की सुविधा मौजूद नहीं रहेगी। उन्हें सूचित किया जाएगा कि आपने ग्रुप बंद कर दिया है।"
   },
   "icu:ConversationDetailsActions--terminate-group-modal-confirm": {
     "messageformat": "ग्रुप बंद करें"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete": {
+    "messageformat": "ग्रुप बंद करें और मैसेज डिलीट करें"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete-title": {
+    "messageformat": "क्या “{groupName}” को बंद करना है और सभी के लिए ग्रुप मैसेज डिलीट करने हैं?"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
+    "messageformat": "इससे ग्रुप के मैसेज, कॉल लॉग, स्टोरी, और सभी मेंबर की मेंबर लिस्ट डिलीट हो जाएगी। ग्रुप का नाम और ग्रुप किसने बंद किया, यह जानकारी बनी रहेगी।"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
+    "messageformat": "कुछ मेंबर मैसेज डिलीट नहीं कर सकते"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-content": {
+    "messageformat": "कुछ ग्रुप मेंबर के लिए मैसेज डिलीट करने की सुविधा उपलब्ध नहीं है। क्या बाकी सबके लिए मैसेज डिलीट करने हैं?"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-delete": {
+    "messageformat": "मैसेज डिलीट कर दें"
   },
   "icu:ConversationDetailsActions--confirm-terminate-group-confirm-modal-content": {
     "messageformat": "इससे यह ग्रुप हमेशा के लिए बंद हो जाएगा। क्या आपको अब भी इसे बंद करना है?"
@@ -5628,9 +5697,6 @@
   "icu:DeleteAttachmentModal__Delete": {
     "messageformat": "डिलीट करें"
   },
-  "icu:DeleteAttachmentModal__Cancel": {
-    "messageformat": "कैंसिल करें"
-  },
   "icu:SelectModeActions__toast--TooManyMessagesToForward": {
     "messageformat": "सिर्फ़ 30 मैसेज फ़ॉरवर्ड किए जा सकते हैं"
   },
@@ -5779,13 +5845,34 @@
     "messageformat": "इन्होंने हाल ही में अपना प्रोफ़ाइल नेम {oldName} से बदलकर {newName} किया है"
   },
   "icu:RemoveGroupMemberConfirmation__remove-button": {
-    "messageformat": "ग्रुप से हटाएं"
+    "messageformat": "हटाएं"
+  },
+  "icu:RemoveGroupMemberConfirmation__remove-and-delete-data-button": {
+    "messageformat": "हटाएं और मैसेज डिलीट करें"
+  },
+  "icu:RemoveGroupMemberConfirmation__super-remove-not-supported-text": {
+    "messageformat": "इस यूज़र के लिए मैसेज डिलीट करने की सुविधा उपलब्ध नहीं है।"
   },
   "icu:RemoveGroupMemberConfirmation__description": {
     "messageformat": "\"{name}\" को ग्रुप से हटाना है?"
   },
   "icu:RemoveGroupMemberConfirmation__description__with-link": {
     "messageformat": "\"{name}\" को ग्रुप से हटाना है? वे ग्रुप लिंक की मदद से फिर से जॉइन नहीं कर पाएंगे।"
+  },
+  "icu:RemoveGroupMemberConfirmation__title": {
+    "messageformat": "''{name}' को ग्रुप से हटाना है?"
+  },
+  "icu:RemoveGroupMemberConfirmation__title--super-remove": {
+    "messageformat": "क्या “{name}” को हटाना है और उनके डिवाइस से ग्रुप मैसेज डिलीट करने हैं?"
+  },
+  "icu:RemoveGroupMemberConfirmation__description-2": {
+    "messageformat": "उन्हें पता चल जाएगा कि आपने उन्हें ग्रुप से हटा दिया है।"
+  },
+  "icu:RemoveGroupMemberConfirmation__description--with-link": {
+    "messageformat": "उन्हें पता चल जाएगा कि आपने उन्हें ग्रुप से हटा दिया है। वे ग्रुप लिंक के ज़रिए फिर से जॉइन नहीं कर पाएंगे।"
+  },
+  "icu:RemoveGroupMemberConfirmation__description--super-remove": {
+    "messageformat": "ध्यान दें कि उनके डिवाइस पर “{groupName}” वाले सभी मैसेज, कॉल लॉग, स्टोरी और मेंबर लिस्ट को डिलीट कर दिया जाएगा। ग्रुप का नाम और उन्हें किसने हटाया, यह जानकारी बनी रहेगी।"
   },
   "icu:CaptchaDialog__title": {
     "messageformat": "मैसेज भेजने के लिए वेरिफ़ाई करें"
@@ -6274,6 +6361,9 @@
   "icu:Preferences__button--account": {
     "messageformat": "अकाउंट"
   },
+  "icu:Preferences__button--linked-devices": {
+    "messageformat": "लिंक किए गए डिवाइस"
+  },
   "icu:Preferences__button--general": {
     "messageformat": "सामान्य"
   },
@@ -6342,6 +6432,198 @@
   },
   "icu:Preferences--system": {
     "messageformat": "सिस्टम"
+  },
+  "icu:LinkDevice--OSPrompt--Mac": {
+    "messageformat": "नया डिवाइस लिंक करें"
+  },
+  "icu:LinkDevice--OSPrompt--Windows": {
+    "messageformat": "नया डिवाइस लिंक करने के लिए अपनी पहचान वेरिफ़ाई करें।"
+  },
+  "icu:LinkDevice--OSPrompt--description--Linux": {
+    "messageformat": "डिवाइस लिंक करें"
+  },
+  "icu:LinkDevice--OSPrompt--message--Linux": {
+    "messageformat": "नया डिवाइस लिंक करने के लिए ऑथेंटिकेशन ज़रूरी है।"
+  },
+  "icu:Preferences--LinkedDevices--title": {
+    "messageformat": "लिंक डिवाइस"
+  },
+  "icu:Preferences--LinkedDevices--description": {
+    "messageformat": "दूसरे डिवाइस पर Signal इस्तेमाल करें। आपके मैसेज आपके लिंक किए गए डिवाइस से सिंक हो जाएंगे। <learnMore>और जानें</learnMore>"
+  },
+  "icu:Preferences--LinkedDevices--button": {
+    "messageformat": "नया डिवाइस लिंक करें"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--title": {
+    "messageformat": "लिंक डिवाइस"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--defaultName": {
+    "messageformat": "लिंक किया गया डिवाइस"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--createdAt": {
+    "messageformat": "{date} को लिंक किया गया"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--lastSeenAt": {
+    "messageformat": "{date} को आखिरी बार सक्रिय"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--openMenu": {
+    "messageformat": "मेन्यू खोलें"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--Menu--rename": {
+    "messageformat": "नाम बदलें"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--Menu--unlink": {
+    "messageformat": "अनलिंक करें"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--footer": {
+    "messageformat": "मैसेज और चैट की जानकारी सभी डिवाइस पर एंड-टू-एंड एनक्रिप्शन तकनीक से सुरक्षित होते हैं"
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--title": {
+    "messageformat": "लिंक किए गए डिवाइस पर Signal"
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet1": {
+    "messageformat": "लिंक किए गए डिवाइस पर सभी मैसेज गोपनीय होते हैं"
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet2": {
+    "messageformat": "लिंक होने के बाद, आपके डेस्कटॉप पर मौजूद Signal के साथ मैसेज अपने-आप सिंक हो जाएंगे।"
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet3": {
+    "messageformat": "अपने दूसरे डिवाइस पर, Signal इंस्टॉल करने के लिए <linkToSignal>signal.org/download</linkToSignal> पर जाएं"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--title": {
+    "messageformat": "डिवाइस का नाम एडिट करें"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--title": {
+    "messageformat": "डिवाइस का नाम बदला नहीं जा सका"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--description": {
+    "messageformat": "डिवाइस का नाम बदला नहीं जा सका। अपना इंटरनेट कनेक्शन देखें और दोबारा कोशिश करें।"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
+    "messageformat": "\"{name}\" को अनलिंक करें"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--description": {
+    "messageformat": "अनलिंक करने के बाद इस डिवाइस पर कोई मैसेज नहीं आ सकता और न ही इस डिवाइस से कोई मैसेज भेजा जा सकता।"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--unlinkButton": {
+    "messageformat": "अनलिंक करें"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--title": {
+    "messageformat": "डिवाइस अनलिंक नहीं हो सका"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--description": {
+    "messageformat": "डिवाइस अनलिंक नहीं हो सका। अपना इंटरनेट कनेक्शन देखें और दोबारा कोशिश करें।"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
+    "messageformat": "QR कोड स्कैन करें"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--description": {
+    "messageformat": "लिंक करने के लिए डिवाइस पर दिख रहा QR कोड स्कैन करें"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--title": {
+    "messageformat": "डिवाइस लिंक नहीं हो सका"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--description": {
+    "messageformat": "यह पक्का कर लें कि आपके पास Signal का सबसे नया वर्ज़न है, और QR कोड को Signal से ही स्कैन करें, किसी दूसरे ऐप से नहीं।"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--retry-button": {
+    "messageformat": "दोबारा कोशिश करें"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--title": {
+    "messageformat": "लिंक करने की प्रक्रिया पूरी करें"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--title": {
+    "messageformat": "पुराने मैसेज ट्रांसफ़र करें"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--description": {
+    "messageformat": "अपने टेक्स्ट मैसेज और पिछले 45 दिनों का मीडिया ट्रांसफ़र करें"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--title": {
+    "messageformat": "ट्रांसफ़र न करें"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--description": {
+    "messageformat": "लिंक किए गए डिवाइस पर आपके पुराने मैसेज या मीडिया ट्रांसफ़र नहीं होंगे"
+  },
+  "icu:Preferences--LinkedDevices--TransferringMessagesDialog--title": {
+    "messageformat": "मैसेज सिंक हो रहे हैं..."
+  },
+  "icu:Preferences--LinkedDevices--TransferringMessagesDialog--progress": {
+    "messageformat": "{percentage,number,percent} पूरा हुआ"
+  },
+  "icu:Preferences--LinkedDevices--TransferringMessagesDialog--do-not-close": {
+    "messageformat": "Signal बंद न करें"
+  },
+  "icu:Preferences--LinkedDevices--LinkingDeviceDialog--title": {
+    "messageformat": "डिवाइस लिंक किया जा रहा है"
+  },
+  "icu:Preferences--LinkedDevices--LinkingDeviceDialog--progress": {
+    "messageformat": "आपका डिवाइस लिंक किया जा रहा है..."
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--title": {
+    "messageformat": "डिवाइस लिंक नहीं हो सका"
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--description": {
+    "messageformat": "कोई गड़बड़ी हुई! यह देख लें कि दोनों डिवाइस इंटरनेट से कनेक्ट हैं। इसके बाद, फिर से कोशिश करें।"
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--contact-support": {
+    "messageformat": "सपोर्ट टीम से संपर्क करें"
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--learn-more": {
+    "messageformat": "और जानें"
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--retry": {
+    "messageformat": "दोबारा कोशिश करें"
+  },
+  "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--title": {
+    "messageformat": "स्टोरेज स्पेस काफ़ी नहीं है"
+  },
+  "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--description": {
+    "messageformat": "आपके डिवाइस पर इतना स्टोरेज नहीं बचा है कि आप अपने मैसेज ट्रांसफ़र कर सकें। थोड़ा स्टोरेज खाली करके फिर से कोशिश करें या अपने मैसेज ट्रांसफ़र किए बना डिवाइस लिंक करें।"
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--title": {
+    "messageformat": "मैसेज सिंक नहीं हो सका"
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--description": {
+    "messageformat": "आपका डिवाइस लिंक हो गया है, लेकिन आपके मैसेज ट्रांसफ़र नहीं हो सके।"
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--contact-support": {
+    "messageformat": "सपोर्ट टीम से संपर्क करें"
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--learn-more": {
+    "messageformat": "और जानें"
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--continue": {
+    "messageformat": "जारी रखें"
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--title": {
+    "messageformat": "मैसेज सिंक नहीं हो सका"
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--description": {
+    "messageformat": "आपके मैसेज, लिंक डिवाइस पर ट्रांसफ़र नहीं हो सके। दोबारा लिंक करके ट्रांसफ़र करने की कोशिश करें या फिर पिछले मैसेज ट्रांसफ़र किए बिना ही आगे जारी रखें।"
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--continue-no-transfer": {
+    "messageformat": "ट्रांसफ़र किए बिना जारी रखें"
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--retry": {
+    "messageformat": "दोबारा कोशिश करें"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--title": {
+    "messageformat": "डीबग लॉग शामिल करना है?"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--description": {
+    "messageformat": "आपका डीबग लॉग शामिल करने से हमें समस्या की वजह का पता लगाने और उसे ठीक करने में मदद मिलती है। हालांकि, इसमें आपकी पहचान से जुड़ी कोई जानकारी नहीं होती है। इसे शामिल करना आपकी मर्जी पर है।"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--include-log-checkbox": {
+    "messageformat": "डीबग लॉग शामिल करें"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--view": {
+    "messageformat": "देखें"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--no-thanks": {
+    "messageformat": "नहीं, रहने दें"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--contact-support": {
+    "messageformat": "सपोर्ट टीम से संपर्क करें"
   },
   "icu:Preferences--signal-login": {
     "messageformat": "Signal Login"
@@ -7189,6 +7471,18 @@
   "icu:Preferences__LanguageModal__Restart__Button": {
     "messageformat": "रीस्टार्ट करें"
   },
+  "icu:Preferences__TimeFormat__Label": {
+    "messageformat": "Time format"
+  },
+  "icu:Preferences__TimeFormat__System": {
+    "messageformat": "सिस्टम"
+  },
+  "icu:Preferences__TimeFormat__12Hour": {
+    "messageformat": "12-hour"
+  },
+  "icu:Preferences__TimeFormat__24Hour": {
+    "messageformat": "24-hour"
+  },
   "icu:Preferences__Privacy__Application": {
     "messageformat": "ऐप्लिकेशन"
   },
@@ -7283,7 +7577,8 @@
     "messageformat": "हर मैसेज में बेफ़िक्र होकर अपनी बात कहें।"
   },
   "icu:EntryPoint--link-button": {
-    "messageformat": "अपना अकाउंट लिंक करें"
+    "messageformat": "अपना अकाउंट लिंक करें",
+    "limit": 32
   },
   "icu:EntryPoint--more-options-button": {
     "messageformat": "और विकल्प"
@@ -8248,6 +8543,9 @@
   "icu:StoryDetailsModal__download-attachment": {
     "messageformat": "अटैचमेंट डाउनलोड करें"
   },
+  "icu:StoryDetailsModal__more-actions": {
+    "messageformat": "और ऐक्शन"
+  },
   "icu:StoryViewsNRepliesModal__read-receipts-off": {
     "messageformat": "यह जानने के लिए कि आपकी स्टोरी किसने देखी है, 'देखे जाने की सूचना' चालू करें। अपने फ़ोन पर Signal ऐप खोलें और सेटिंग > स्टोरी पर जाएं।"
   },
@@ -8403,9 +8701,6 @@
   },
   "icu:Quote__story-unavailable": {
     "messageformat": "अब उपलब्ध नहीं है"
-  },
-  "icu:ContextMenu--button": {
-    "messageformat": "कॉन्टेक्स्ट मेन्यू"
   },
   "icu:EditUsernameModalBody__username-label": {
     "messageformat": "यूज़रनेम"
@@ -8881,6 +9176,21 @@
   },
   "icu:address-v2": {
     "messageformat": "पता"
+  },
+  "icu:Quote__unknown-group": {
+    "messageformat": "अनजान ग्रुप"
+  },
+  "icu:Quote__original-message-and-group-not-found": {
+    "messageformat": "मूल मैसेज और ग्रुप नहीं मिला"
+  },
+  "icu:MessageContextMenu__reply-privately": {
+    "messageformat": "प्राइवेट जवाब दें"
+  },
+  "icu:Toast--PrivateReplyNotSupported": {
+    "messageformat": "इस व्यक्ति के पास Signal का वह वर्ज़न है जिसमें डायरेक्ट जवाब देने की सुविधा नहीं है"
+  },
+  "icu:MessageContextMenu__reply-directly": {
+    "messageformat": "डायरेक्ट जवाब दें"
   },
   "icu:WhatsNew__modal-title": {
     "messageformat": "नया क्या है"
@@ -9359,21 +9669,6 @@
   "icu:WhatsNew__bugfixes--6": {
     "messageformat": "कई छोटे सुधार किए गए हैं, बग हटाए गए हैं, और परफ़ॉर्मेंस बेहतर की गई है। Signal के साथ बने रहने के लिए धन्यवाद!",
     "ignoreUnused": true
-  },
-  "icu:WhatsNew__8.32--0": {
-    "messageformat": "अब मैसेज फ़ोल्डर और सर्च इंटरफ़ेस में भी 'अनरीड' फ़िल्टर की सुविधा उपलब्ध है, जिससे आसानी से पता चल जाए कि आपसे क्या छूट गया है।"
-  },
-  "icu:WhatsNew__8.32--1": {
-    "messageformat": "खराब नेटवर्क में भी अपलोड करने की सुविधा बेहतर की गई है। सादर, <GH3mmmbulus></GH3mmmbulus>!"
-  },
-  "icu:WhatsNew__8.32--2": {
-    "messageformat": "'(N)' शॉर्टकट अब 'थम्स डाउन' इमोजी को सही ढंग से दर्शा रहा है। बग ठीक करने के लिए <lnicola></lnicola> का शुक्रिया।"
-  },
-  "icu:WhatsNew__8.34--0": {
-    "messageformat": "अब कॉन्टैक्ट शेयर करने के लिए स्मार्टफ़ोन उठाने की ज़रूरत नहीं! Signal डेस्कटॉप पर भी यह सुविधा उपलब्ध है, ताकि आप कंप्यूटर की स्क्रीन से नज़रें हटाए बिना काम कर सकें।"
-  },
-  "icu:WhatsNew__8.34--1": {
-    "messageformat": "कनेक्ट किए गए ऑडियो डिवाइस अब बेहतर तरीके से काम करेंगे।"
   },
   "icu:WhatsNew__8.36--0": {
     "messageformat": "Your top stickers now have a place to remain stuck. Add any sticker pack to your list of favorites so it's easy to stick with the ones you love."

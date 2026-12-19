@@ -2,9 +2,9 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import { createLogger } from '../logging/log.std.ts';
-import { getMessageById } from '../messages/getMessageById.preload.ts';
-import { getAuthor, getSource } from '../messages/sources.preload.ts';
-import { ToastType } from '../types/Toast.dom.tsx';
+import { getMessageById } from '../messages/getMessageById.dom.ts';
+import { getAuthor, getSource } from '../messages/sources.dom.ts';
+import { ToastType } from '../types/Toast.std.ts';
 import * as Errors from '../types/errors.std.ts';
 import { trimAiOpinionResponse } from './aiOpinionPrompts.std.ts';
 import {

@@ -13,8 +13,7 @@ import {
 import classNames from 'classnames';
 
 import { CallMode } from '../../types/CallDisposition.std.ts';
-import { Tooltip, TooltipPlacement } from '../../components/Tooltip.dom.tsx';
-import { Theme } from '../../util/theme.std.ts';
+import { AxoTooltip } from '@signalapp/axo/AxoTooltip';
 import { isRecordableCallMode } from '../types.std.ts';
 import {
   callRecordingService,
@@ -70,13 +69,8 @@ function MinutesCallControlButton({
 
   return (
     <div className="CallingButton">
-      <Tooltip
-        className="CallingButton__tooltip"
-        wrapperClassName="CallingButton__button-container"
-        content={label}
-        direction={TooltipPlacement.Top}
-        theme={Theme.Dark}
-      >
+      <div className="CallingButton__button-container">
+        <AxoTooltip.Root label={label} side="top" tooltipRepeatsTriggerAccessibleName>
         <button
           type="button"
           className={classNames('CallingButton__icon', className)}
@@ -85,7 +79,8 @@ function MinutesCallControlButton({
           onMouseEnter={onMouseEnter}
           onMouseLeave={onMouseLeave}
         />
-      </Tooltip>
+        </AxoTooltip.Root>
+      </div>
     </div>
   );
 }

@@ -18,7 +18,7 @@
 // governed by TCC via the Info.plist usage strings.
 import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
-import { afterPack as signalAfterPack } from './after-pack.mjs';
+import { afterPack as signalAfterPack } from './after-pack.mts';
 
 /** @import { AfterPackContext } from 'electron-builder' */
 

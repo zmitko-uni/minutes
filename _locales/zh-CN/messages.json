@@ -692,9 +692,6 @@
   "icu:SafetyNumberViewer__KeyTransparency__popup--unavailable__body": {
     "messageformat": "Signal 只能对通过手机号码连接的联系人的聊天进行自动加密验证。如果使用用户名或在共同群组中发起聊天，请通过比对前一个屏幕上的数字或扫描对方设备上的二维码验证端对端加密。"
   },
-  "icu:SafetyNumberViewer__KeyTransparency__popup__okay": {
-    "messageformat": "好"
-  },
   "icu:SafetyNumberNotReady__body": {
     "messageformat": "在您与对方互发消息后，系统将针对其生成一个安全码。"
   },
@@ -721,9 +718,6 @@
   },
   "icu:KeyTransparencyOnboardingDialog__Title": {
     "messageformat": "Signal 现在可以自动验证加密"
-  },
-  "icu:KeyTransparencyOnboardingDialog__Description": {
-    "messageformat": "对于通过手机号码连接的联系人，Signal 可以使用一个名为“密钥透明度”的流程自动确认连接是否安全。如要提高安全性，您还可以使用二维码或比对安全码手动验证连接。"
   },
   "icu:KeyTransparencyOnboardingDialog__Description-v2": {
     "messageformat": "<paragraph>对于通过手机号码连接的联系人，Signal 可以使用一个名为“密钥透明度”的流程自动确认连接是否安全。</paragraph><paragraph>如要提高安全性，您还可以使用二维码或比对安全码手动验证连接。</paragraph>"
@@ -808,6 +802,18 @@
   },
   "icu:Toast--ChatFolderCreated": {
     "messageformat": "已添加{chatFolderName}文件夹"
+  },
+  "icu:Toast--LinkedDeviceAdded": {
+    "messageformat": "新设备“{name}”已成功链接"
+  },
+  "icu:Toast--LinkedDeviceRemoved": {
+    "messageformat": "“{name}”未链接"
+  },
+  "icu:Toast--LinkedDeviceNameUpdated": {
+    "messageformat": "设备名称已更新"
+  },
+  "icu:Toast--LinkedDeviceSyncComplete": {
+    "messageformat": "消息同步完成"
   },
   "icu:cannotSelectPhotosAndVideosAlongWithFiles": {
     "messageformat": "您无法在选择文件的同时选择照片和视频。"
@@ -977,24 +983,6 @@
   "icu:sendMessageToContact": {
     "messageformat": "发送消息"
   },
-  "icu:home": {
-    "messageformat": "家"
-  },
-  "icu:work": {
-    "messageformat": "工作"
-  },
-  "icu:mobile": {
-    "messageformat": "手机"
-  },
-  "icu:email": {
-    "messageformat": "邮箱"
-  },
-  "icu:phone": {
-    "messageformat": "电话"
-  },
-  "icu:address": {
-    "messageformat": "地址"
-  },
   "icu:poBox": {
     "messageformat": "邮政信箱"
   },
@@ -1051,6 +1039,9 @@
   },
   "icu:videoCallingPermissionNeeded": {
     "messageformat": "为了视频呼叫，您必须允许 Signal Desktop 访问摄像头。"
+  },
+  "icu:cameraPermissionNeeded": {
+    "messageformat": "允许 Signal 桌面版访问您的相机。"
   },
   "icu:allowAccess": {
     "messageformat": "允许访问"
@@ -1405,9 +1396,6 @@
   },
   "icu:PinMessageDisappearingMessagesWarningDialog__Description": {
     "messageformat": "限时消息将在定时器结束时自动取消置顶并从聊天中删除。"
-  },
-  "icu:PinMessageDisappearingMessagesWarningDialog__Okay": {
-    "messageformat": "好的"
   },
   "icu:PinnedMessagesBar__AccessibilityLabel": {
     "messageformat": "{pinsCount, plural, other {置顶的消息}}"
@@ -2351,6 +2339,24 @@
   "icu:notificationPollVoteMessage": {
     "messageformat": "{sender} 参与了投票“{pollQuestion}”"
   },
+  "icu:notification--YouLinkedDevice--title": {
+    "messageformat": "您链接了一台新设备"
+  },
+  "icu:notification--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}. Click to view."
+  },
+  "icu:megaphone--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}"
+  },
+  "icu:notification--YouLinkedDevice--view-button": {
+    "messageformat": "查看设备"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--title": {
+    "messageformat": "设备已取消链接"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--description": {
+    "messageformat": "The device that was linked on {day} at {time} is no longer linked."
+  },
   "icu:sendFailed": {
     "messageformat": "发送失败"
   },
@@ -2509,6 +2515,9 @@
   },
   "icu:ConversationDetails__GroupTerminatedBanner": {
     "messageformat": "此群组已解散"
+  },
+  "icu:ConversationDetails__NoLongerMemberBanner": {
+    "messageformat": "您已不再是此群组的成员"
   },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "查看安全码"
@@ -2903,6 +2912,15 @@
   "icu:stickers--StickerManager--ReceivedPacksDescription": {
     "messageformat": "当您收到其他用户发送的贴纸后，贴纸包将会在这里显示。"
   },
+  "icu:stickers--StickerManager--HiddenPacks": {
+    "messageformat": "隐藏的贴纸包"
+  },
+  "icu:stickers--StickerManager--ShowHiddenPacks": {
+    "messageformat": "显示隐藏的贴纸包"
+  },
+  "icu:stickers--StickerManager--HideHiddenPacks": {
+    "messageformat": "收起隐藏的贴纸包"
+  },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "安装"
   },
@@ -2915,17 +2933,44 @@
   "icu:stickers--StickerManager--UninstallWarning": {
     "messageformat": "如果您没有原始信息，可能无法重新安装此表情包。"
   },
+  "icu:stickers--StickerManager--UninstallWarning--Title": {
+    "messageformat": "要移除贴纸包吗？"
+  },
+  "icu:stickers--StickerManager--UninstallWarning--Body": {
+    "messageformat": "这将移除该贴纸包。除非有链接或包含贴纸的消息，否则您无法重新添加该贴纸包。"
+  },
+  "icu:stickers--StickerManager--UninstallWarning--Remove": {
+    "messageformat": "移除"
+  },
   "icu:stickers--StickerManagerHeader--All": {
     "messageformat": "全部"
   },
   "icu:stickers--StickerManagerHeader--MyStickers": {
     "messageformat": "我的贴纸"
   },
+  "icu:stickers--StickerManagerHidePackDialog--Title": {
+    "messageformat": "要隐藏贴纸包吗？"
+  },
+  "icu:stickers--StickerManagerHidePackDialog--Body": {
+    "messageformat": "这将移除该贴纸包。除非有链接或包含贴纸的消息，否则您无法重新添加该贴纸包。"
+  },
+  "icu:stickers--StickerManagerHidePackDialog--Body-2": {
+    "messageformat": "此操作会从您的可用贴纸包里隐藏此贴纸包。"
+  },
+  "icu:stickers--StickerManagerHidePackDialog--Hide": {
+    "messageformat": "隐藏"
+  },
   "icu:stickers--StickerManagerPackContextMenu--Add": {
     "messageformat": "添加"
   },
   "icu:stickers--StickerManagerPackContextMenu--Remove": {
     "messageformat": "移除"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Hide": {
+    "messageformat": "隐藏"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Unhide": {
+    "messageformat": "取消隐藏"
   },
   "icu:stickers--StickerManagerPackDragHandle--Label": {
     "messageformat": "拖动以重排贴纸包"
@@ -2984,8 +3029,20 @@
   "icu:stickers--Toast--StickerFavoriteRemoved": {
     "messageformat": "贴纸已从收藏中移除"
   },
+  "icu:stickers--Toast--StickerFavoritesHint": {
+    "messageformat": "右击贴纸可将其添加到收藏夹中"
+  },
   "icu:stickers--Toast--StickerFavoritesTooMany": {
     "messageformat": "{count, plural, other {收藏夹中最多只能添加 {count,number} 个贴纸}}"
+  },
+  "icu:stickers--Toast--StickerPackHidden": {
+    "messageformat": "贴纸包已隐藏"
+  },
+  "icu:stickers--Toast--StickerPackHidden--Undo": {
+    "messageformat": "撤消"
+  },
+  "icu:stickers--Toast--StickerPackUnhidden": {
+    "messageformat": "贴纸包已取消隐藏"
   },
   "icu:stickers--ViewPack": {
     "messageformat": "查看贴纸包"
@@ -3211,18 +3268,6 @@
   },
   "icu:FunButton__Label--StickerPicker": {
     "messageformat": "添加贴纸"
-  },
-  "icu:FunPicker__Label--StickerReply": {
-    "messageformat": "回复"
-  },
-  "icu:FunPicker__Label--SendStickerReply": {
-    "messageformat": "发送"
-  },
-  "icu:FunPicker__Label--CancelStickerReply": {
-    "messageformat": "取消"
-  },
-  "icu:FunPicker__Label--Sticker": {
-    "messageformat": "表情"
   },
   "icu:confirmation-dialog--Cancel": {
     "messageformat": "取消"
@@ -3458,6 +3503,9 @@
   "icu:FormatMenu--guide--spoiler": {
     "messageformat": "防剧透"
   },
+  "icu:FormatMenu__ToolbarLabel": {
+    "messageformat": "文本格式"
+  },
   "icu:Keyboard--scroll-to-top": {
     "messageformat": "滚动到列表顶部"
   },
@@ -3538,6 +3586,9 @@
   },
   "icu:ReactionsViewer--all": {
     "messageformat": "全部"
+  },
+  "icu:ReactionViewer__Label": {
+    "messageformat": "回应"
   },
   "icu:SafetyTipsModal__Title-v2": {
     "messageformat": "安全提示"
@@ -3974,9 +4025,6 @@
   "icu:CallControls__MenuItemRaiseHand--lower": {
     "messageformat": "放下"
   },
-  "icu:callingDeviceSelection__settings": {
-    "messageformat": "设置"
-  },
   "icu:callingDeviceSelection__settings-v2": {
     "messageformat": "通话设置"
   },
@@ -4006,6 +4054,9 @@
   },
   "icu:calling__pip--off": {
     "messageformat": "全屏通话"
+  },
+  "icu:CallingPip__RegionLabel": {
+    "messageformat": "与 {conversationTitle} 的通话"
   },
   "icu:calling__preview--maximize": {
     "messageformat": "最大化预览"
@@ -4081,9 +4132,6 @@
   },
   "icu:callingDeviceSelection__select--no-device": {
     "messageformat": "无可用设备"
-  },
-  "icu:callingDeviceSelection__select--default": {
-    "messageformat": "默认"
   },
   "icu:callingDeviceSelection__select--default-nonwin": {
     "messageformat": "默认：{deviceName}"
@@ -4162,9 +4210,6 @@
   },
   "icu:DebugLogErrorModal__SubmitDebugLog__Cancel": {
     "messageformat": "不，谢谢。"
-  },
-  "icu:Confirmation--confirm": {
-    "messageformat": "好的"
   },
   "icu:MessageMaxEditsModal__Title": {
     "messageformat": "无法编辑消息"
@@ -4454,17 +4499,26 @@
   "icu:GroupV2--member-remove--other--other": {
     "messageformat": "{adminName}移除了{memberName}。"
   },
+  "icu:GroupV2--member-super-remove--other--other": {
+    "messageformat": "{adminName} 已移除 {memberName} 并删除其设备上的群组消息。"
+  },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "{memberName} 已离开该群组。"
   },
   "icu:GroupV2--member-remove--other--you": {
     "messageformat": "您移除了{memberName}。"
   },
+  "icu:GroupV2--member-remove-super--other--you": {
+    "messageformat": "您已移除 {memberName} 并删除其设备上的群组消息。"
+  },
   "icu:GroupV2--member-remove--other--unknown": {
     "messageformat": "一位成员移除了{memberName}。"
   },
   "icu:GroupV2--member-remove--you--other": {
     "messageformat": "{adminName}已将您移除。"
+  },
+  "icu:GroupV2--member-remove-super--you--other": {
+    "messageformat": "{adminName} 移除了您并删除了您设备上的群组消息。"
   },
   "icu:GroupV2--member-remove--you--you": {
     "messageformat": "您已离开该群组。"
@@ -4703,8 +4757,14 @@
   "icu:GroupV2--terminated--you": {
     "messageformat": "您解散了群组"
   },
+  "icu:GroupV2--terminated-super--you": {
+    "messageformat": "您解散了群组并删除了群组消息。"
+  },
   "icu:GroupV2--terminated--other": {
     "messageformat": "{memberName} 解散了群组"
+  },
+  "icu:GroupV2--terminated-super--other": {
+    "messageformat": "{memberName} 解散了群组并删除了群组消息。"
   },
   "icu:GroupV2--terminated--unknown": {
     "messageformat": "此群组已解散"
@@ -4718,23 +4778,14 @@
   "icu:GroupV1--Migration--learn-more": {
     "messageformat": "了解更多"
   },
-  "icu:GroupV1--Migration--migrate": {
-    "messageformat": "升级"
-  },
   "icu:GroupV1--Migration--info--title": {
     "messageformat": "什么是新版群组？"
-  },
-  "icu:GroupV1--Migration--migrate--title": {
-    "messageformat": "升级到新版群组"
   },
   "icu:GroupV1--Migration--info--summary": {
     "messageformat": "新版群组支持@提醒和群管理员的功能，未来还将支持更多功能。"
   },
   "icu:GroupV1--Migration--info--keep-history": {
     "messageformat": "升级前已保留聊天和媒体记录。"
-  },
-  "icu:GroupV1--Migration--migrate--keep-history": {
-    "messageformat": "升级前将保留现有的聊天和媒体记录。"
   },
   "icu:GroupV1--Migration--info--invited--you": {
     "messageformat": "您需要再次同意入群邀请。同意邀请之前，您将不会收到群组消息。"
@@ -4747,15 +4798,6 @@
   },
   "icu:GroupV1--Migration--info--invited--count": {
     "messageformat": "{count, plural, other {{count,number} 个成员需要再次接受入群邀请来加入群组，其同意前不会收到群组消息。}}"
-  },
-  "icu:GroupV1--Migration--info--removed--before--many": {
-    "messageformat": "这些成员无法加入新版群组，所以其将被移出群组："
-  },
-  "icu:GroupV1--Migration--info--removed--before--one": {
-    "messageformat": "此成员无法加入新版群组，所以其将被移出群组："
-  },
-  "icu:GroupV1--Migration--info--removed--before--count": {
-    "messageformat": "{count, plural, other {{count,number} 个成员无法加入新版群组，其将被移出群组。}}"
   },
   "icu:GroupV1--Migration--info--removed--after--many": {
     "messageformat": "这些成员无法加入新版群组并将从群组删除："
@@ -4865,6 +4907,9 @@
   "icu:BackupMediaDownloadProgress__title-paused": {
     "messageformat": "同步已暂停"
   },
+  "icu:BackupMediaDownloadProgress__title-paused-for-call": {
+    "messageformat": "通话中，同步已暂停"
+  },
   "icu:BackupMediaDownloadProgress__title-idle": {
     "messageformat": "已恢复 {totalSize} 中的 {currentSize}"
   },
@@ -4909,6 +4954,9 @@
   },
   "icu:BackupMediaDownloadProgressSettings__paused--description": {
     "messageformat": "点击“{resumeButtonText}”以继续同步"
+  },
+  "icu:BackupMediaDownloadProgressSettings__paused-for-call--description": {
+    "messageformat": "通话结束后，同步将继续"
   },
   "icu:BackupMediaDownloadProgressSettings__button-resume": {
     "messageformat": "继续"
@@ -5038,6 +5086,9 @@
   },
   "icu:CompositionArea--group-terminated": {
     "messageformat": "您无法发送消息，因为此群组已解散。"
+  },
+  "icu:CompositionArea--group-no-longer-member": {
+    "messageformat": "您已不是此群组的成员，因此不能发送消息。"
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "阅后即焚"
@@ -5244,10 +5295,28 @@
     "messageformat": "要解散“{groupName}”吗？"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-content": {
-    "messageformat": "群组成员将无法在此群组中发送消息或发起通话。他们会收到您解散群组的通知，并仍可以访问消息记录。"
+    "messageformat": "群组成员将无法在此群组中发送消息或发起通话。他们会收到您解散群组的通知。"
   },
   "icu:ConversationDetailsActions--terminate-group-modal-confirm": {
     "messageformat": "解散群组"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete": {
+    "messageformat": "解散群组并删除消息"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete-title": {
+    "messageformat": "要解散“{groupName}”并删除所有人的群组消息吗？"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
+    "messageformat": "此操作将删除所有成员的群组消息、通话记录、动态和成员列表。群组名称以及解散群组的人将会保留。"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
+    "messageformat": "部分成员无法删除消息"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-content": {
+    "messageformat": "删除消息功能对部分群组成员不可用。要删除其他所有成员的消息吗？"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-delete": {
+    "messageformat": "仍然删除消息"
   },
   "icu:ConversationDetailsActions--confirm-terminate-group-confirm-modal-content": {
     "messageformat": "此操作将会永久解散该群组。您确定要继续吗？"
@@ -5628,9 +5697,6 @@
   "icu:DeleteAttachmentModal__Delete": {
     "messageformat": "删除"
   },
-  "icu:DeleteAttachmentModal__Cancel": {
-    "messageformat": "取消"
-  },
   "icu:SelectModeActions__toast--TooManyMessagesToForward": {
     "messageformat": "您至多只能转发 30 条消息"
   },
@@ -5779,13 +5845,34 @@
     "messageformat": "最近已将其昵称从{oldName}更改为{newName}"
   },
   "icu:RemoveGroupMemberConfirmation__remove-button": {
-    "messageformat": "从群组移除"
+    "messageformat": "移除"
+  },
+  "icu:RemoveGroupMemberConfirmation__remove-and-delete-data-button": {
+    "messageformat": "移除并删除消息"
+  },
+  "icu:RemoveGroupMemberConfirmation__super-remove-not-supported-text": {
+    "messageformat": "删除消息功能对该用户不可用。"
   },
   "icu:RemoveGroupMemberConfirmation__description": {
     "messageformat": "是否从群组移除“{name}”？"
   },
   "icu:RemoveGroupMemberConfirmation__description__with-link": {
     "messageformat": "要将“{name}”移除出群组吗？对方将无法通过群组链接重新加入群组。"
+  },
+  "icu:RemoveGroupMemberConfirmation__title": {
+    "messageformat": "将 {name} 从群组移除？"
+  },
+  "icu:RemoveGroupMemberConfirmation__title--super-remove": {
+    "messageformat": "要移除“{name}”并删除其设备上的群组消息吗？"
+  },
+  "icu:RemoveGroupMemberConfirmation__description-2": {
+    "messageformat": "对方会收到您已将其移出群组的通知。"
+  },
+  "icu:RemoveGroupMemberConfirmation__description--with-link": {
+    "messageformat": "对方会收到您已将其移出群组的通知。对方将无法通过群组链接重新加入。"
+  },
+  "icu:RemoveGroupMemberConfirmation__description--super-remove": {
+    "messageformat": "此操作会从其设备上删除“{groupName}”群组的所有消息、通话记录、动态和成员列表。群组名称以及将其移除的人将会保留。"
   },
   "icu:CaptchaDialog__title": {
     "messageformat": "验证以继续发送消息"
@@ -6274,6 +6361,9 @@
   "icu:Preferences__button--account": {
     "messageformat": "账户"
   },
+  "icu:Preferences__button--linked-devices": {
+    "messageformat": "已链接设备"
+  },
   "icu:Preferences__button--general": {
     "messageformat": "通用"
   },
@@ -6342,6 +6432,198 @@
   },
   "icu:Preferences--system": {
     "messageformat": "系统"
+  },
+  "icu:LinkDevice--OSPrompt--Mac": {
+    "messageformat": "链接新设备"
+  },
+  "icu:LinkDevice--OSPrompt--Windows": {
+    "messageformat": "请验证您的身份以链接新设备。"
+  },
+  "icu:LinkDevice--OSPrompt--description--Linux": {
+    "messageformat": "链接设备"
+  },
+  "icu:LinkDevice--OSPrompt--message--Linux": {
+    "messageformat": "链接新设备需要进行身份验证。"
+  },
+  "icu:Preferences--LinkedDevices--title": {
+    "messageformat": "已链接设备"
+  },
+  "icu:Preferences--LinkedDevices--description": {
+    "messageformat": "在另一台设备上使用 Signal。您的消息会同步到您的已链接设备上。<learnMore>了解详情</learnMore>"
+  },
+  "icu:Preferences--LinkedDevices--button": {
+    "messageformat": "链接新设备"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--title": {
+    "messageformat": "已链接设备"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--defaultName": {
+    "messageformat": "已链接设备"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--createdAt": {
+    "messageformat": "已链接 {date}"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--lastSeenAt": {
+    "messageformat": "上次活动 {date}"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--openMenu": {
+    "messageformat": "打开菜单"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--Menu--rename": {
+    "messageformat": "重命名"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--Menu--unlink": {
+    "messageformat": "取消链接"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--footer": {
+    "messageformat": "消息和聊天信息在所有设备上均受端对端加密保护"
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--title": {
+    "messageformat": "在已链接设备上使用 Signal"
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet1": {
+    "messageformat": "链接设备上的所有消息均受私密保护"
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet2": {
+    "messageformat": "链接后，Signal 消息会同步到您桌面端的 Signal 上。"
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet3": {
+    "messageformat": "在您的其他设备上访问 <linkToSignal>signal.org/download</linkToSignal> 并安装 Signal"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--title": {
+    "messageformat": "编辑设备名称"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--title": {
+    "messageformat": "无法更改设备名称"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--description": {
+    "messageformat": "无法更改设备名称。请检查您的网络连接并重试。"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
+    "messageformat": "取消链接“{name}”"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--description": {
+    "messageformat": "如果取消链接此设备，它将不能再接收或发送信息。"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--unlinkButton": {
+    "messageformat": "取消链接"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--title": {
+    "messageformat": "无法取消链接设备"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--description": {
+    "messageformat": "无法取消链接设备。请检查您的网络连接并重试。"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
+    "messageformat": "扫描二维码"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--description": {
+    "messageformat": "扫描设备上显示的二维码进行链接"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--title": {
+    "messageformat": "链接设备失败"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--description": {
+    "messageformat": "请确保您使用的是最新版本的 Signal，然后从 Signal 而非其他应用中扫描二维码。"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--retry-button": {
+    "messageformat": "重试"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--title": {
+    "messageformat": "完成链接"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--title": {
+    "messageformat": "转移消息历史记录"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--description": {
+    "messageformat": "转移您的文本消息和最近 45 天的媒体"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--title": {
+    "messageformat": "不转移"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--description": {
+    "messageformat": "旧消息或媒体不会转移到您的已链接设备"
+  },
+  "icu:Preferences--LinkedDevices--TransferringMessagesDialog--title": {
+    "messageformat": "正在同步消息..."
+  },
+  "icu:Preferences--LinkedDevices--TransferringMessagesDialog--progress": {
+    "messageformat": "已完成 {percentage,number,percent}"
+  },
+  "icu:Preferences--LinkedDevices--TransferringMessagesDialog--do-not-close": {
+    "messageformat": "请勿关闭 Signal"
+  },
+  "icu:Preferences--LinkedDevices--LinkingDeviceDialog--title": {
+    "messageformat": "正在链接设备"
+  },
+  "icu:Preferences--LinkedDevices--LinkingDeviceDialog--progress": {
+    "messageformat": "您的设备正在链接..."
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--title": {
+    "messageformat": "链接设备失败"
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--description": {
+    "messageformat": "出错了！请确保两台设备均已连接到互联网，然后重试。"
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--contact-support": {
+    "messageformat": "联系支持人员"
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--learn-more": {
+    "messageformat": "了解更多"
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--retry": {
+    "messageformat": "重试"
+  },
+  "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--title": {
+    "messageformat": "存储空间不足"
+  },
+  "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--description": {
+    "messageformat": "您的设备上没有足够的可用存储空间来转移您的消息。请释放一些空间并重试，或链接设备但不转移消息。"
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--title": {
+    "messageformat": "消息同步失败"
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--description": {
+    "messageformat": "您的设备已成功链接，但您的消息无法转移。"
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--contact-support": {
+    "messageformat": "联系支持人员"
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--learn-more": {
+    "messageformat": "了解更多"
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--continue": {
+    "messageformat": "继续"
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--title": {
+    "messageformat": "消息同步失败"
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--description": {
+    "messageformat": "您的消息无法传输到您的已链接设备中。您可以尝试重新链接然后再次传输，或者继续操作但不传输您的消息记录。"
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--continue-no-transfer": {
+    "messageformat": "继续但不转移"
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--retry": {
+    "messageformat": "重试"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--title": {
+    "messageformat": "要附上调试日志吗？"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--description": {
+    "messageformat": "附上您的调试日志有助于我们诊断和修复问题，且其中不包含任何个人身份信息。此项为可选。"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--include-log-checkbox": {
+    "messageformat": "附上调试日志"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--view": {
+    "messageformat": "查看"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--no-thanks": {
+    "messageformat": "不，谢谢。"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--contact-support": {
+    "messageformat": "联系支持人员"
   },
   "icu:Preferences--signal-login": {
     "messageformat": "Signal Login"
@@ -7189,6 +7471,18 @@
   "icu:Preferences__LanguageModal__Restart__Button": {
     "messageformat": "重启"
   },
+  "icu:Preferences__TimeFormat__Label": {
+    "messageformat": "Time format"
+  },
+  "icu:Preferences__TimeFormat__System": {
+    "messageformat": "系统"
+  },
+  "icu:Preferences__TimeFormat__12Hour": {
+    "messageformat": "12-hour"
+  },
+  "icu:Preferences__TimeFormat__24Hour": {
+    "messageformat": "24-hour"
+  },
   "icu:Preferences__Privacy__Application": {
     "messageformat": "应用程序"
   },
@@ -7283,7 +7577,8 @@
     "messageformat": "在每一条消息中展现真正的自己。"
   },
   "icu:EntryPoint--link-button": {
-    "messageformat": "链接您的账户"
+    "messageformat": "链接您的账户",
+    "limit": 32
   },
   "icu:EntryPoint--more-options-button": {
     "messageformat": "更多选项"
@@ -8248,6 +8543,9 @@
   "icu:StoryDetailsModal__download-attachment": {
     "messageformat": "下载附件"
   },
+  "icu:StoryDetailsModal__more-actions": {
+    "messageformat": "更多操作"
+  },
   "icu:StoryViewsNRepliesModal__read-receipts-off": {
     "messageformat": "启用浏览回执功能，看看谁浏览了您的动态。如要启用此功能，请在您的移动设备中打开 Signal 应用，然后前往“设置>动态”。"
   },
@@ -8403,9 +8701,6 @@
   },
   "icu:Quote__story-unavailable": {
     "messageformat": "已不存在"
-  },
-  "icu:ContextMenu--button": {
-    "messageformat": "上下文菜单"
   },
   "icu:EditUsernameModalBody__username-label": {
     "messageformat": "用户名"
@@ -8881,6 +9176,21 @@
   },
   "icu:address-v2": {
     "messageformat": "地址"
+  },
+  "icu:Quote__unknown-group": {
+    "messageformat": "未知群组"
+  },
+  "icu:Quote__original-message-and-group-not-found": {
+    "messageformat": "未找到原始消息和群组"
+  },
+  "icu:MessageContextMenu__reply-privately": {
+    "messageformat": "私密回复"
+  },
+  "icu:Toast--PrivateReplyNotSupported": {
+    "messageformat": "此用户使用的 Signal 版本不支持直接回复"
+  },
+  "icu:MessageContextMenu__reply-directly": {
+    "messageformat": "直接回复"
   },
   "icu:WhatsNew__modal-title": {
     "messageformat": "最新消息"
@@ -9359,21 +9669,6 @@
   "icu:WhatsNew__bugfixes--6": {
     "messageformat": "我们进行了功能微调、漏洞修复和性能强化。感谢使用 Signal！",
     "ignoreUnused": true
-  },
-  "icu:WhatsNew__8.32--0": {
-    "messageformat": "“未读”筛选功能现在也支持在消息文件夹及搜索界面中使用。"
-  },
-  "icu:WhatsNew__8.32--1": {
-    "messageformat": "提升了网络不佳时的上传可靠性。对此，我们要感谢<GH3mmmbulus></GH3mmmbulus>！"
-  },
-  "icu:WhatsNew__8.32--2": {
-    "messageformat": "“(N)”快捷方式现已正确对应“倒竖拇指”表情符号。感谢 <lnicola></lnicola> 修复了这个错误，点个赞！"
-  },
-  "icu:WhatsNew__8.34--0": {
-    "messageformat": "支持联系人共享。"
-  },
-  "icu:WhatsNew__8.34--1": {
-    "messageformat": "提升了已连接音频设备的处理能力与性能。"
   },
   "icu:WhatsNew__8.36--0": {
     "messageformat": "Your top stickers now have a place to remain stuck. Add any sticker pack to your list of favorites so it's easy to stick with the ones you love."

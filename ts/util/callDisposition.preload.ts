@@ -13,7 +13,7 @@ import {
 import { ContentHint } from '@signalapp/libsignal-client';
 import lodash from 'lodash';
 import { strictAssert } from './assert.std.ts';
-import { DataReader, DataWriter } from '../sql/Client.preload.ts';
+import { DataReader, DataWriter } from '../sql/Client.dom.ts';
 import { SignalService as Proto } from '../protobuf/index.std.ts';
 import { bytesToUuid, uuidToBytes } from './uuidToBytes.std.ts';
 import { missingCaseError } from './missingCaseError.std.ts';
@@ -41,10 +41,10 @@ import { isAciString } from './isAciString.std.ts';
 import { isMe } from './whatTypeOfConversation.dom.ts';
 import { createLogger } from '../logging/log.std.ts';
 import * as Errors from '../types/errors.std.ts';
-import { incrementMessageCounter } from './incrementMessageCounter.preload.ts';
+import { incrementMessageCounter } from './incrementMessageCounter.dom.ts';
 import { ReadStatus } from '../messages/MessageReadStatus.std.ts';
 import { SeenStatus, maxSeenStatus } from '../MessageSeenStatus.std.ts';
-import { canConversationBeUnarchived } from './canConversationBeUnarchived.preload.ts';
+import { canConversationBeUnarchived } from './canConversationBeUnarchived.dom.ts';
 import type { ConversationAttributesType } from '../model-types.std.ts';
 import { singleProtoJobQueue } from '../jobs/singleProtoJobQueue.preload.ts';
 import { MessageSender } from '../textsecure/SendMessage.preload.ts';
@@ -67,13 +67,13 @@ import { runStorageServiceUploadJob } from '../services/storage.preload.ts';
 import { parseLoose, parseStrict } from './schemas.std.ts';
 import { calling } from '../services/calling.preload.ts';
 import { cleanupMessages } from './cleanup.preload.ts';
-import { MessageModel } from '../models/messages.preload.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { MessageModel } from '../models/messages.dom.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 import { update as updateExpiringMessagesService } from '../services/expiringMessagesDeletion.preload.ts';
 import type { DurationInSeconds } from './durations/duration-in-seconds.std.ts';
 import { isFeaturedEnabledNoRedux } from './isFeatureEnabled.dom.ts';
 import type { GetUnreadCallMessagesAndMarkReadResult } from '../sql/Interface.std.ts';
-import { callLinkCleanupService } from '../services/expiring/callLinkCleanupService.preload.ts';
+import { callLinkCleanupService } from '../services/expiring/callLinkCleanupService.dom.ts';
 
 const { isEqual } = lodash;
 
@@ -582,6 +582,37 @@ export function getCallDetailsFromGroupCallMeta(params: {
   });
 }
 
+export function isGroupCallHistoryWithUnknownCreator(
+  callHistory: CallHistoryDetails
+): boolean {
+  return (
+    callHistory.mode === CallMode.Group &&
+    callHistory.direction === CallDirection.Incoming &&
+    callHistory.status === GroupCallStatus.GenericGroupCall &&
+    callHistory.ringerId == null
+  );
+}
+
+function getCallDetailsFromGroupCallUpdate(params: {
+  peerId: AciString | string;
+  callId: string;
+  timestamp: number;
+}): CallDetails {
+  return parseStrict(callDetailsSchema, {
+    callId: params.callId,
+    peerId: params.peerId,
+    ringerId: null,
+    startedById: null,
+    mode: CallMode.Group,
+    type: CallType.Group,
+    // We default to Incoming; this would be overwritten later by a CallEventSync with
+    // direction = Outgoing
+    direction: CallDirection.Incoming,
+    timestamp: params.timestamp,
+    endedTimestamp: null,
+  });
+}
+
 export function getCallDetailsForAdhocCall(params: {
   peerId: AciString | string;
   callId: string;
@@ -652,7 +683,13 @@ function transitionCallHistory(
         callHistory.startedById === startedById,
       'startedById must be same if it exists'
     );
-    strictAssert(callHistory.direction === direction, 'direction must be same');
+    strictAssert(
+      callHistory.direction === direction ||
+        // Group call update messages can create new callHistory that defaults to Incoming,
+        // but we want to allow a later CallEventSync to update this to Outgoing
+        isGroupCallHistoryWithUnknownCreator(callHistory),
+      'direction must be same unless unknown'
+    );
     strictAssert(callHistory.type === type, 'type must be same');
     strictAssert(callHistory.mode === mode, 'mode must be same');
   }
@@ -687,11 +724,14 @@ function transitionCallHistory(
     `transitionCallHistory: Transitioned call history timestamp (before: ${callHistory?.timestamp}, after: ${timestamp})`
   );
 
+  const nextRingerId = ringerId ?? callHistory?.ringerId ?? null;
+  const nextStartedById = startedById ?? callHistory?.startedById ?? null;
+
   return parseStrict(callHistoryDetailsSchema, {
     callId,
     peerId,
-    ringerId,
-    startedById,
+    ringerId: nextRingerId,
+    startedById: nextStartedById,
     mode,
     type,
     direction,
@@ -1066,6 +1106,9 @@ async function updateLocalCallHistory({
         serverGuid,
         eventTimestamp: callEvent.eventTimestamp,
       });
+      if (updatedCallHistory == null) {
+        return null;
+      }
       return { prevCallHistory, updatedCallHistory };
     }
   );
@@ -1133,7 +1176,14 @@ async function updateLocalAdhocCallHistory(
       'updateAdhocCallHistory: Saving call history:',
       formatCallHistory(callHistory)
     );
-    await DataWriter.saveCallHistory(callHistory);
+    const saved = await DataWriter.saveCallHistory(callHistory);
+    if (!saved) {
+      log.warn(
+        'updateAdhocCallHistory: callId belongs to another peer, skipping:',
+        formatCallHistory(callHistory)
+      );
+      return null;
+    }
 
     /*
       If we're not a call link admin and this is the first call history for this link,
@@ -1179,7 +1229,7 @@ async function saveCallHistory({
   receivedAtMS: number | null;
   serverGuid: string | null;
   eventTimestamp: number | null;
-}): Promise<CallHistoryDetails> {
+}): Promise<CallHistoryDetails | null> {
   log.info(
     'saveCallHistory: Saving call history:',
     formatCallHistory(callHistory)
@@ -1189,7 +1239,14 @@ async function saveCallHistory({
     callHistory.status === DirectCallStatus.Deleted ||
     callHistory.status === GroupCallStatus.Deleted;
 
-  await DataWriter.saveCallHistory(callHistory);
+  const saved = await DataWriter.saveCallHistory(callHistory);
+  if (!saved) {
+    log.warn(
+      'saveCallHistory: callId belongs to another peer, skipping:',
+      formatCallHistory(callHistory)
+    );
+    return null;
+  }
 
   if (isDeleted) {
     window.reduxActions.callHistory.removeCallHistory(callHistory.callId);
@@ -1659,57 +1716,78 @@ export async function markAllCallHistoryReadAndSync(
   }
 }
 
-export async function updateLocalGroupCallHistoryTimestamp(
-  conversationId: string,
-  callId: string,
-  timestamp: number
-): Promise<CallHistoryDetails | null> {
-  const conversation = window.ConversationController.get(conversationId);
-  if (conversation == null) {
+export async function updateLocalHistoryFromGroupCallUpdateMessage({
+  conversation,
+  callId,
+  canCreate,
+  timestamp,
+  receivedAtCounter,
+  receivedAtMs,
+}: Readonly<{
+  conversation: ConversationModel;
+  callId: string;
+  canCreate: boolean;
+  timestamp: number;
+  receivedAtCounter: number;
+  receivedAtMs: number | null;
+}>): Promise<CallHistoryDetails | null> {
+  const peerId = getPeerIdFromConversation(conversation.attributes);
+
+  const prevCallHistory =
+    (await DataReader.getCallHistory(callId, peerId)) ?? null;
+
+  if (prevCallHistory != null) {
+    log.info(
+      'updateLocalHistoryFromGroupCallUpdateMessage: Found previous call history:',
+      formatCallHistory(prevCallHistory)
+    );
+  } else if (!canCreate) {
+    log.info(
+      'updateLocalHistoryFromGroupCallUpdateMessage: No previous call history, not allowed to create'
+    );
     return null;
+  } else {
+    log.info(
+      'updateLocalHistoryFromGroupCallUpdateMessage: No previous call history, creating'
+    );
+    const callEvent = getCallEventDetails({
+      callDetails: getCallDetailsFromGroupCallUpdate({
+        peerId,
+        callId,
+        timestamp,
+      }),
+      event: LocalCallEvent.Started,
+      eventSource: 'updateLocalHistoryFromGroupCallUpdateMessage',
+      eventTimestamp: timestamp,
+    });
+    return saveCallHistory({
+      callHistory: transitionCallHistory(null, callEvent),
+      conversation,
+      receivedAtCounter,
+      receivedAtMS: receivedAtMs,
+      serverGuid: null,
+      eventTimestamp: timestamp,
+    });
   }
 
-  return conversation.queueJob<CallHistoryDetails | null>(
-    'updateLocalGroupCallHistoryTimestamp',
-    async () => {
-      const peerId = getPeerIdFromConversation(conversation.attributes);
+  if (timestamp >= prevCallHistory.timestamp) {
+    log.info(
+      'updateLocalHistoryFromGroupCallUpdateMessage: New timestamp is later than existing call history, ignoring'
+    );
+    return prevCallHistory;
+  }
 
-      const prevCallHistory =
-        (await DataReader.getCallHistory(callId, peerId)) ?? null;
+  const updatedCallHistory = await saveCallHistory({
+    callHistory: {
+      ...prevCallHistory,
+      timestamp,
+    },
+    conversation,
+    receivedAtCounter: null,
+    receivedAtMS: null,
+    serverGuid: null,
+    eventTimestamp: null,
+  });
 
-      // We don't have all the details to add new call history here
-      if (prevCallHistory != null) {
-        log.info(
-          'updateLocalGroupCallHistoryTimestamp: Found previous call history:',
-          formatCallHistory(prevCallHistory)
-        );
-      } else {
-        log.info(
-          'updateLocalGroupCallHistoryTimestamp: No previous call history'
-        );
-        return null;
-      }
-
-      if (timestamp >= prevCallHistory.timestamp) {
-        log.info(
-          'updateLocalGroupCallHistoryTimestamp: New timestamp is later than existing call history, ignoring'
-        );
-        return prevCallHistory;
-      }
-
-      const updatedCallHistory = await saveCallHistory({
-        callHistory: {
-          ...prevCallHistory,
-          timestamp,
-        },
-        conversation,
-        receivedAtCounter: null,
-        receivedAtMS: null,
-        serverGuid: null,
-        eventTimestamp: null,
-      });
-
-      return updatedCallHistory;
-    }
-  );
+  return updatedCallHistory;
 }

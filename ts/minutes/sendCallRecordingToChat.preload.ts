@@ -4,7 +4,7 @@
 import { ipcRenderer } from 'electron';
 import { formatChatMessageHeader } from './branding.std.ts';
 import { createLogger } from '../logging/log.std.ts';
-import { ToastType } from '../types/Toast.dom.tsx';
+import { ToastType } from '../types/Toast.std.ts';
 import type { CallRecordingOutput } from './types.std.ts';
 import type { CallRecordingCatalogEntry } from './recordingsCatalog.std.ts';
 import { getLocalSpeakerDisplayName } from './localSpeakerName.preload.ts';

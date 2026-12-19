@@ -121,7 +121,7 @@ Minutes za běhu spoléhá na `NODE_CONFIG_ENV=minutes` (`config/minutes.json`: 
 
 ## Minutes RingRTC (fork minutes-ringrtc)
 
-Minutes **nepoužívá** stock `@signalapp/ringrtc`, ale fork [`zmitko-uni/minutes-ringrtc`](https://github.com/zmitko-uni/minutes-ringrtc) — jsou v něm nahrávací tapy (audio post-APM a odchozí video). Aktuálně **`2.74.0-minutes.1`** (Signal RingRTC 2.74.0, WebRTC `8037b`, sedí k Signal Desktop 8.36). Tento repo RingRTC nesestavuje — jen stahuje ověřený tarball z GitHub Release forku.
+Minutes **nepoužívá** stock `@signalapp/ringrtc`, ale fork [`zmitko-uni/minutes-ringrtc`](https://github.com/zmitko-uni/minutes-ringrtc) — jsou v něm nahrávací tapy (audio post-APM a odchozí video). Aktuálně **`2.77.0-minutes.1`** (Signal RingRTC 2.77.0, WebRTC `8037h`, sedí k Signal Desktop 8.39). Tento repo RingRTC nesestavuje — jen stahuje ověřený tarball z GitHub Release forku.
 
 Nové Signal Desktop obvykle chce i novější RingRTC (např. 8.36 → 2.74: `AudioDeviceList`, `setAudioInputById`, `GroupCallSvcConfig`). Proto se RingRTC bumpuje **spolu** s mergem Signalu.
 

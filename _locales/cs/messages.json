@@ -692,9 +692,6 @@
   "icu:SafetyNumberViewer__KeyTransparency__popup--unavailable__body": {
     "messageformat": "Aplikace Signal může automaticky ověřit šifrování pouze v chatech, kde jste s někým propojeni prostřednictvím telefonního čísla. Pokud byl chat zahájen se společným uživatelským jménem nebo skupinou, ověřte koncové šifrování porovnáním čísel na předchozí obrazovce nebo naskenováním kódu na jejich zařízení."
   },
-  "icu:SafetyNumberViewer__KeyTransparency__popup__okay": {
-    "messageformat": "V pořádku"
-  },
   "icu:SafetyNumberNotReady__body": {
     "messageformat": "Jakmile si s někým vyměníte zprávy, bude pro daného člověka vytvořeno bezpečnostní číslo."
   },
@@ -721,9 +718,6 @@
   },
   "icu:KeyTransparencyOnboardingDialog__Title": {
     "messageformat": "Signal nyní podporuje automatické ověření šifrování"
-  },
-  "icu:KeyTransparencyOnboardingDialog__Description": {
-    "messageformat": "U kontaktů, se kterými jste propojeni pomocí telefonního čísla, může aplikace Signal automaticky potvrdit, zda je připojení zabezpečené, pomocí procesu zvaného transparentnost klíče. Pro větší bezpečnost můžete připojení i nadále ověřovat ručně pomocí QR kódu nebo porovnáním bezpečnostních čísel."
   },
   "icu:KeyTransparencyOnboardingDialog__Description-v2": {
     "messageformat": "<paragraph>U kontaktů, se kterými jste propojeni přes telefonní číslo, může Signal automaticky potvrdit zabezpečení spojení pomocí procesu transparentnosti klíče.</paragraph><paragraph>Pro větší bezpečnost můžete spojení i nadále ověřovat ručně pomocí QR kódu nebo porovnáním bezpečnostních čísel.</paragraph>"
@@ -808,6 +802,18 @@
   },
   "icu:Toast--ChatFolderCreated": {
     "messageformat": "Složka {chatFolderName} přidána"
+  },
+  "icu:Toast--LinkedDeviceAdded": {
+    "messageformat": "Nové zařízení {name} bylo úspěšně propojeno"
+  },
+  "icu:Toast--LinkedDeviceRemoved": {
+    "messageformat": "Propojení zařízení „{name}“ bylo zrušeno"
+  },
+  "icu:Toast--LinkedDeviceNameUpdated": {
+    "messageformat": "Název zařízení aktualizován"
+  },
+  "icu:Toast--LinkedDeviceSyncComplete": {
+    "messageformat": "Synchronizace zpráv dokončena"
   },
   "icu:cannotSelectPhotosAndVideosAlongWithFiles": {
     "messageformat": "Fotografie a videa nelze vybírat společně se soubory."
@@ -977,24 +983,6 @@
   "icu:sendMessageToContact": {
     "messageformat": "Odeslat zprávu"
   },
-  "icu:home": {
-    "messageformat": "domov"
-  },
-  "icu:work": {
-    "messageformat": "práce"
-  },
-  "icu:mobile": {
-    "messageformat": "mobil"
-  },
-  "icu:email": {
-    "messageformat": "e-mail"
-  },
-  "icu:phone": {
-    "messageformat": "telefon"
-  },
-  "icu:address": {
-    "messageformat": "adresa"
-  },
   "icu:poBox": {
     "messageformat": "P. O. BOX"
   },
@@ -1051,6 +1039,9 @@
   },
   "icu:videoCallingPermissionNeeded": {
     "messageformat": "Pro videohovory musíte aplikaci Signal Desktop povolit přístup ke kameře."
+  },
+  "icu:cameraPermissionNeeded": {
+    "messageformat": "Povolit aplikaci Signal Desktop přístup k vašemu fotoaparátu."
   },
   "icu:allowAccess": {
     "messageformat": "Povolit přístup"
@@ -1405,9 +1396,6 @@
   },
   "icu:PinMessageDisappearingMessagesWarningDialog__Description": {
     "messageformat": "Mizející zprávy budou po vypršení časového limitu odepnuty a zpráva bude z chatu odstraněna."
-  },
-  "icu:PinMessageDisappearingMessagesWarningDialog__Okay": {
-    "messageformat": "V pořádku"
   },
   "icu:PinnedMessagesBar__AccessibilityLabel": {
     "messageformat": "{pinsCount, plural, one {připnutá zpráva} few {připnuté zprávy} many {připnutých zpráv} other {připnutých zpráv}}"
@@ -2351,6 +2339,24 @@
   "icu:notificationPollVoteMessage": {
     "messageformat": "{sender} hlasoval/a v anketě: „{pollQuestion}“"
   },
+  "icu:notification--YouLinkedDevice--title": {
+    "messageformat": "Propojili jste nové zařízení"
+  },
+  "icu:notification--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}. Click to view."
+  },
+  "icu:megaphone--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}"
+  },
+  "icu:notification--YouLinkedDevice--view-button": {
+    "messageformat": "Zobrazit zařízení"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--title": {
+    "messageformat": "Propojení zařízení zrušeno"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--description": {
+    "messageformat": "The device that was linked on {day} at {time} is no longer linked."
+  },
   "icu:sendFailed": {
     "messageformat": "Odeslání se nezdařilo"
   },
@@ -2509,6 +2515,9 @@
   },
   "icu:ConversationDetails__GroupTerminatedBanner": {
     "messageformat": "Tato skupina byla ukončena"
+  },
+  "icu:ConversationDetails__NoLongerMemberBanner": {
+    "messageformat": "Už nejste členem této skupiny"
   },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "Zobrazit bezpečnostní číslo"
@@ -2903,6 +2912,15 @@
   "icu:stickers--StickerManager--ReceivedPacksDescription": {
     "messageformat": "Jakmile od někoho dostanete nálepku, její balíček se zobrazí zde."
   },
+  "icu:stickers--StickerManager--HiddenPacks": {
+    "messageformat": "Skryté balíčky nálepek"
+  },
+  "icu:stickers--StickerManager--ShowHiddenPacks": {
+    "messageformat": "Zobrazit skryté balíčky nálepek"
+  },
+  "icu:stickers--StickerManager--HideHiddenPacks": {
+    "messageformat": "Skrýt skryté balíčky nálepek"
+  },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "Instalovat"
   },
@@ -2915,17 +2933,44 @@
   "icu:stickers--StickerManager--UninstallWarning": {
     "messageformat": "Pravděpodobně nebudete moci přeinstalovat tento balíček nálepek, pokud již nemáte zdrojovou zprávu."
   },
+  "icu:stickers--StickerManager--UninstallWarning--Title": {
+    "messageformat": "Odebrat balíček nálepek?"
+  },
+  "icu:stickers--StickerManager--UninstallWarning--Body": {
+    "messageformat": "Tímto se odstraní tento balíček nálepek. Bez odkazu nebo zprávy s nálepkou jej nebude možné znovu přidat."
+  },
+  "icu:stickers--StickerManager--UninstallWarning--Remove": {
+    "messageformat": "Odebrat"
+  },
   "icu:stickers--StickerManagerHeader--All": {
     "messageformat": "Vše"
   },
   "icu:stickers--StickerManagerHeader--MyStickers": {
     "messageformat": "Moje nálepky"
   },
+  "icu:stickers--StickerManagerHidePackDialog--Title": {
+    "messageformat": "Skrýt balíček nálepek?"
+  },
+  "icu:stickers--StickerManagerHidePackDialog--Body": {
+    "messageformat": "Tímto se odstraní tento balíček nálepek. Bez odkazu nebo zprávy s nálepkou jej nebude možné znovu přidat."
+  },
+  "icu:stickers--StickerManagerHidePackDialog--Body-2": {
+    "messageformat": "Tímto skryjete tento balíček nálepek ze seznamu dostupných balíčků."
+  },
+  "icu:stickers--StickerManagerHidePackDialog--Hide": {
+    "messageformat": "Skrýt"
+  },
   "icu:stickers--StickerManagerPackContextMenu--Add": {
     "messageformat": "Přidat"
   },
   "icu:stickers--StickerManagerPackContextMenu--Remove": {
     "messageformat": "Odebrat"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Hide": {
+    "messageformat": "Skrýt"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Unhide": {
+    "messageformat": "Zobrazit skryté"
   },
   "icu:stickers--StickerManagerPackDragHandle--Label": {
     "messageformat": "Přetažením změníte pořadí balíčků nálepek"
@@ -2984,8 +3029,20 @@
   "icu:stickers--Toast--StickerFavoriteRemoved": {
     "messageformat": "Nálepka odstraněna z Oblíbených"
   },
+  "icu:stickers--Toast--StickerFavoritesHint": {
+    "messageformat": "Kliknutím pravým tlačítkem myši na nálepku ji přidáte do Oblíbených"
+  },
   "icu:stickers--Toast--StickerFavoritesTooMany": {
     "messageformat": "{count, plural, one {Do Oblíbených můžete přidat jen {count,number} nálepku} few {Do Oblíbených můžete přidat jen {count,number} nálepky} many {Do Oblíbených můžete přidat jen {count,number} nálepek} other {Do Oblíbených můžete přidat jen {count,number} nálepek}}"
+  },
+  "icu:stickers--Toast--StickerPackHidden": {
+    "messageformat": "Balíček nálepek byl skryt"
+  },
+  "icu:stickers--Toast--StickerPackHidden--Undo": {
+    "messageformat": "Zpět"
+  },
+  "icu:stickers--Toast--StickerPackUnhidden": {
+    "messageformat": "Skrytí balíčku nálepek bylo zrušeno"
   },
   "icu:stickers--ViewPack": {
     "messageformat": "Zobrazit balíček"
@@ -3211,18 +3268,6 @@
   },
   "icu:FunButton__Label--StickerPicker": {
     "messageformat": "Přidat nálepku"
-  },
-  "icu:FunPicker__Label--StickerReply": {
-    "messageformat": "Odpovědět"
-  },
-  "icu:FunPicker__Label--SendStickerReply": {
-    "messageformat": "Odeslat"
-  },
-  "icu:FunPicker__Label--CancelStickerReply": {
-    "messageformat": "Zrušit"
-  },
-  "icu:FunPicker__Label--Sticker": {
-    "messageformat": "Nálepka"
   },
   "icu:confirmation-dialog--Cancel": {
     "messageformat": "Zrušit"
@@ -3458,6 +3503,9 @@
   "icu:FormatMenu--guide--spoiler": {
     "messageformat": "Zastření"
   },
+  "icu:FormatMenu__ToolbarLabel": {
+    "messageformat": "Formátování textu"
+  },
   "icu:Keyboard--scroll-to-top": {
     "messageformat": "Přesunout se na začátek seznamu"
   },
@@ -3538,6 +3586,9 @@
   },
   "icu:ReactionsViewer--all": {
     "messageformat": "Vše"
+  },
+  "icu:ReactionViewer__Label": {
+    "messageformat": "Reakce"
   },
   "icu:SafetyTipsModal__Title-v2": {
     "messageformat": "Bezpečnostní tipy"
@@ -3974,9 +4025,6 @@
   "icu:CallControls__MenuItemRaiseHand--lower": {
     "messageformat": "Dát ruku dolů"
   },
-  "icu:callingDeviceSelection__settings": {
-    "messageformat": "Nastavení"
-  },
   "icu:callingDeviceSelection__settings-v2": {
     "messageformat": "Nastavení hovorů"
   },
@@ -4006,6 +4054,9 @@
   },
   "icu:calling__pip--off": {
     "messageformat": "Hovor přes celou obrazovku"
+  },
+  "icu:CallingPip__RegionLabel": {
+    "messageformat": "Hovor s {conversationTitle}"
   },
   "icu:calling__preview--maximize": {
     "messageformat": "Zvětšit náhled"
@@ -4081,9 +4132,6 @@
   },
   "icu:callingDeviceSelection__select--no-device": {
     "messageformat": "Žádná zařízení nejsou k dispozici"
-  },
-  "icu:callingDeviceSelection__select--default": {
-    "messageformat": "Výchozí"
   },
   "icu:callingDeviceSelection__select--default-nonwin": {
     "messageformat": "Výchozí: {deviceName}"
@@ -4162,9 +4210,6 @@
   },
   "icu:DebugLogErrorModal__SubmitDebugLog__Cancel": {
     "messageformat": "Ne, díky"
-  },
-  "icu:Confirmation--confirm": {
-    "messageformat": "V pořádku"
   },
   "icu:MessageMaxEditsModal__Title": {
     "messageformat": "Zprávu již nelze upravovat"
@@ -4454,17 +4499,26 @@
   "icu:GroupV2--member-remove--other--other": {
     "messageformat": "{adminName} odebral/a {memberName}."
   },
+  "icu:GroupV2--member-super-remove--other--other": {
+    "messageformat": "{adminName} odebral/a {memberName} a odstranil/a zprávy ze skupiny v jeho/jejím zařízení."
+  },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "{memberName} opustil/a skupinu."
   },
   "icu:GroupV2--member-remove--other--you": {
     "messageformat": "Odebrali jste {memberName}."
   },
+  "icu:GroupV2--member-remove-super--other--you": {
+    "messageformat": "Odebrali jste {memberName} a odstranili zprávy ze skupiny v jeho/jejím zařízení."
+  },
   "icu:GroupV2--member-remove--other--unknown": {
     "messageformat": "Člen odebral {memberName}."
   },
   "icu:GroupV2--member-remove--you--other": {
     "messageformat": "{adminName} vás odebral/a."
+  },
+  "icu:GroupV2--member-remove-super--you--other": {
+    "messageformat": "{adminName} vás odebral ze skupiny a smazal zprávy ze skupiny ve vašem zařízení."
   },
   "icu:GroupV2--member-remove--you--you": {
     "messageformat": "Opustili jste skupinu."
@@ -4703,8 +4757,14 @@
   "icu:GroupV2--terminated--you": {
     "messageformat": "Ukončili jste skupinu"
   },
+  "icu:GroupV2--terminated-super--you": {
+    "messageformat": "Ukončili jste skupinu a odstranili zprávy ze skupiny."
+  },
   "icu:GroupV2--terminated--other": {
     "messageformat": "{memberName} ukončil(a) skupinu"
+  },
+  "icu:GroupV2--terminated-super--other": {
+    "messageformat": "{memberName} ukončil/a skupinu a odstranil/a zprávy ze skupiny."
   },
   "icu:GroupV2--terminated--unknown": {
     "messageformat": "Tato skupina byla ukončena"
@@ -4718,23 +4778,14 @@
   "icu:GroupV1--Migration--learn-more": {
     "messageformat": "Zjistit více"
   },
-  "icu:GroupV1--Migration--migrate": {
-    "messageformat": "Aktualizovat"
-  },
   "icu:GroupV1--Migration--info--title": {
     "messageformat": "Co jsou Nové skupiny?"
-  },
-  "icu:GroupV1--Migration--migrate--title": {
-    "messageformat": "Aktualizovat na Novou skupinu"
   },
   "icu:GroupV1--Migration--info--summary": {
     "messageformat": "Nové skupiny mají funkce jako @zmínky a správci skupiny, a v budoucnu budou podporovat další funkce."
   },
   "icu:GroupV1--Migration--info--keep-history": {
     "messageformat": "Veškerá historie zpráv a médií byla zachována z doby před aktualizací."
-  },
-  "icu:GroupV1--Migration--migrate--keep-history": {
-    "messageformat": "Veškerá historie zpráv a médií bude zachována z doby před aktualizací."
   },
   "icu:GroupV1--Migration--info--invited--you": {
     "messageformat": "Chcete-li se k této skupině znovu připojit, musíte přijmout pozvání, a dokud ho nepřijmete, nebudete dostávat zprávy skupiny."
@@ -4747,15 +4798,6 @@
   },
   "icu:GroupV1--Migration--info--invited--count": {
     "messageformat": "{count, plural, one {{count,number} člen bude muset přijmout pozvánku, aby se mohl k této skupině znovu připojit, a dokud ji nepřijme, nebude dostávat zprávy skupiny.} few {{count,number} členové budou muset přijmout pozvánku, aby se mohli k této skupině znovu připojit, a dokud ji nepřijmou, nebudou dostávat zprávy skupiny.} many {{count,number} členů bude muset přijmout pozvánku, aby se mohli k této skupině znovu připojit, a dokud ji nepřijmou, nebude dostávat zprávy skupiny.} other {{count,number} členů bude muset přijmout pozvánku, aby se mohli k této skupině znovu připojit, a dokud ji nepřijmou, nebudou dostávat zprávy skupiny.}}"
-  },
-  "icu:GroupV1--Migration--info--removed--before--many": {
-    "messageformat": "Tito členové se nemohou připojit k Novým skupinám a budou ze skupiny odebráni:"
-  },
-  "icu:GroupV1--Migration--info--removed--before--one": {
-    "messageformat": "Tento člen se nemůže připojit k Novým skupinám a bude ze skupiny odebrán:"
-  },
-  "icu:GroupV1--Migration--info--removed--before--count": {
-    "messageformat": "{count, plural, one {{count,number} člen se nemůže připojit k Novým skupinám a bude ze skupiny odebrán.} few {{count,number} členové se nemohou připojit k Novým skupinám a budou ze skupiny odebráni.} many {{count,number} členů se nemůže připojit k Novým skupinám a budou ze skupiny odebráni.} other {{count,number} členů se nemůže připojit k Novým skupinám a budou ze skupiny odebráni.}}"
   },
   "icu:GroupV1--Migration--info--removed--after--many": {
     "messageformat": "Tito členové se nemohli připojit k Novým skupinám a byli ze skupiny odebráni:"
@@ -4865,6 +4907,9 @@
   "icu:BackupMediaDownloadProgress__title-paused": {
     "messageformat": "Synchronizace pozastavena"
   },
+  "icu:BackupMediaDownloadProgress__title-paused-for-call": {
+    "messageformat": "Synchronizace byla během hovoru pozastavena"
+  },
   "icu:BackupMediaDownloadProgress__title-idle": {
     "messageformat": "{currentSize} z {totalSize} obnoveno"
   },
@@ -4909,6 +4954,9 @@
   },
   "icu:BackupMediaDownloadProgressSettings__paused--description": {
     "messageformat": "Kliknutím na tlačítko „{resumeButtonText}“ pokračujte v synchronizaci"
+  },
+  "icu:BackupMediaDownloadProgressSettings__paused-for-call--description": {
+    "messageformat": "Po skončení hovoru bude synchronizace pokračovat"
   },
   "icu:BackupMediaDownloadProgressSettings__button-resume": {
     "messageformat": "Obnovit"
@@ -5038,6 +5086,9 @@
   },
   "icu:CompositionArea--group-terminated": {
     "messageformat": "Zprávy nelze odesílat, protože tato skupina byla ukončena."
+  },
+  "icu:CompositionArea--group-no-longer-member": {
+    "messageformat": "Nemůžete odeslat zprávu, protože už nejste členem této skupiny."
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "Zobrazit jednou"
@@ -5244,10 +5295,28 @@
     "messageformat": "Ukončit „{groupName}“?"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-content": {
-    "messageformat": "Členové už nebudou v této skupině moci posílat zprávy nebo zahajovat hovory. Budou informováni o tom, že jste skupinu ukončili, a nadále budou mít přístup k historii zpráv."
+    "messageformat": "Členové už nebudou moci ve skupině posílat zprávy nebo zahajovat hovory. Budou informováni o tom, že jste skupinu ukončili."
   },
   "icu:ConversationDetailsActions--terminate-group-modal-confirm": {
     "messageformat": "Ukončit skupinu"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete": {
+    "messageformat": "Ukončit skupinu a odstranit zprávy"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete-title": {
+    "messageformat": "Ukončit „{groupName}“ a odstranit skupinové zprávy u všech?"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
+    "messageformat": "Tímto se u všech členů odstraní skupinové zprávy, výpisy hovorů, příběhy a seznam členů. Název skupiny a informace o tom, kdo skupinu ukončil, zůstanou zachovány."
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
+    "messageformat": "Někteří členové nemohou odstraňovat zprávy"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-content": {
+    "messageformat": "Možnost odstranění zpráv není pro některé členy skupiny dostupná. Odstranit zprávy pro všechny ostatní?"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-delete": {
+    "messageformat": "Přesto odstranit zprávy"
   },
   "icu:ConversationDetailsActions--confirm-terminate-group-confirm-modal-content": {
     "messageformat": "Tímto bude skupina trvale ukončena. Opravdu chcete pokračovat?"
@@ -5628,9 +5697,6 @@
   "icu:DeleteAttachmentModal__Delete": {
     "messageformat": "Odstranit"
   },
-  "icu:DeleteAttachmentModal__Cancel": {
-    "messageformat": "Zrušit"
-  },
   "icu:SelectModeActions__toast--TooManyMessagesToForward": {
     "messageformat": "Přeposlat můžete maximálně 30 zpráv"
   },
@@ -5779,13 +5845,34 @@
     "messageformat": "Nedávno změnil/a jméno svého profilu z {oldName} na {newName}"
   },
   "icu:RemoveGroupMemberConfirmation__remove-button": {
-    "messageformat": "Odebrat ze skupiny"
+    "messageformat": "Odebrat"
+  },
+  "icu:RemoveGroupMemberConfirmation__remove-and-delete-data-button": {
+    "messageformat": "Odebrat a odstranit zprávy"
+  },
+  "icu:RemoveGroupMemberConfirmation__super-remove-not-supported-text": {
+    "messageformat": "Možnost odstranění zpráv není pro tohoto uživatele dostupná."
   },
   "icu:RemoveGroupMemberConfirmation__description": {
     "messageformat": "Odebrat „{name}“ ze skupiny?"
   },
   "icu:RemoveGroupMemberConfirmation__description__with-link": {
     "messageformat": "Odebrat „{name}“ ze skupiny? Nebude se moci znovu připojit přes odkaz na skupinu."
+  },
+  "icu:RemoveGroupMemberConfirmation__title": {
+    "messageformat": "Odebrat uživatele {name} ze skupiny?"
+  },
+  "icu:RemoveGroupMemberConfirmation__title--super-remove": {
+    "messageformat": "Odebrat „{name}“ a odstranit skupinové zprávy z jeho/jejího zařízení?"
+  },
+  "icu:RemoveGroupMemberConfirmation__description-2": {
+    "messageformat": "Daný člen dostane upozornění, že jste ho odstranili ze skupiny."
+  },
+  "icu:RemoveGroupMemberConfirmation__description--with-link": {
+    "messageformat": "Daný člen dostane upozornění, že jste ho odstranili ze skupiny. Nebude se moct znovu připojit přes odkaz na skupinu."
+  },
+  "icu:RemoveGroupMemberConfirmation__description--super-remove": {
+    "messageformat": "Tímto se z jeho/jejího zařízení odstraní všechny zprávy, výpisy hovorů, příběhy a seznam členů skupiny „{groupName}“. Název skupiny a informace o tom, kdo člena odebral, zůstanou zachovány."
   },
   "icu:CaptchaDialog__title": {
     "messageformat": "Ověřte, pokud chcete pokračovat v zasílání zpráv"
@@ -6274,6 +6361,9 @@
   "icu:Preferences__button--account": {
     "messageformat": "Účet"
   },
+  "icu:Preferences__button--linked-devices": {
+    "messageformat": "Propojená zařízení"
+  },
   "icu:Preferences__button--general": {
     "messageformat": "Obecné"
   },
@@ -6342,6 +6432,198 @@
   },
   "icu:Preferences--system": {
     "messageformat": "Systémový"
+  },
+  "icu:LinkDevice--OSPrompt--Mac": {
+    "messageformat": "propojit nové zařízení"
+  },
+  "icu:LinkDevice--OSPrompt--Windows": {
+    "messageformat": "K propojení nového zařízení ověřte svou identitu."
+  },
+  "icu:LinkDevice--OSPrompt--description--Linux": {
+    "messageformat": "Propojit zařízení"
+  },
+  "icu:LinkDevice--OSPrompt--message--Linux": {
+    "messageformat": "K propojeni nového zařízení je vyžadováno ověření."
+  },
+  "icu:Preferences--LinkedDevices--title": {
+    "messageformat": "Propojená zařízení"
+  },
+  "icu:Preferences--LinkedDevices--description": {
+    "messageformat": "Používejte Signal na dalším zařízení. Zprávy se budou synchronizovat s propojenými zařízeními. <learnMore>Zjistit více</learnMore>"
+  },
+  "icu:Preferences--LinkedDevices--button": {
+    "messageformat": "Propojit nové zařízení"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--title": {
+    "messageformat": "Propojená zařízení"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--defaultName": {
+    "messageformat": "Propojené zařízení"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--createdAt": {
+    "messageformat": "Propojeno: {date}"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--lastSeenAt": {
+    "messageformat": "Naposledy aktivní {date}"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--openMenu": {
+    "messageformat": "Otevřít nabídku"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--Menu--rename": {
+    "messageformat": "Přejmenovat"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--Menu--unlink": {
+    "messageformat": "Zrušit propojení"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--footer": {
+    "messageformat": "Zprávy a informace z chatů jsou na všech zařízeních chráněny koncovým šifrováním"
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--title": {
+    "messageformat": "Signal v propojeném zařízení"
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet1": {
+    "messageformat": "Všechny zprávy v propojených zařízeních jsou soukromé"
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet2": {
+    "messageformat": "Zprávy aplikace Signal se po propojení synchronizují s aplikací Signal v počítači."
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet3": {
+    "messageformat": "Ve svém druhém zařízení přejděte na stránku <linkToSignal>signal.org/download</linkToSignal>a nainstalujte si Signal"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--title": {
+    "messageformat": "Upravit název zařízení"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--title": {
+    "messageformat": "Název zařízení se nepodařilo změnit"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--description": {
+    "messageformat": "Název zařízení nelze změnit. Zkontrolujte připojení a zkuste to znovu."
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
+    "messageformat": "Zrušit propojení „{name}“"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--description": {
+    "messageformat": "Pokud zrušíte propojení tohoto zařízení, nebude už moci odesílat ani přijímat zprávy."
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--unlinkButton": {
+    "messageformat": "Zrušit propojení"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--title": {
+    "messageformat": "Propojení zařízení se nepodařilo zrušit"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--description": {
+    "messageformat": "Propojení zařízení nelze zrušit Zkontrolujte připojení a zkuste to znovu."
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
+    "messageformat": "Naskenujte QR kód"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--description": {
+    "messageformat": "Naskenujte QR kód zobrazený v zařízení, které chcete propojit"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--title": {
+    "messageformat": "Propojení zařízení se nezdařilo"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--description": {
+    "messageformat": "Ujistěte se, že máte nejnovější verzi aplikace Signal a že QR kód skenujete přímo odtud, a ne z jiné aplikaci."
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--retry-button": {
+    "messageformat": "Zkusit znovu"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--title": {
+    "messageformat": "Dokončit propojení"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--title": {
+    "messageformat": "Přenést historii zpráv"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--description": {
+    "messageformat": "Přenesete své textové zprávy a média za posledních 45 dní"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--title": {
+    "messageformat": "Nepřenášet"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--description": {
+    "messageformat": "Do propojeného zařízení nebudou přeneseny žádné staré zprávy ani média"
+  },
+  "icu:Preferences--LinkedDevices--TransferringMessagesDialog--title": {
+    "messageformat": "Synchronizace zpráv…"
+  },
+  "icu:Preferences--LinkedDevices--TransferringMessagesDialog--progress": {
+    "messageformat": "{percentage,number,percent} dokončeno"
+  },
+  "icu:Preferences--LinkedDevices--TransferringMessagesDialog--do-not-close": {
+    "messageformat": "Nezavírejte aplikaci Signal"
+  },
+  "icu:Preferences--LinkedDevices--LinkingDeviceDialog--title": {
+    "messageformat": "Propojování zařízení"
+  },
+  "icu:Preferences--LinkedDevices--LinkingDeviceDialog--progress": {
+    "messageformat": "Vaše zařízení se propojuje…"
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--title": {
+    "messageformat": "Propojení zařízení se nezdařilo"
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--description": {
+    "messageformat": "Něco se pokazilo! Zkontrolujte prosím, že jsou obě zařízení připojena k internetu, a zkuste to znovu."
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--contact-support": {
+    "messageformat": "Kontaktovat podporu"
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--learn-more": {
+    "messageformat": "Zjistit více"
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--retry": {
+    "messageformat": "Zkusit znovu"
+  },
+  "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--title": {
+    "messageformat": "Nedostatek úložného prostoru"
+  },
+  "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--description": {
+    "messageformat": "V zařízení nemáte dostatek volného místa pro přenos zpráv. Uvolněte místo a zkuste to znovu, nebo zařízení propojte bez přenosu zpráv."
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--title": {
+    "messageformat": "Synchronizace zpráv se nezdařila"
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--description": {
+    "messageformat": "Vaše zařízení bylo úspěšně propojeno, ale zprávy se nepodařilo přenést."
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--contact-support": {
+    "messageformat": "Kontaktovat podporu"
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--learn-more": {
+    "messageformat": "Zjistit více"
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--continue": {
+    "messageformat": "Pokračovat"
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--title": {
+    "messageformat": "Synchronizace zpráv se nezdařila"
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--description": {
+    "messageformat": "Vaše zprávy se nepodařilo přenést do propojeného zařízení. Můžete se pokusit o opětovné propojení a přenesení, nebo pokračovat bez přenosu historie zpráv."
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--continue-no-transfer": {
+    "messageformat": "Pokračovat bez přenosu"
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--retry": {
+    "messageformat": "Zkusit znovu"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--title": {
+    "messageformat": "Přiložit protokol ladění?"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--description": {
+    "messageformat": "Přiložení protokolu ladění nám pomůže problém diagnostikovat a opravit. Protokoly neobsahují žádné identifikační údaje. Tato možnost je volitelná."
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--include-log-checkbox": {
+    "messageformat": "Přiložit protokol ladění"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--view": {
+    "messageformat": "Zobrazit"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--no-thanks": {
+    "messageformat": "Ne, díky"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--contact-support": {
+    "messageformat": "Kontaktovat podporu"
   },
   "icu:Preferences--signal-login": {
     "messageformat": "Signal Login"
@@ -7189,6 +7471,18 @@
   "icu:Preferences__LanguageModal__Restart__Button": {
     "messageformat": "Restartovat"
   },
+  "icu:Preferences__TimeFormat__Label": {
+    "messageformat": "Time format"
+  },
+  "icu:Preferences__TimeFormat__System": {
+    "messageformat": "Systémový"
+  },
+  "icu:Preferences__TimeFormat__12Hour": {
+    "messageformat": "12-hour"
+  },
+  "icu:Preferences__TimeFormat__24Hour": {
+    "messageformat": "24-hour"
+  },
   "icu:Preferences__Privacy__Application": {
     "messageformat": "Aplikace"
   },
@@ -7283,7 +7577,8 @@
     "messageformat": "Buďte sami sebou v každé zprávě."
   },
   "icu:EntryPoint--link-button": {
-    "messageformat": "Propojit účet"
+    "messageformat": "Propojit účet",
+    "limit": 32
   },
   "icu:EntryPoint--more-options-button": {
     "messageformat": "Další možnosti"
@@ -8248,6 +8543,9 @@
   "icu:StoryDetailsModal__download-attachment": {
     "messageformat": "Stáhnout přílohu"
   },
+  "icu:StoryDetailsModal__more-actions": {
+    "messageformat": "Další akce"
+  },
   "icu:StoryViewsNRepliesModal__read-receipts-off": {
     "messageformat": "Povolte potvrzení o zobrazení, abyste viděli, kdo si vaše příběhy zobrazil. Otevřete aplikaci Signal na mobilním zařízení a přejděte do Nastavení > Příběhy."
   },
@@ -8403,9 +8701,6 @@
   },
   "icu:Quote__story-unavailable": {
     "messageformat": "Již není k dispozici"
-  },
-  "icu:ContextMenu--button": {
-    "messageformat": "Kontextová nabídka"
   },
   "icu:EditUsernameModalBody__username-label": {
     "messageformat": "Uživatelské jméno"
@@ -8881,6 +9176,21 @@
   },
   "icu:address-v2": {
     "messageformat": "Adresa"
+  },
+  "icu:Quote__unknown-group": {
+    "messageformat": "Neznámá skupina"
+  },
+  "icu:Quote__original-message-and-group-not-found": {
+    "messageformat": "Původní zpráva ani skupina nebyly nalezeny"
+  },
+  "icu:MessageContextMenu__reply-privately": {
+    "messageformat": "Odpovědět soukromě"
+  },
+  "icu:Toast--PrivateReplyNotSupported": {
+    "messageformat": "Tento člověk používá verzi aplikace Signal, která nepodporuje přímé odpovědi"
+  },
+  "icu:MessageContextMenu__reply-directly": {
+    "messageformat": "Odpovědět přímo"
   },
   "icu:WhatsNew__modal-title": {
     "messageformat": "Co je nového"
@@ -9359,21 +9669,6 @@
   "icu:WhatsNew__bugfixes--6": {
     "messageformat": "Drobná vylepšení, opravy chyb a zvýšení výkonu. Děkujeme, že používáte Signal!",
     "ignoreUnused": true
-  },
-  "icu:WhatsNew__8.32--0": {
-    "messageformat": "Filtr nepřečtených zpráv je nyní podporován i ve složkách a ve vyhledávání."
-  },
-  "icu:WhatsNew__8.32--1": {
-    "messageformat": "Spolehlivější odesílání i při slabém připojení. Díky, <GH3mmmbulus></GH3mmmbulus>!"
-  },
-  "icu:WhatsNew__8.32--2": {
-    "messageformat": "Zkratka „(N)“ teď správně odpovídá emoji palce dolů. Palec nahoru pro <lnicola></lnicola> za opravu chyby."
-  },
-  "icu:WhatsNew__8.34--0": {
-    "messageformat": "Podpora sdílení kontaktů."
-  },
-  "icu:WhatsNew__8.34--1": {
-    "messageformat": "Vylepšená správa a výkon připojených zvukových zařízení."
   },
   "icu:WhatsNew__8.36--0": {
     "messageformat": "Your top stickers now have a place to remain stuck. Add any sticker pack to your list of favorites so it's easy to stick with the ones you love."

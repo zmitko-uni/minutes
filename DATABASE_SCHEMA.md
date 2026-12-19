@@ -823,6 +823,35 @@ CREATE TABLE groupSendMemberEndorsement (
 </details>
 
 <details>
+<summary>Table: hidden_sticker_packs</summary>
+
+```sql
+CREATE TABLE hidden_sticker_packs (
+  packId TEXT NOT NULL,
+  packKey TEXT,
+  unhiddenAtTimestampMs INTEGER,
+  storageID TEXT,
+  storageVersion INTEGER,
+  storageUnknownFields BLOB,
+  storageNeedsSync INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (packId)
+) STRICT
+```
+
+<details>
+<summary>Index: hidden_sticker_packs → sqlite_autoindex_hidden_sticker_packs_1</summary>
+
+```text
+(404: SQL Not Found)
+```
+
+</details>
+
+---
+
+</details>
+
+<details>
 <summary>Table: chatFolders</summary>
 
 ```sql
@@ -1033,6 +1062,23 @@ CREATE INDEX kyberPreKeys_ourServiceId ON kyberPreKeys (ourServiceId)
 ```
 
 </details>
+
+---
+
+</details>
+
+<details>
+<summary>Table: linkedDevices</summary>
+
+```sql
+CREATE TABLE linkedDevices (
+  id INTEGER PRIMARY KEY NOT NULL,
+  createdAt INTEGER,
+  lastSeenAt INTEGER NOT NULL,
+  name TEXT,
+  registrationId INTEGER NOT NULL
+) STRICT
+```
 
 ---
 
@@ -2430,6 +2476,32 @@ CREATE INDEX preKeys_ourServiceId ON preKeys (ourServiceId)
 
 <details>
 <summary>Index: preKeys → sqlite_autoindex_preKeys_1</summary>
+
+```text
+(404: SQL Not Found)
+```
+
+</details>
+
+---
+
+</details>
+
+<details>
+<summary>Table: profiles</summary>
+
+```sql
+CREATE TABLE profiles (
+  conversationId TEXT NOT NULL REFERENCES conversations (id) ON DELETE CASCADE,
+  etag BLOB,
+  etagProfileKeyVersion TEXT,
+  etagStateHash BLOB,
+  PRIMARY KEY (conversationId)
+) STRICT
+```
+
+<details>
+<summary>Index: profiles → sqlite_autoindex_profiles_1</summary>
 
 ```text
 (404: SQL Not Found)

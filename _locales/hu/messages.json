@@ -692,9 +692,6 @@
   "icu:SafetyNumberViewer__KeyTransparency__popup--unavailable__body": {
     "messageformat": "A Signal csak azokban a csevegésekben tudja automatikusan ellenőrizni a titkosítást, ahol telefonszámon keresztül vagy kapcsolatban valakivel. Ha a csevegést közös felhasználónévvel vagy csoporttal indították, ellenőrizd a végpontok közötti titkosítást az előző képernyőn látható számok összehasonlításával vagy az eszközön található kód beolvasásával."
   },
-  "icu:SafetyNumberViewer__KeyTransparency__popup__okay": {
-    "messageformat": "OK"
-  },
   "icu:SafetyNumberNotReady__body": {
     "messageformat": "A rendszer létrehoz egy biztonsági számot ezzel a személlyel, miután üzenetet váltott vele."
   },
@@ -721,9 +718,6 @@
   },
   "icu:KeyTransparencyOnboardingDialog__Title": {
     "messageformat": "A Signal mostantól automatikusan ellenőrizheti a titkosítást."
-  },
-  "icu:KeyTransparencyOnboardingDialog__Description": {
-    "messageformat": "Azoknál a névjegyeknél, amelyekhez telefonszámon keresztül kapcsolódsz, a Signal egy kulcsátláthatóságnak nevezett folyamat segítségével automatikusan megerősítheti, hogy a kapcsolat biztonságos-e. A fokozott biztonság érdekében továbbra is ellenőrizheted manuálisan a névjegyeket egy QR-kóddal vagy biztonsági számok összehasonlításával."
   },
   "icu:KeyTransparencyOnboardingDialog__Description-v2": {
     "messageformat": "<paragraph>Azoknál a névjegyeknél, amelyekhez telefonszámon keresztül kapcsolódsz, a Signal egy kulcsátláthatóságnak nevezett folyamat segítségével automatikusan megerősítheti, hogy a kapcsolat biztonságos-e.</paragraph><paragraph>A fokozott biztonság érdekében továbbra is ellenőrizheted a névjegyeket manuálisan egy QR-kóddal vagy a biztonsági számok összehasonlításával.</paragraph>"
@@ -808,6 +802,18 @@
   },
   "icu:Toast--ChatFolderCreated": {
     "messageformat": "{chatFolderName} mappa hozzáadva"
+  },
+  "icu:Toast--LinkedDeviceAdded": {
+    "messageformat": "Új eszköz ({name}) sikeresen összekapcsolva"
+  },
+  "icu:Toast--LinkedDeviceRemoved": {
+    "messageformat": "„{name}” társítás megszüntetve"
+  },
+  "icu:Toast--LinkedDeviceNameUpdated": {
+    "messageformat": "Eszköz neve frissítve"
+  },
+  "icu:Toast--LinkedDeviceSyncComplete": {
+    "messageformat": "Az üzenetszinkronizálás befejeződött"
   },
   "icu:cannotSelectPhotosAndVideosAlongWithFiles": {
     "messageformat": "Nem választhatsz ki képeket és videókat fájlokkal együtt."
@@ -977,24 +983,6 @@
   "icu:sendMessageToContact": {
     "messageformat": "Üzenet küldése"
   },
-  "icu:home": {
-    "messageformat": "otthoni"
-  },
-  "icu:work": {
-    "messageformat": "munkahelyi"
-  },
-  "icu:mobile": {
-    "messageformat": "mobil"
-  },
-  "icu:email": {
-    "messageformat": "e-mail"
-  },
-  "icu:phone": {
-    "messageformat": "telefonszám"
-  },
-  "icu:address": {
-    "messageformat": "cím"
-  },
   "icu:poBox": {
     "messageformat": "Postafiók"
   },
@@ -1051,6 +1039,9 @@
   },
   "icu:videoCallingPermissionNeeded": {
     "messageformat": "Videóhívás indításához engedélyezd, hogy a Signal Desktop hozzáférjen kamerádhoz!"
+  },
+  "icu:cameraPermissionNeeded": {
+    "messageformat": "Engedélyezd a Signal Desktop számára a kamerához való hozzáférést."
   },
   "icu:allowAccess": {
     "messageformat": "Hozzáférés engedélyezése"
@@ -1405,9 +1396,6 @@
   },
   "icu:PinMessageDisappearingMessagesWarningDialog__Description": {
     "messageformat": "Az eltűnő üzenetek rögzítése akkor lesz feloldva, amikor az időzítőjük lejár, és az üzenet eltávolításra kerül a csevegésből."
-  },
-  "icu:PinMessageDisappearingMessagesWarningDialog__Okay": {
-    "messageformat": "OK"
   },
   "icu:PinnedMessagesBar__AccessibilityLabel": {
     "messageformat": "{pinsCount, plural, one {Rögzített üzenetek} other {Rögzített üzenetek}}"
@@ -2351,6 +2339,24 @@
   "icu:notificationPollVoteMessage": {
     "messageformat": "{sender} szavazott a szavazáson: „{pollQuestion}”"
   },
+  "icu:notification--YouLinkedDevice--title": {
+    "messageformat": "Összekapcsoltál egy új eszközt"
+  },
+  "icu:notification--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}. Click to view."
+  },
+  "icu:megaphone--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}"
+  },
+  "icu:notification--YouLinkedDevice--view-button": {
+    "messageformat": "Eszköz megtekintése"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--title": {
+    "messageformat": "Eszköz leválasztva"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--description": {
+    "messageformat": "The device that was linked on {day} at {time} is no longer linked."
+  },
   "icu:sendFailed": {
     "messageformat": "Küldés sikertelen"
   },
@@ -2509,6 +2515,9 @@
   },
   "icu:ConversationDetails__GroupTerminatedBanner": {
     "messageformat": "Ez a csoport megszűnt"
+  },
+  "icu:ConversationDetails__NoLongerMemberBanner": {
+    "messageformat": "Már nem vagy tagja ennek a csoportnak"
   },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "Biztonsági szám megjelenítése"
@@ -2903,6 +2912,15 @@
   "icu:stickers--StickerManager--ReceivedPacksDescription": {
     "messageformat": "Amikor matricát kapsz valakitől, a matricacsomag itt jelenik meg."
   },
+  "icu:stickers--StickerManager--HiddenPacks": {
+    "messageformat": "Rejtett matricacsomagok"
+  },
+  "icu:stickers--StickerManager--ShowHiddenPacks": {
+    "messageformat": "Rejtett matricacsomagok megjelenítése"
+  },
+  "icu:stickers--StickerManager--HideHiddenPacks": {
+    "messageformat": "Rejtett matricacsomagok elrejtése"
+  },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "Telepítés"
   },
@@ -2915,17 +2933,44 @@
   "icu:stickers--StickerManager--UninstallWarning": {
     "messageformat": "Ha kitörlöd a matricákat tartalmazó eredeti üzeneteket, akkor már nem fogod tudni újratelepíteni ezt a matricacsomagot."
   },
+  "icu:stickers--StickerManager--UninstallWarning--Title": {
+    "messageformat": "Matricacsomag eltávolítása?"
+  },
+  "icu:stickers--StickerManager--UninstallWarning--Body": {
+    "messageformat": "Ez eltávolítja a matricacsomagot. Link vagy matricaüzenet nélkül nem adhatod hozzá újra."
+  },
+  "icu:stickers--StickerManager--UninstallWarning--Remove": {
+    "messageformat": "Eltávolítás"
+  },
   "icu:stickers--StickerManagerHeader--All": {
     "messageformat": "Összes"
   },
   "icu:stickers--StickerManagerHeader--MyStickers": {
     "messageformat": "Matricáim"
   },
+  "icu:stickers--StickerManagerHidePackDialog--Title": {
+    "messageformat": "Matricacsomag elrejtése?"
+  },
+  "icu:stickers--StickerManagerHidePackDialog--Body": {
+    "messageformat": "Ez eltávolítja a matricacsomagot. Link vagy matricaüzenet nélkül nem adhatod hozzá újra."
+  },
+  "icu:stickers--StickerManagerHidePackDialog--Body-2": {
+    "messageformat": "Ez elrejti a matricacsomagot az elérhető csomagok közül."
+  },
+  "icu:stickers--StickerManagerHidePackDialog--Hide": {
+    "messageformat": "Elrejtés"
+  },
   "icu:stickers--StickerManagerPackContextMenu--Add": {
     "messageformat": "Hozzáadás"
   },
   "icu:stickers--StickerManagerPackContextMenu--Remove": {
     "messageformat": "Eltávolítás"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Hide": {
+    "messageformat": "Elrejtés"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Unhide": {
+    "messageformat": "Felfedés"
   },
   "icu:stickers--StickerManagerPackDragHandle--Label": {
     "messageformat": "A matricacsomag átrendezéséhez húzd be"
@@ -2984,8 +3029,20 @@
   "icu:stickers--Toast--StickerFavoriteRemoved": {
     "messageformat": "Matrica eltávolítva a Kedvencek közül"
   },
+  "icu:stickers--Toast--StickerFavoritesHint": {
+    "messageformat": "Kattints jobb gombbal egy matricára a Kedvencekhez való hozzáadáshoz"
+  },
   "icu:stickers--Toast--StickerFavoritesTooMany": {
     "messageformat": "{count, plural, one {Csak {count,number} matricát adhatsz hozzá a Kedvencekhez} other {Csak {count,number} matricát adhatsz hozzá a Kedvencekhez}}"
+  },
+  "icu:stickers--Toast--StickerPackHidden": {
+    "messageformat": "Matricacsomag elrejtve"
+  },
+  "icu:stickers--Toast--StickerPackHidden--Undo": {
+    "messageformat": "Visszavonás"
+  },
+  "icu:stickers--Toast--StickerPackUnhidden": {
+    "messageformat": "Matricacsomag elrejtésének feloldása"
   },
   "icu:stickers--ViewPack": {
     "messageformat": "Csomag megtekintése"
@@ -3211,18 +3268,6 @@
   },
   "icu:FunButton__Label--StickerPicker": {
     "messageformat": "Matrica hozzáadás"
-  },
-  "icu:FunPicker__Label--StickerReply": {
-    "messageformat": "Válasz"
-  },
-  "icu:FunPicker__Label--SendStickerReply": {
-    "messageformat": "Küldés"
-  },
-  "icu:FunPicker__Label--CancelStickerReply": {
-    "messageformat": "Mégse"
-  },
-  "icu:FunPicker__Label--Sticker": {
-    "messageformat": "Matrica"
   },
   "icu:confirmation-dialog--Cancel": {
     "messageformat": "Mégse"
@@ -3458,6 +3503,9 @@
   "icu:FormatMenu--guide--spoiler": {
     "messageformat": "Kitakarás"
   },
+  "icu:FormatMenu__ToolbarLabel": {
+    "messageformat": "Szövegformázás"
+  },
   "icu:Keyboard--scroll-to-top": {
     "messageformat": "Görgetés a lista tetejére"
   },
@@ -3538,6 +3586,9 @@
   },
   "icu:ReactionsViewer--all": {
     "messageformat": "Összes"
+  },
+  "icu:ReactionViewer__Label": {
+    "messageformat": "Reakciók"
   },
   "icu:SafetyTipsModal__Title-v2": {
     "messageformat": "Biztonsági tippek"
@@ -3974,9 +4025,6 @@
   "icu:CallControls__MenuItemRaiseHand--lower": {
     "messageformat": "Kéz letétele"
   },
-  "icu:callingDeviceSelection__settings": {
-    "messageformat": "Beállítások"
-  },
   "icu:callingDeviceSelection__settings-v2": {
     "messageformat": "Hívás beállításai"
   },
@@ -4006,6 +4054,9 @@
   },
   "icu:calling__pip--off": {
     "messageformat": "Hívás teljes képernyőre"
+  },
+  "icu:CallingPip__RegionLabel": {
+    "messageformat": "Hívás vele: {conversationTitle}"
   },
   "icu:calling__preview--maximize": {
     "messageformat": "Előnézet maximalizálása"
@@ -4081,9 +4132,6 @@
   },
   "icu:callingDeviceSelection__select--no-device": {
     "messageformat": "Nincs elérhető eszköz"
-  },
-  "icu:callingDeviceSelection__select--default": {
-    "messageformat": "Alapértelmezett"
   },
   "icu:callingDeviceSelection__select--default-nonwin": {
     "messageformat": "Alapértelmezett: {deviceName}"
@@ -4162,9 +4210,6 @@
   },
   "icu:DebugLogErrorModal__SubmitDebugLog__Cancel": {
     "messageformat": "Nem, köszönöm"
-  },
-  "icu:Confirmation--confirm": {
-    "messageformat": "OK"
   },
   "icu:MessageMaxEditsModal__Title": {
     "messageformat": "Az üzenet nem szerkeszthető"
@@ -4454,17 +4499,26 @@
   "icu:GroupV2--member-remove--other--other": {
     "messageformat": "{adminName} eltávolította {memberName} felhasználót."
   },
+  "icu:GroupV2--member-super-remove--other--other": {
+    "messageformat": "{adminName} eltávolította {memberName} felhasználót és törölte a csoport üzeneteit az eszközén."
+  },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "{memberName} kilépett a csoportból."
   },
   "icu:GroupV2--member-remove--other--you": {
     "messageformat": "Eltávolítottad {memberName} felhasználót."
   },
+  "icu:GroupV2--member-remove-super--other--you": {
+    "messageformat": "Eltávolítottad {memberName} felhasználót és törölted a csoport üzeneteit az eszközén."
+  },
   "icu:GroupV2--member-remove--other--unknown": {
     "messageformat": "Egy tag eltávolította {memberName} felhasználót."
   },
   "icu:GroupV2--member-remove--you--other": {
     "messageformat": "{adminName} eltávolított téged."
+  },
+  "icu:GroupV2--member-remove-super--you--other": {
+    "messageformat": "{adminName} eltávolított téged, és törölte a csoportos üzeneteket az eszközödön."
   },
   "icu:GroupV2--member-remove--you--you": {
     "messageformat": "Kiléptél a csoportból."
@@ -4703,8 +4757,14 @@
   "icu:GroupV2--terminated--you": {
     "messageformat": "Megszüntetted a csoportot"
   },
+  "icu:GroupV2--terminated-super--you": {
+    "messageformat": "Lezártad a csoportot, és törölted az összes csoportos üzenetet."
+  },
   "icu:GroupV2--terminated--other": {
     "messageformat": "{memberName} megszüntette a csoportot"
+  },
+  "icu:GroupV2--terminated-super--other": {
+    "messageformat": "{memberName} lezárta a csoportot, és törölte az összes csoportos üzenetet."
   },
   "icu:GroupV2--terminated--unknown": {
     "messageformat": "Ez a csoport megszűnt."
@@ -4718,23 +4778,14 @@
   "icu:GroupV1--Migration--learn-more": {
     "messageformat": "Tudj meg többet"
   },
-  "icu:GroupV1--Migration--migrate": {
-    "messageformat": "Frissítés"
-  },
   "icu:GroupV1--Migration--info--title": {
     "messageformat": "Mik azok az új típusú csoportok?"
-  },
-  "icu:GroupV1--Migration--migrate--title": {
-    "messageformat": "Frissítés új típusú csoportra"
   },
   "icu:GroupV1--Migration--info--summary": {
     "messageformat": "Az új típusú csoportok olyan új funkcionalitással rendelkeznek, mint például az @említések és a csoportadminok kinevezése, azonban a jövőben újabb képességek hozzáadása várható."
   },
   "icu:GroupV1--Migration--info--keep-history": {
     "messageformat": "Megtartottuk a frissítés előtti üzenet-előzményeket és médiafájlokat."
-  },
-  "icu:GroupV1--Migration--migrate--keep-history": {
-    "messageformat": "A frissítés előtti üzenet-előzmények és médiafájlok meg lesznek tartva."
   },
   "icu:GroupV1--Migration--info--invited--you": {
     "messageformat": "Csak egy újabb meghívó elfogadása után fogsz tudni újra csatlakozni a csoporthoz. Amíg ez nem történik meg, addig nem fogsz innen üzeneteket kapni."
@@ -4747,15 +4798,6 @@
   },
   "icu:GroupV1--Migration--info--invited--count": {
     "messageformat": "{count, plural, one {{count,number} tagnak el kell fogadnia a meghívást, hogy ismét csatlakozhasson ehhez a csoporthoz, és addig nem kap csoportüzeneteket, amíg el nem fogadja.} other {{count,number} tagnak el kell fogadnia a meghívást, hogy ismét csatlakozhasson ehhez a csoporthoz, és addig nem kap csoportüzeneteket, amíg el nem fogadja.}}"
-  },
-  "icu:GroupV1--Migration--info--removed--before--many": {
-    "messageformat": "Az alábbi tagok nem tudnak az Új csoportba belépni, ezért eltávolításra kerülnek:"
-  },
-  "icu:GroupV1--Migration--info--removed--before--one": {
-    "messageformat": "Az alábbi tag nem tud az Új csoportba belépni, ezért eltávolításra kerül:"
-  },
-  "icu:GroupV1--Migration--info--removed--before--count": {
-    "messageformat": "{count, plural, one {{count,number} tag nem tud csatlakozni Új csoportokhoz, ezért eltávolítjuk a csoportból.} other {{count,number} tag nem tud csatlakozni Új csoportokhoz, ezért eltávolítjuk a csoportból.}}"
   },
   "icu:GroupV1--Migration--info--removed--after--many": {
     "messageformat": "Az alábbi tagok nem tudtak az Új csoportba belépni, ezért eltávolításra kerültek:"
@@ -4865,6 +4907,9 @@
   "icu:BackupMediaDownloadProgress__title-paused": {
     "messageformat": "Szinkronizálás szünetel"
   },
+  "icu:BackupMediaDownloadProgress__title-paused-for-call": {
+    "messageformat": "A szinkronizálás szünetel hívás közben"
+  },
   "icu:BackupMediaDownloadProgress__title-idle": {
     "messageformat": "{currentSize}/{totalSize} visszaállítva"
   },
@@ -4909,6 +4954,9 @@
   },
   "icu:BackupMediaDownloadProgressSettings__paused--description": {
     "messageformat": "A szinkronizálás folytatásához kattints a(z) „{resumeButtonText}” gombra"
+  },
+  "icu:BackupMediaDownloadProgressSettings__paused-for-call--description": {
+    "messageformat": "A szinkronizálás folytatódik a hívás után"
   },
   "icu:BackupMediaDownloadProgressSettings__button-resume": {
     "messageformat": "Folytatás"
@@ -5038,6 +5086,9 @@
   },
   "icu:CompositionArea--group-terminated": {
     "messageformat": "Nem tudsz üzenetet küldeni, mert ez a csoport megszűnt."
+  },
+  "icu:CompositionArea--group-no-longer-member": {
+    "messageformat": "Nem küldhetsz üzeneteket, mert már nem vagy tagja ennek a csoportnak."
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "Megtekintés egyszer"
@@ -5244,10 +5295,28 @@
     "messageformat": "„{groupName}” megszüntetése?"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-content": {
-    "messageformat": "A tagok a továbbiakban nem tudnak üzeneteket küldeni vagy hívásokat kezdeményezni a csoportban. Értesítést kapnak arról, hogy megszüntetted a csoportot, de továbbra is hozzáférhetnek az üzenetelőzményekhez."
+    "messageformat": "A tagok a továbbiakban nem tudnak üzeneteket küldeni vagy hívásokat kezdeményezni a csoportban. Értesítést kapnak arról, hogy lezártad a csoportot."
   },
   "icu:ConversationDetailsActions--terminate-group-modal-confirm": {
     "messageformat": "Csoport megszüntetése"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete": {
+    "messageformat": "Csoport lezárása és üzenetek törlése"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete-title": {
+    "messageformat": "Lezárod a(z) „{groupName}” csoportot, és törlöd a csoportüzeneteket mindenki számára?"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
+    "messageformat": "Ez törli a csoport üzeneteit, hívásnaplóit, történeteit és taglistáját az összes tag számára. A csoport neve és a csoportot lezáró személy neve megmarad."
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
+    "messageformat": "Néhány tag nem tud üzeneteket törölni"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-content": {
+    "messageformat": "Az üzenetek törlése nem érhető el egyes csoporttagok számára. Üzenetek törlése mindenki más számára?"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-delete": {
+    "messageformat": "Üzenetek törlése mindenképp"
   },
   "icu:ConversationDetailsActions--confirm-terminate-group-confirm-modal-content": {
     "messageformat": "Ez véglegesen megszünteti a csoportot. Biztosan szeretnéd folytatni?"
@@ -5628,9 +5697,6 @@
   "icu:DeleteAttachmentModal__Delete": {
     "messageformat": "Törlés"
   },
-  "icu:DeleteAttachmentModal__Cancel": {
-    "messageformat": "Mégse"
-  },
   "icu:SelectModeActions__toast--TooManyMessagesToForward": {
     "messageformat": "Maximálisan 30 üzenetet továbbíthatsz"
   },
@@ -5779,13 +5845,34 @@
     "messageformat": "Nemrég megváltoztatta profilnevét {oldName} névről {newName} névre"
   },
   "icu:RemoveGroupMemberConfirmation__remove-button": {
-    "messageformat": "Eltávolítás a csoportból"
+    "messageformat": "Eltávolítás"
+  },
+  "icu:RemoveGroupMemberConfirmation__remove-and-delete-data-button": {
+    "messageformat": "Üzenetek eltávolítása és törlése"
+  },
+  "icu:RemoveGroupMemberConfirmation__super-remove-not-supported-text": {
+    "messageformat": "Az üzenetek törlése nem érhető el ennél a felhasználónál."
   },
   "icu:RemoveGroupMemberConfirmation__description": {
     "messageformat": "„{name}\" eltávolítása a csoportból?"
   },
   "icu:RemoveGroupMemberConfirmation__description__with-link": {
     "messageformat": "Eltávolítod „{name}\" felhasználót a csoportból? A jövőben nem lesz képes csatlakozni a csoporthivatkozás segítségével."
+  },
+  "icu:RemoveGroupMemberConfirmation__title": {
+    "messageformat": "Eltávolítod „{name}” felhasználót a csoportból?"
+  },
+  "icu:RemoveGroupMemberConfirmation__title--super-remove": {
+    "messageformat": "Eltávolítod „{name}” felhasználót és törlöd a csoportos üzeneteket az eszközéről?"
+  },
+  "icu:RemoveGroupMemberConfirmation__description-2": {
+    "messageformat": "Értesítést kapnak arról, hogy eltávolítottad őket a csoportból."
+  },
+  "icu:RemoveGroupMemberConfirmation__description--with-link": {
+    "messageformat": "Értesítést kap arról, hogy eltávolítottad a csoportból. Nem fog tudni újra csatlakozni a csoporthoz a linken keresztül."
+  },
+  "icu:RemoveGroupMemberConfirmation__description--super-remove": {
+    "messageformat": "Ez törli az összes üzenetet, hívásnaplót, történetet és taglistát a(z) „{groupName}” csoportból az eszközén. A csoport neve, és hogy ki távolította el, megmarad."
   },
   "icu:CaptchaDialog__title": {
     "messageformat": "Az üzenetküldés folytatásához ellenőrzés szükséges"
@@ -6274,6 +6361,9 @@
   "icu:Preferences__button--account": {
     "messageformat": "Fiók"
   },
+  "icu:Preferences__button--linked-devices": {
+    "messageformat": "Párosított eszközök"
+  },
   "icu:Preferences__button--general": {
     "messageformat": "Általános"
   },
@@ -6342,6 +6432,198 @@
   },
   "icu:Preferences--system": {
     "messageformat": "Rendszer"
+  },
+  "icu:LinkDevice--OSPrompt--Mac": {
+    "messageformat": "Új eszköz összekapcsolása"
+  },
+  "icu:LinkDevice--OSPrompt--Windows": {
+    "messageformat": "Új eszköz összekapcsolásához igazold a személyazonosságod."
+  },
+  "icu:LinkDevice--OSPrompt--description--Linux": {
+    "messageformat": "Kapcsolj össze egy eszközt"
+  },
+  "icu:LinkDevice--OSPrompt--message--Linux": {
+    "messageformat": "Új eszköz csatlakoztatásához hitelesítés szükséges."
+  },
+  "icu:Preferences--LinkedDevices--title": {
+    "messageformat": "Társított eszközök"
+  },
+  "icu:Preferences--LinkedDevices--description": {
+    "messageformat": "Használd a Signalt egy másik eszközön. Üzeneteid szinkronizálódnak a kapcsolt eszközökkel. <learnMore>Tudj meg többet</learnMore>"
+  },
+  "icu:Preferences--LinkedDevices--button": {
+    "messageformat": "Új eszköz összekapcsolása"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--title": {
+    "messageformat": "Társított eszközök"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--defaultName": {
+    "messageformat": "Kapcsolt eszköz"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--createdAt": {
+    "messageformat": "Társítva: {date}"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--lastSeenAt": {
+    "messageformat": "Utoljára aktív: {date}"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--openMenu": {
+    "messageformat": "Menü megnyitása"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--Menu--rename": {
+    "messageformat": "Átnevezés"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--Menu--unlink": {
+    "messageformat": "Társítás megszüntetése"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--footer": {
+    "messageformat": "Az üzeneteket és a csevegési információkat végpontok közötti titkosítás védi minden eszközön"
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--title": {
+    "messageformat": "Signal egy kapcsolt eszközön"
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet1": {
+    "messageformat": "A kapcsolt eszközökön minden üzenet privát"
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet2": {
+    "messageformat": "A Signal-üzenetek szinkronizálva vannak az asztali számítógépeden megtalálható Signallal, miután összekapcsolásra kerültek."
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet3": {
+    "messageformat": "Látogass el a <linkToSignal>signal.org/download</linkToSignal> oldalra a másik eszközödön a Signal telepítéséhez"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--title": {
+    "messageformat": "Eszköz nevének szerkesztése"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--title": {
+    "messageformat": "Az eszköznév nem módosítható."
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--description": {
+    "messageformat": "Az eszköznév nem módosítható. Ellenőrizd az internetkapcsolatodat, és próbáld újra!"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
+    "messageformat": "{name} társításának megszüntetése"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--description": {
+    "messageformat": "Ha ezen eszköz a társítása megszűnik, a jövőben nem lesz képes üzeneteket küldeni és fogadni."
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--unlinkButton": {
+    "messageformat": "Társítás megszüntetése"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--title": {
+    "messageformat": "Az eszköz összekapcsolásának megszüntetése sikertelen"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--description": {
+    "messageformat": "Az eszköz összekapcsolásának megszüntetése nem lehetséges. Ellenőrizd az internetkapcsolatodat, és próbáld újra!"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
+    "messageformat": "QR-kód beolvasása"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--description": {
+    "messageformat": "Szkenneld be az eszközön megjelenített QR kódot a társításhoz!"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--title": {
+    "messageformat": "Készülék társítása sikertelen"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--description": {
+    "messageformat": "Győződj meg róla, hogy a Signal legújabb verzióját használod, és a Signalból olvasol be egy QR-kódot, nem pedig egy másik alkalmazásból."
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--retry-button": {
+    "messageformat": "Újra"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--title": {
+    "messageformat": "Társítás véglegesítése"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--title": {
+    "messageformat": "Üzenetelőzmények áthelyezése"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--description": {
+    "messageformat": "Helyezd át a szöveges üzeneteidet és az elmúlt 45 nap médiatartalmát"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--title": {
+    "messageformat": "Nem kerül áthelyezésre"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--description": {
+    "messageformat": "A régi üzenetek vagy médiafájlok mostantól nem kerülnek áthelyezésre a kapcsolt eszközeidre"
+  },
+  "icu:Preferences--LinkedDevices--TransferringMessagesDialog--title": {
+    "messageformat": "Üzenetek szinkronizálása..."
+  },
+  "icu:Preferences--LinkedDevices--TransferringMessagesDialog--progress": {
+    "messageformat": "{percentage,number,percent} teljes"
+  },
+  "icu:Preferences--LinkedDevices--TransferringMessagesDialog--do-not-close": {
+    "messageformat": "Ne zárd be a Signalt"
+  },
+  "icu:Preferences--LinkedDevices--LinkingDeviceDialog--title": {
+    "messageformat": "Eszköz társítása"
+  },
+  "icu:Preferences--LinkedDevices--LinkingDeviceDialog--progress": {
+    "messageformat": "Az eszközöd összekapcsolása folyamatban van..."
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--title": {
+    "messageformat": "Készülék társítása sikertelen"
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--description": {
+    "messageformat": "Probléma merült fel! Kérjük, győződj meg arról, hogy mindkét eszköz csatlakozik az internethez, majd próbáld újra."
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--contact-support": {
+    "messageformat": "Segítségkérés"
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--learn-more": {
+    "messageformat": "Tudj meg többet!"
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--retry": {
+    "messageformat": "Újra"
+  },
+  "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--title": {
+    "messageformat": "Nincs elég tárhely"
+  },
+  "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--description": {
+    "messageformat": "Nincs elég szabad tárhely az eszközödön az üzenetek átviteléhez. Szabadíts fel tárhelyet, és próbáld újra, vagy csatlakoztasd eszközödet üzenetek átvitele nélkül."
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--title": {
+    "messageformat": "Az üzenetek szinkronizálása sikertelen"
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--description": {
+    "messageformat": "Eszközöd összekapcsolása sikeresen megtörtént, de az üzenetek átvitele nem sikerült."
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--contact-support": {
+    "messageformat": "Segítségkérés"
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--learn-more": {
+    "messageformat": "Tudj meg többet!"
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--continue": {
+    "messageformat": "Folytatás"
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--title": {
+    "messageformat": "Az üzenetek szinkronizálása sikertelen"
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--description": {
+    "messageformat": "Az üzeneteidet nem sikerült átvinni a kapcsolt eszközre. Megpróbálhatod újra összekapcsolni és átvinni, vagy folytathatod az üzenet-előzmények átvitele nélkül."
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--continue-no-transfer": {
+    "messageformat": "Folytatás átvitel nélkül"
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--retry": {
+    "messageformat": "Újra"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--title": {
+    "messageformat": "Csatolod a hibanaplót?"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--description": {
+    "messageformat": "A hibanapló beillesztése segít a probléma diagnosztizálásában és megoldásában, és nem tartalmaz azonosító információkat. Ez a lépés nem kötelező."
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--include-log-checkbox": {
+    "messageformat": "Hibanapló csatolása"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--view": {
+    "messageformat": "Megnéz"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--no-thanks": {
+    "messageformat": "Nem, köszönöm"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--contact-support": {
+    "messageformat": "Segítségkérés"
   },
   "icu:Preferences--signal-login": {
     "messageformat": "Signal Login"
@@ -7189,6 +7471,18 @@
   "icu:Preferences__LanguageModal__Restart__Button": {
     "messageformat": "Újraindítás"
   },
+  "icu:Preferences__TimeFormat__Label": {
+    "messageformat": "Time format"
+  },
+  "icu:Preferences__TimeFormat__System": {
+    "messageformat": "Rendszer"
+  },
+  "icu:Preferences__TimeFormat__12Hour": {
+    "messageformat": "12-hour"
+  },
+  "icu:Preferences__TimeFormat__24Hour": {
+    "messageformat": "24-hour"
+  },
   "icu:Preferences__Privacy__Application": {
     "messageformat": "Alkalmazás"
   },
@@ -7283,7 +7577,8 @@
     "messageformat": "Légy önmagad minden egyes üzenetváltáskor!"
   },
   "icu:EntryPoint--link-button": {
-    "messageformat": "Kösd össze a fiókod"
+    "messageformat": "Kösd össze a fiókod",
+    "limit": 32
   },
   "icu:EntryPoint--more-options-button": {
     "messageformat": "További lehetőségek"
@@ -8248,6 +8543,9 @@
   "icu:StoryDetailsModal__download-attachment": {
     "messageformat": "Csatolmány letöltése"
   },
+  "icu:StoryDetailsModal__more-actions": {
+    "messageformat": "További tevékenységek"
+  },
   "icu:StoryViewsNRepliesModal__read-receipts-off": {
     "messageformat": "Engedélyezd a Megtekintési értesítéseket, és tudd meg, kik nézték meg a Történeteidet. Nyisd meg a Signal-alkalmazást a mobilodon, és lépj a Beállítások > Történetek menüpontra."
   },
@@ -8403,9 +8701,6 @@
   },
   "icu:Quote__story-unavailable": {
     "messageformat": "Már nem elérhető"
-  },
-  "icu:ContextMenu--button": {
-    "messageformat": "Kontextus menü"
   },
   "icu:EditUsernameModalBody__username-label": {
     "messageformat": "Felhasználónév"
@@ -8881,6 +9176,21 @@
   },
   "icu:address-v2": {
     "messageformat": "Cím"
+  },
+  "icu:Quote__unknown-group": {
+    "messageformat": "Ismeretlen csoport"
+  },
+  "icu:Quote__original-message-and-group-not-found": {
+    "messageformat": "Eredeti üzenet és csoport nem található"
+  },
+  "icu:MessageContextMenu__reply-privately": {
+    "messageformat": "Privát válasz"
+  },
+  "icu:Toast--PrivateReplyNotSupported": {
+    "messageformat": "Ez a személy a Signal olyan verzióját használja, amely nem támogatja a közvetlen válaszokat."
+  },
+  "icu:MessageContextMenu__reply-directly": {
+    "messageformat": "Válasz közvetlenül"
   },
   "icu:WhatsNew__modal-title": {
     "messageformat": "Újdonságok"
@@ -9359,21 +9669,6 @@
   "icu:WhatsNew__bugfixes--6": {
     "messageformat": "Apró finomítások, hibajavítások és teljesítménynövelések. Köszönjük, hogy a Signalt használod!",
     "ignoreUnused": true
-  },
-  "icu:WhatsNew__8.32--0": {
-    "messageformat": "Az olvasatlan üzenetek szűrője mostantól az üzenetmappákban és a keresési felületen is támogatott."
-  },
-  "icu:WhatsNew__8.32--1": {
-    "messageformat": "Javított feltöltési megbízhatóság rossz hálózati körülmények között. Köszönjük, <GH3mmmbulus></GH3mmmbulus>!"
-  },
-  "icu:WhatsNew__8.32--2": {
-    "messageformat": "Az „(N)” gyorsbillentyű helyesen a lefelé mutató hüvelykujj emojira mutat. Felfelé mutató hüvelykujj <lnicola></lnicola> számára a hibajavításért!"
-  },
-  "icu:WhatsNew__8.34--0": {
-    "messageformat": "Névjegymegosztás támogatása."
-  },
-  "icu:WhatsNew__8.34--1": {
-    "messageformat": "Továbbfejlesztett kezelés és teljesítmény a csatlakoztatott audioeszközökhöz."
   },
   "icu:WhatsNew__8.36--0": {
     "messageformat": "Your top stickers now have a place to remain stuck. Add any sticker pack to your list of favorites so it's easy to stick with the ones you love."

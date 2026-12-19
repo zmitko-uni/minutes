@@ -3,12 +3,12 @@
 
 import { ipcRenderer } from 'electron';
 
-import { DataReader } from '../sql/Client.preload.ts';
+import { DataReader } from '../sql/Client.dom.ts';
 import type { MessageType } from '../sql/Interface.std.ts';
 import { createLogger } from '../logging/log.std.ts';
-import { getMessageById } from '../messages/getMessageById.preload.ts';
-import { getAuthor } from '../messages/sources.preload.ts';
-import { ToastType } from '../types/Toast.dom.tsx';
+import { getMessageById } from '../messages/getMessageById.dom.ts';
+import { getAuthor } from '../messages/sources.dom.ts';
+import { ToastType } from '../types/Toast.std.ts';
 import * as Errors from '../types/errors.std.ts';
 import { getNotificationTextForMessage } from '../util/getNotificationTextForMessage.preload.ts';
 import { getMessageSentTimestamp } from '../util/getMessageSentTimestamp.std.ts';

@@ -692,9 +692,6 @@
   "icu:SafetyNumberViewer__KeyTransparency__popup--unavailable__body": {
     "messageformat": "Signal kan bara automatiskt verifiera krypteringen i chattar där du är ansluten till någon via ett telefonnummer. Om chatten startades med ett användarnamn eller en gemensam grupp, verifiera totalsträckskryptering genom att jämföra siffrorna på den föregående skärmen eller skanna koden på deras enhet."
   },
-  "icu:SafetyNumberViewer__KeyTransparency__popup__okay": {
-    "messageformat": "Okej"
-  },
   "icu:SafetyNumberNotReady__body": {
     "messageformat": "Ett säkerhetsnummer kommer att skapas med den här personen efter att ni skickar meddelanden till varandra."
   },
@@ -721,9 +718,6 @@
   },
   "icu:KeyTransparencyOnboardingDialog__Title": {
     "messageformat": "Signal kan nu automatiskt verifiera kryptering"
-  },
-  "icu:KeyTransparencyOnboardingDialog__Description": {
-    "messageformat": "För kontakter som du är ansluten till via telefonnummer kan Signal automatiskt bekräfta om anslutningen är säker med hjälp av en process som kallas nyckeltransparens. För ökad säkerhet kan du fortfarande verifiera anslutningar manuellt med hjälp av en QR-kod eller genom att jämföra säkerhetsnummer."
   },
   "icu:KeyTransparencyOnboardingDialog__Description-v2": {
     "messageformat": "<paragraph>För kontakter som du är ansluten till via telefonnummer kan Signal automatiskt bekräfta om anslutningen är säker med hjälp av en process som kallas nyckeltransparens.</paragraph><paragraph>För ökad säkerhet kan du fortfarande verifiera anslutningar manuellt med hjälp av en QR-kod eller genom att jämföra säkerhetsnummer.</paragraph>"
@@ -808,6 +802,18 @@
   },
   "icu:Toast--ChatFolderCreated": {
     "messageformat": "Mappen {chatFolderName} har lagts till"
+  },
+  "icu:Toast--LinkedDeviceAdded": {
+    "messageformat": "Den nya enheten ”{name}” har länkats"
+  },
+  "icu:Toast--LinkedDeviceRemoved": {
+    "messageformat": "\"{name}\" har slutat länkas"
+  },
+  "icu:Toast--LinkedDeviceNameUpdated": {
+    "messageformat": "Enhetsnamnet har uppdaterats"
+  },
+  "icu:Toast--LinkedDeviceSyncComplete": {
+    "messageformat": "Meddelandesynkronisering slutförd"
   },
   "icu:cannotSelectPhotosAndVideosAlongWithFiles": {
     "messageformat": "Du kan inte välja foton och videor tillsammans med filer."
@@ -977,24 +983,6 @@
   "icu:sendMessageToContact": {
     "messageformat": "Skicka meddelande"
   },
-  "icu:home": {
-    "messageformat": "hem"
-  },
-  "icu:work": {
-    "messageformat": "jobb"
-  },
-  "icu:mobile": {
-    "messageformat": "mobil"
-  },
-  "icu:email": {
-    "messageformat": "e-post"
-  },
-  "icu:phone": {
-    "messageformat": "telefon"
-  },
-  "icu:address": {
-    "messageformat": "adress"
-  },
   "icu:poBox": {
     "messageformat": "PO-låda"
   },
@@ -1051,6 +1039,9 @@
   },
   "icu:videoCallingPermissionNeeded": {
     "messageformat": "För videosamtal måste du tillåta att Signal Desktop får åtkomst till din kamera."
+  },
+  "icu:cameraPermissionNeeded": {
+    "messageformat": "Ge Signal Desktop åtkomst till din kamera."
   },
   "icu:allowAccess": {
     "messageformat": "Tillåt åtkomst"
@@ -1405,9 +1396,6 @@
   },
   "icu:PinMessageDisappearingMessagesWarningDialog__Description": {
     "messageformat": "Försvinnande meddelanden tas bort när timern löper ut och meddelandet tas bort från chatten."
-  },
-  "icu:PinMessageDisappearingMessagesWarningDialog__Okay": {
-    "messageformat": "Okej"
   },
   "icu:PinnedMessagesBar__AccessibilityLabel": {
     "messageformat": "{pinsCount, plural, one {Fäst meddelande} other {Fästa meddelanden}}"
@@ -2351,6 +2339,24 @@
   "icu:notificationPollVoteMessage": {
     "messageformat": "{sender} röstade i omröstningen: \"{pollQuestion}\""
   },
+  "icu:notification--YouLinkedDevice--title": {
+    "messageformat": "Du har länkat en ny enhet"
+  },
+  "icu:notification--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}. Click to view."
+  },
+  "icu:megaphone--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}"
+  },
+  "icu:notification--YouLinkedDevice--view-button": {
+    "messageformat": "Visa enhet"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--title": {
+    "messageformat": "Enheten har slutat länkas"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--description": {
+    "messageformat": "The device that was linked on {day} at {time} is no longer linked."
+  },
   "icu:sendFailed": {
     "messageformat": "Att skicka meddelandet misslyckades"
   },
@@ -2509,6 +2515,9 @@
   },
   "icu:ConversationDetails__GroupTerminatedBanner": {
     "messageformat": "Gruppen har avslutats"
+  },
+  "icu:ConversationDetails__NoLongerMemberBanner": {
+    "messageformat": "Du är inte längre medlem i den här gruppen"
   },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "Visa säkerhetsnummer"
@@ -2903,6 +2912,15 @@
   "icu:stickers--StickerManager--ReceivedPacksDescription": {
     "messageformat": "När du får ett klistermärke från någon visas klistermärkespaketet här."
   },
+  "icu:stickers--StickerManager--HiddenPacks": {
+    "messageformat": "Dolda stickerpaket"
+  },
+  "icu:stickers--StickerManager--ShowHiddenPacks": {
+    "messageformat": "Visa dolda stickerpaket"
+  },
+  "icu:stickers--StickerManager--HideHiddenPacks": {
+    "messageformat": "Dölj dolda stickerpaket"
+  },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "Installera"
   },
@@ -2915,17 +2933,44 @@
   "icu:stickers--StickerManager--UninstallWarning": {
     "messageformat": "Du kanske inte kan installera om det här klistermärkespaketet om du inte längre har källmeddelandet."
   },
+  "icu:stickers--StickerManager--UninstallWarning--Title": {
+    "messageformat": "Ta bort klistermärkespaket?"
+  },
+  "icu:stickers--StickerManager--UninstallWarning--Body": {
+    "messageformat": "Detta tar bort klistermärkespaketet. Du kan inte lägga till det igen utan en länk eller ett stickermeddelande."
+  },
+  "icu:stickers--StickerManager--UninstallWarning--Remove": {
+    "messageformat": "Ta bort"
+  },
   "icu:stickers--StickerManagerHeader--All": {
     "messageformat": "Alla"
   },
   "icu:stickers--StickerManagerHeader--MyStickers": {
     "messageformat": "Mina klistermärken"
   },
+  "icu:stickers--StickerManagerHidePackDialog--Title": {
+    "messageformat": "Dölj stickerpaketet?"
+  },
+  "icu:stickers--StickerManagerHidePackDialog--Body": {
+    "messageformat": "Detta tar bort klistermärkespaketet. Du kan inte lägga till det igen utan en länk eller ett stickermeddelande."
+  },
+  "icu:stickers--StickerManagerHidePackDialog--Body-2": {
+    "messageformat": "Detta döljer stickerpaketet från dina tillgängliga paket."
+  },
+  "icu:stickers--StickerManagerHidePackDialog--Hide": {
+    "messageformat": "Dölj"
+  },
   "icu:stickers--StickerManagerPackContextMenu--Add": {
     "messageformat": "Lägg till"
   },
   "icu:stickers--StickerManagerPackContextMenu--Remove": {
     "messageformat": "Ta bort"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Hide": {
+    "messageformat": "Dölj"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Unhide": {
+    "messageformat": "Sluta dölja"
   },
   "icu:stickers--StickerManagerPackDragHandle--Label": {
     "messageformat": "Dra för att ändra ordning på klistermärkespaket"
@@ -2984,8 +3029,20 @@
   "icu:stickers--Toast--StickerFavoriteRemoved": {
     "messageformat": "Klistermärke togs bort från Favoriter"
   },
+  "icu:stickers--Toast--StickerFavoritesHint": {
+    "messageformat": "Högerklicka på en sticker för att lägga till den i Favoriter"
+  },
   "icu:stickers--Toast--StickerFavoritesTooMany": {
     "messageformat": "{count, plural, one {Du kan bara lägga till {count,number} sticker i Favoriter} other {Du kan bara lägga till {count,number} stickers i Favoriter}}"
+  },
+  "icu:stickers--Toast--StickerPackHidden": {
+    "messageformat": "Stickerpaketet dolt"
+  },
+  "icu:stickers--Toast--StickerPackHidden--Undo": {
+    "messageformat": "Ångra"
+  },
+  "icu:stickers--Toast--StickerPackUnhidden": {
+    "messageformat": "Stickerpaket visas igen"
   },
   "icu:stickers--ViewPack": {
     "messageformat": "Visa paket"
@@ -3211,18 +3268,6 @@
   },
   "icu:FunButton__Label--StickerPicker": {
     "messageformat": "Lägg till ett klistermärke"
-  },
-  "icu:FunPicker__Label--StickerReply": {
-    "messageformat": "Svara"
-  },
-  "icu:FunPicker__Label--SendStickerReply": {
-    "messageformat": "Skicka"
-  },
-  "icu:FunPicker__Label--CancelStickerReply": {
-    "messageformat": "Avbryt"
-  },
-  "icu:FunPicker__Label--Sticker": {
-    "messageformat": "Klistermärke"
   },
   "icu:confirmation-dialog--Cancel": {
     "messageformat": "Avbryt"
@@ -3458,6 +3503,9 @@
   "icu:FormatMenu--guide--spoiler": {
     "messageformat": "Spoiler"
   },
+  "icu:FormatMenu__ToolbarLabel": {
+    "messageformat": "Textformatering"
+  },
   "icu:Keyboard--scroll-to-top": {
     "messageformat": "Bläddra till toppen av listan"
   },
@@ -3538,6 +3586,9 @@
   },
   "icu:ReactionsViewer--all": {
     "messageformat": "Alla"
+  },
+  "icu:ReactionViewer__Label": {
+    "messageformat": "Reaktioner"
   },
   "icu:SafetyTipsModal__Title-v2": {
     "messageformat": "Säkerhetstips"
@@ -3974,9 +4025,6 @@
   "icu:CallControls__MenuItemRaiseHand--lower": {
     "messageformat": "Ta ner handen"
   },
-  "icu:callingDeviceSelection__settings": {
-    "messageformat": "Inställningar"
-  },
   "icu:callingDeviceSelection__settings-v2": {
     "messageformat": "Samtalsinställningar"
   },
@@ -4006,6 +4054,9 @@
   },
   "icu:calling__pip--off": {
     "messageformat": "Helskärmssamtal"
+  },
+  "icu:CallingPip__RegionLabel": {
+    "messageformat": "Samtal med {conversationTitle}"
   },
   "icu:calling__preview--maximize": {
     "messageformat": "Maximera förhandsvisning"
@@ -4081,9 +4132,6 @@
   },
   "icu:callingDeviceSelection__select--no-device": {
     "messageformat": "Inga enheter tillgängliga"
-  },
-  "icu:callingDeviceSelection__select--default": {
-    "messageformat": "Standard"
   },
   "icu:callingDeviceSelection__select--default-nonwin": {
     "messageformat": "Standard: {deviceName}"
@@ -4162,9 +4210,6 @@
   },
   "icu:DebugLogErrorModal__SubmitDebugLog__Cancel": {
     "messageformat": "Nej tack"
-  },
-  "icu:Confirmation--confirm": {
-    "messageformat": "Okej"
   },
   "icu:MessageMaxEditsModal__Title": {
     "messageformat": "Det går inte att redigera meddelande"
@@ -4454,17 +4499,26 @@
   "icu:GroupV2--member-remove--other--other": {
     "messageformat": "{adminName} tog bort {memberName}."
   },
+  "icu:GroupV2--member-super-remove--other--other": {
+    "messageformat": "{adminName} tog bort {memberName} och raderade gruppmeddelandena på hens enhet."
+  },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "{memberName} lämnade gruppen."
   },
   "icu:GroupV2--member-remove--other--you": {
     "messageformat": "Du tog bort {memberName}."
   },
+  "icu:GroupV2--member-remove-super--other--you": {
+    "messageformat": "Du tog bort {memberName} och raderade gruppmeddelandena på hens enhet."
+  },
   "icu:GroupV2--member-remove--other--unknown": {
     "messageformat": "En medlem tog bort {memberName}."
   },
   "icu:GroupV2--member-remove--you--other": {
     "messageformat": "{adminName} tog bort dig."
+  },
+  "icu:GroupV2--member-remove-super--you--other": {
+    "messageformat": "{adminName} tog bort dig och raderade gruppmeddelandena på din enhet."
   },
   "icu:GroupV2--member-remove--you--you": {
     "messageformat": "Du lämnade gruppen."
@@ -4703,8 +4757,14 @@
   "icu:GroupV2--terminated--you": {
     "messageformat": "Du avslutade gruppen"
   },
+  "icu:GroupV2--terminated-super--you": {
+    "messageformat": "Du avslutade gruppen och tog bort gruppmeddelandena."
+  },
   "icu:GroupV2--terminated--other": {
     "messageformat": "{memberName} avslutade gruppen"
+  },
+  "icu:GroupV2--terminated-super--other": {
+    "messageformat": "{memberName} avslutade gruppen och tog bort gruppmeddelandena."
   },
   "icu:GroupV2--terminated--unknown": {
     "messageformat": "Gruppen har avslutats"
@@ -4718,23 +4778,14 @@
   "icu:GroupV1--Migration--learn-more": {
     "messageformat": "Läs mer"
   },
-  "icu:GroupV1--Migration--migrate": {
-    "messageformat": "Uppgradera"
-  },
   "icu:GroupV1--Migration--info--title": {
     "messageformat": "Vad är Nya grupper?"
-  },
-  "icu:GroupV1--Migration--migrate--title": {
-    "messageformat": "Uppgradera till Ny grupp"
   },
   "icu:GroupV1--Migration--info--summary": {
     "messageformat": "Nya grupper har funktioner som @omnämnanden och gruppadministratörer och kommer att stöda fler funktioner i framtiden."
   },
   "icu:GroupV1--Migration--info--keep-history": {
     "messageformat": "All meddelandehistorik och media har sparats från före uppgraderingen."
-  },
-  "icu:GroupV1--Migration--migrate--keep-history": {
-    "messageformat": "All meddelandehistorik och media sparas före uppgraderingen."
   },
   "icu:GroupV1--Migration--info--invited--you": {
     "messageformat": "Du måste acceptera en inbjudan för att gå med i den här gruppen igen och kommer inte att få gruppmeddelanden förrän du accepterar."
@@ -4747,15 +4798,6 @@
   },
   "icu:GroupV1--Migration--info--invited--count": {
     "messageformat": "{count, plural, one {{count,number} medlem måste acceptera en inbjudan för att gå med i gruppen igen och kommer inte att få gruppmeddelanden förrän medlemmen accepterar.} other {{count,number} medlemmar måste acceptera en inbjudan att gå med i gruppen igen och kommer inte att få gruppmeddelanden förrän de accepterar.}}"
-  },
-  "icu:GroupV1--Migration--info--removed--before--many": {
-    "messageformat": "Dessa medlemmar kan inte gå med i Nya grupper och kommer att tas bort från gruppen:"
-  },
-  "icu:GroupV1--Migration--info--removed--before--one": {
-    "messageformat": "Den här medlemmen kan inte gå med i Nya grupper och kommer att tas bort från gruppen:"
-  },
-  "icu:GroupV1--Migration--info--removed--before--count": {
-    "messageformat": "{count, plural, one {{count,number} medlem kan inte gå med i Nya grupper och kommer att tas bort från gruppen.} other {{count,number} medlemmar kan inte gå med i Nya grupper och kommer att tas bort från gruppen.}}"
   },
   "icu:GroupV1--Migration--info--removed--after--many": {
     "messageformat": "Dessa medlemmar kunde inte gå med i Nya grupper och togs bort från gruppen:"
@@ -4865,6 +4907,9 @@
   "icu:BackupMediaDownloadProgress__title-paused": {
     "messageformat": "Synkronisering pausad"
   },
+  "icu:BackupMediaDownloadProgress__title-paused-for-call": {
+    "messageformat": "Synkronisering pausad under samtal"
+  },
   "icu:BackupMediaDownloadProgress__title-idle": {
     "messageformat": "{currentSize} av {totalSize} har återställts"
   },
@@ -4909,6 +4954,9 @@
   },
   "icu:BackupMediaDownloadProgressSettings__paused--description": {
     "messageformat": "Klicka på {resumeButtonText} för att fortsätta synkronisera"
+  },
+  "icu:BackupMediaDownloadProgressSettings__paused-for-call--description": {
+    "messageformat": "Synkroniseringen återupptas efter samtalet"
   },
   "icu:BackupMediaDownloadProgressSettings__button-resume": {
     "messageformat": "Återuppta"
@@ -5038,6 +5086,9 @@
   },
   "icu:CompositionArea--group-terminated": {
     "messageformat": "Du kan inte skicka meddelanden eftersom gruppen har avslutats."
+  },
+  "icu:CompositionArea--group-no-longer-member": {
+    "messageformat": "Du kan inte skicka meddelanden eftersom du inte längre är medlem i den här gruppen."
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "Visa en gång"
@@ -5241,13 +5292,31 @@
     "messageformat": "Lämna"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-title": {
-    "messageformat": "Avsluta \"{groupName}\"?"
+    "messageformat": "Avsluta “{groupName}”?"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-content": {
-    "messageformat": "Medlemmar kommer inte längre att kunna skicka meddelanden eller starta samtal i gruppen. De får en notis om att du avslutade gruppen och har fortfarande tillgång till meddelandehistoriken."
+    "messageformat": "Medlemmar kommer inte längre att kunna skicka meddelanden eller starta samtal i gruppen. De får ett meddelande om att du har avslutat gruppen."
   },
   "icu:ConversationDetailsActions--terminate-group-modal-confirm": {
     "messageformat": "Avsluta gruppen"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete": {
+    "messageformat": "Avsluta gruppen och ta bort meddelanden"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete-title": {
+    "messageformat": "Avsluta ”{groupName}” och ta bort gruppmeddelandena för alla?"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
+    "messageformat": "Detta tar bort gruppens meddelanden, samtalsloggar, stories och medlemslista för alla medlemmar. Gruppens namn och vem som avslutade gruppen kommer att finnas kvar."
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
+    "messageformat": "Vissa medlemmar kan inte ta bort meddelanden"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-content": {
+    "messageformat": "Ta bort meddelanden är inte tillgängligt för vissa gruppmedlemmar. Ta bort meddelanden för alla andra?"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-delete": {
+    "messageformat": "Ta bort meddelanden ändå"
   },
   "icu:ConversationDetailsActions--confirm-terminate-group-confirm-modal-content": {
     "messageformat": "Detta avslutar gruppen permanent. Är du säker på att du vill fortsätta?"
@@ -5628,9 +5697,6 @@
   "icu:DeleteAttachmentModal__Delete": {
     "messageformat": "Ta bort"
   },
-  "icu:DeleteAttachmentModal__Cancel": {
-    "messageformat": "Avbryt"
-  },
   "icu:SelectModeActions__toast--TooManyMessagesToForward": {
     "messageformat": "Du kan bara vidarebefordra upp till 30 meddelanden"
   },
@@ -5779,13 +5845,34 @@
     "messageformat": "Nyligen ändrat sitt profilnamn från {oldName} till {newName}"
   },
   "icu:RemoveGroupMemberConfirmation__remove-button": {
-    "messageformat": "Ta bort från grupp"
+    "messageformat": "Ta bort"
+  },
+  "icu:RemoveGroupMemberConfirmation__remove-and-delete-data-button": {
+    "messageformat": "Ta bort och radera meddelanden"
+  },
+  "icu:RemoveGroupMemberConfirmation__super-remove-not-supported-text": {
+    "messageformat": "Ta bort meddelanden är inte tillgängligt för den här användaren."
   },
   "icu:RemoveGroupMemberConfirmation__description": {
     "messageformat": "Ta bort \"{name}\" från gruppen?"
   },
   "icu:RemoveGroupMemberConfirmation__description__with-link": {
     "messageformat": "Ta bort \"{name}\" från gruppen? De kommer inte att kunna gå med igen via grupplänken."
+  },
+  "icu:RemoveGroupMemberConfirmation__title": {
+    "messageformat": "Ta bort \"{name}\" från gruppen?"
+  },
+  "icu:RemoveGroupMemberConfirmation__title--super-remove": {
+    "messageformat": "Ta bort ”{name}” och radera gruppmeddelandena från hens enhet?"
+  },
+  "icu:RemoveGroupMemberConfirmation__description-2": {
+    "messageformat": "Personen får ett meddelande om att du har tagit bort hen ur gruppen."
+  },
+  "icu:RemoveGroupMemberConfirmation__description--with-link": {
+    "messageformat": "Personen får ett meddelande om att du har tagit bort hen ur gruppen. Personen kommer inte att kunna gå med igen via grupplänken."
+  },
+  "icu:RemoveGroupMemberConfirmation__description--super-remove": {
+    "messageformat": "Detta tar bort alla meddelanden, samtalsloggar, stories och medlemslistan från ”{groupName}” på hens enhet. Gruppens namn och vem som tog bort hen kommer att finnas kvar."
   },
   "icu:CaptchaDialog__title": {
     "messageformat": "Verifiera för att fortsätta skicka meddelanden"
@@ -6274,6 +6361,9 @@
   "icu:Preferences__button--account": {
     "messageformat": "Konto"
   },
+  "icu:Preferences__button--linked-devices": {
+    "messageformat": "Länkade enheter"
+  },
   "icu:Preferences__button--general": {
     "messageformat": "Allmänt"
   },
@@ -6342,6 +6432,198 @@
   },
   "icu:Preferences--system": {
     "messageformat": "System"
+  },
+  "icu:LinkDevice--OSPrompt--Mac": {
+    "messageformat": "Länka en ny enhet"
+  },
+  "icu:LinkDevice--OSPrompt--Windows": {
+    "messageformat": "Verifiera din identitet för att länka en ny enhet."
+  },
+  "icu:LinkDevice--OSPrompt--description--Linux": {
+    "messageformat": "Länka en enhet"
+  },
+  "icu:LinkDevice--OSPrompt--message--Linux": {
+    "messageformat": "Autentisering krävs för att länka en ny enhet."
+  },
+  "icu:Preferences--LinkedDevices--title": {
+    "messageformat": "Länkade enheter"
+  },
+  "icu:Preferences--LinkedDevices--description": {
+    "messageformat": "Använd Signal på en annan enhet. Dina meddelanden synkroniseras till dina länkade enheter. <learnMore>Läs mer</learnMore>"
+  },
+  "icu:Preferences--LinkedDevices--button": {
+    "messageformat": "Länka en ny enhet"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--title": {
+    "messageformat": "Länkade enheter"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--defaultName": {
+    "messageformat": "Länkad enhet"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--createdAt": {
+    "messageformat": "Länkad {date}"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--lastSeenAt": {
+    "messageformat": "Senast aktiv {date}"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--openMenu": {
+    "messageformat": "Öppna menyn"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--Menu--rename": {
+    "messageformat": "Ändra namn"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--Menu--unlink": {
+    "messageformat": "Sluta länka"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--footer": {
+    "messageformat": "Meddelanden och chattinformation skyddas av totalsträckskryptering på alla enheter"
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--title": {
+    "messageformat": "Signal på en länkad enhet"
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet1": {
+    "messageformat": "Alla meddelanden på länkade enheter är privata"
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet2": {
+    "messageformat": "Signal-meddelanden synkroniseras med Signal på din dator när den har länkats."
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet3": {
+    "messageformat": "På din andra enhet går du till <linkToSignal>signal.org/download</linkToSignal> för att installera Signal"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--title": {
+    "messageformat": "Redigera enhetsnamn"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--title": {
+    "messageformat": "Det gick inte att ändra enhetens namn"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--description": {
+    "messageformat": "Det gick inte att ändra enhetsnamn. Kontrollera din anslutning och försök igen."
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
+    "messageformat": "Sluta länka \"{name}\""
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--description": {
+    "messageformat": "Denna enhet kommer inte längre att skicka eller ta emot meddelanden om den är avlänkad."
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--unlinkButton": {
+    "messageformat": "Sluta länka"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--title": {
+    "messageformat": "Det gick inte att sluta länka enheten"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--description": {
+    "messageformat": "Det gick inte att sluta länka enheten. Kontrollera din anslutning och försök igen."
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
+    "messageformat": "Skanna QR-kod"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--description": {
+    "messageformat": "Skanna QR-koden som visas på enheten för att länka"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--title": {
+    "messageformat": "Det gick inte att länka enhet"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--description": {
+    "messageformat": "Kontrollera att du har den senaste versionen av Signal och att du skannar QR-koden i Signal och inte i en annan app."
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--retry-button": {
+    "messageformat": "Försök igen"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--title": {
+    "messageformat": "Klar med länkning"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--title": {
+    "messageformat": "Överför meddelandehistorik"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--description": {
+    "messageformat": "Överför dina textmeddelanden och dina senaste 45 dagars media"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--title": {
+    "messageformat": "Överför inte"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--description": {
+    "messageformat": "Inga gamla meddelanden eller media kommer att överföras till din länkade enhet"
+  },
+  "icu:Preferences--LinkedDevices--TransferringMessagesDialog--title": {
+    "messageformat": "Synkroniserar meddelanden …"
+  },
+  "icu:Preferences--LinkedDevices--TransferringMessagesDialog--progress": {
+    "messageformat": "{percentage,number,percent} slutförd"
+  },
+  "icu:Preferences--LinkedDevices--TransferringMessagesDialog--do-not-close": {
+    "messageformat": "Stäng inte Signal"
+  },
+  "icu:Preferences--LinkedDevices--LinkingDeviceDialog--title": {
+    "messageformat": "Länka enhet"
+  },
+  "icu:Preferences--LinkedDevices--LinkingDeviceDialog--progress": {
+    "messageformat": "Din enhet länkas …"
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--title": {
+    "messageformat": "Det gick inte att länka enhet"
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--description": {
+    "messageformat": "Något gick fel! Kontrollera att båda enheterna är anslutna till internet och försök igen."
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--contact-support": {
+    "messageformat": "Kontakta supporten"
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--learn-more": {
+    "messageformat": "Läs mer"
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--retry": {
+    "messageformat": "Försök igen"
+  },
+  "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--title": {
+    "messageformat": "Det finns inte tillräckligt med lagringsutrymme"
+  },
+  "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--description": {
+    "messageformat": "Du har inte tillräckligt med ledigt lagringsutrymme på enheten för att överföra dina meddelanden. Frigör utrymme och försök igen, eller länka din enhet utan att överföra dina meddelanden."
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--title": {
+    "messageformat": "Meddelandesynkronisering misslyckades"
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--description": {
+    "messageformat": "Din enhet har länkats, men dina meddelanden kunde inte överföras."
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--contact-support": {
+    "messageformat": "Kontakta supporten"
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--learn-more": {
+    "messageformat": "Läs mer"
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--continue": {
+    "messageformat": "Fortsätt"
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--title": {
+    "messageformat": "Meddelandesynkronisering misslyckades"
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--description": {
+    "messageformat": "Dina meddelanden kunde inte överföras till din länkade enhet. Du kan försöka länka om och överföra igen, eller fortsätta utan att överföra din meddelandehistorik."
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--continue-no-transfer": {
+    "messageformat": "Fortsätt utan att överföra"
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--retry": {
+    "messageformat": "Försök igen"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--title": {
+    "messageformat": "Inkludera en felsökningslogg?"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--description": {
+    "messageformat": "Om du inkluderar din felsökningslogg hjälper det oss att diagnostisera och åtgärda problemet, och den innehåller ingen identifierande information. Detta är valfritt."
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--include-log-checkbox": {
+    "messageformat": "Inkludera felsökningslogg"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--view": {
+    "messageformat": "Visa"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--no-thanks": {
+    "messageformat": "Nej tack"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--contact-support": {
+    "messageformat": "Kontakta supporten"
   },
   "icu:Preferences--signal-login": {
     "messageformat": "Signal Login"
@@ -7189,6 +7471,18 @@
   "icu:Preferences__LanguageModal__Restart__Button": {
     "messageformat": "Starta om"
   },
+  "icu:Preferences__TimeFormat__Label": {
+    "messageformat": "Time format"
+  },
+  "icu:Preferences__TimeFormat__System": {
+    "messageformat": "System"
+  },
+  "icu:Preferences__TimeFormat__12Hour": {
+    "messageformat": "12-hour"
+  },
+  "icu:Preferences__TimeFormat__24Hour": {
+    "messageformat": "24-hour"
+  },
   "icu:Preferences__Privacy__Application": {
     "messageformat": "Applikation"
   },
@@ -7283,7 +7577,8 @@
     "messageformat": "Var dig själv i varje meddelande."
   },
   "icu:EntryPoint--link-button": {
-    "messageformat": "Länka ditt konto"
+    "messageformat": "Länka ditt konto",
+    "limit": 32
   },
   "icu:EntryPoint--more-options-button": {
     "messageformat": "Fler alternativ"
@@ -8248,6 +8543,9 @@
   "icu:StoryDetailsModal__download-attachment": {
     "messageformat": "Hämta bilaga"
   },
+  "icu:StoryDetailsModal__more-actions": {
+    "messageformat": "Fler åtgärder"
+  },
   "icu:StoryViewsNRepliesModal__read-receipts-off": {
     "messageformat": "Aktivera läs kvitton för att se vem som har visat dina stories. Öppna Signal-appen på din mobila enhet och navigera till Inställningar > Stories."
   },
@@ -8403,9 +8701,6 @@
   },
   "icu:Quote__story-unavailable": {
     "messageformat": "Inte längre tillgänglig"
-  },
-  "icu:ContextMenu--button": {
-    "messageformat": "Kontextmeny"
   },
   "icu:EditUsernameModalBody__username-label": {
     "messageformat": "Användarnamn"
@@ -8881,6 +9176,21 @@
   },
   "icu:address-v2": {
     "messageformat": "Adress"
+  },
+  "icu:Quote__unknown-group": {
+    "messageformat": "Okänd grupp"
+  },
+  "icu:Quote__original-message-and-group-not-found": {
+    "messageformat": "Ursprungsmeddelandet och gruppen hittades inte"
+  },
+  "icu:MessageContextMenu__reply-privately": {
+    "messageformat": "Svara privat"
+  },
+  "icu:Toast--PrivateReplyNotSupported": {
+    "messageformat": "Den här personen använder en version av Signal som inte stöder direkta svar"
+  },
+  "icu:MessageContextMenu__reply-directly": {
+    "messageformat": "Svara direkt"
   },
   "icu:WhatsNew__modal-title": {
     "messageformat": "Vad är nytt"
@@ -9359,21 +9669,6 @@
   "icu:WhatsNew__bugfixes--6": {
     "messageformat": "Små justeringer, buggfixar och prestandaförbättringar. Tack för att du använder Signal!",
     "ignoreUnused": true
-  },
-  "icu:WhatsNew__8.32--0": {
-    "messageformat": "Filtret för olästa stöds nu även i meddelandemappar och i sökgränssnittet."
-  },
-  "icu:WhatsNew__8.32--1": {
-    "messageformat": "Förbättrad tillförlitlighet vid uppladdning under dåliga nätverksförhållanden. Tack <GH3mmmbulus></GH3mmmbulus>!"
-  },
-  "icu:WhatsNew__8.32--2": {
-    "messageformat": "Genvägen “(N)” pekar nu korrekt på emojin för tummen ner. Tummen upp till <lnicola>xx</lnicola> för buggfixen."
-  },
-  "icu:WhatsNew__8.34--0": {
-    "messageformat": "Stöd för delning av kontakter."
-  },
-  "icu:WhatsNew__8.34--1": {
-    "messageformat": "Förbättrad hantering och prestanda för anslutna ljudenheter."
   },
   "icu:WhatsNew__8.36--0": {
     "messageformat": "Your top stickers now have a place to remain stuck. Add any sticker pack to your list of favorites so it's easy to stick with the ones you love."

@@ -5,7 +5,7 @@
 import { ipcRenderer } from 'electron';
 import { useEffect, useState, type JSX } from 'react';
 
-import { AxoDialog } from '../../axo/AxoDialog.dom.tsx';
+import { AxoDialog } from '@signalapp/axo/AxoDialog';
 import { formatAppDialogTitle } from '../branding.std.ts';
 import { MinutesDraggableDialogHeader } from './MinutesDraggableSurface.dom.tsx';
 import { MinutesAutomationSettingsPanel } from './MinutesAutomationSettingsPanel.dom.tsx';

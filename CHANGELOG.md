@@ -13,8 +13,16 @@ GitHub Actions pak automaticky sestaví instalátor a vytvoří Release s patch 
 
 ## [Unreleased]
 
-### Added
-- (doplňte před příštím release)
+### Changed
+- **Signal Desktop 8.39.3**: Minutes stojí na nejnovější stabilní verzi Signalu (dříve 8.36.0), včetně všech oprav a novinek Signalu z verzí 8.37–8.39.
+- **Minutes RingRTC 2.77.0-minutes.1**: hovorová knihovna odpovídá Signalu 8.39 (WebRTC 8037h); nahrávání zvuku a sdílené obrazovky zůstává zachované.
+- Instalátory pro Windows, macOS i Linux.
+
+### Také obsahuje (z 8.36.0-m1.6.5-beta.1)
+- AI shrnutí přes předplatné Claude (Claude Code CLI) bez API klíče (#79).
+- Oprava: příloha poslaná přes MCP `send_message` už neblokuje odesílání (#84).
+- Oprava: AI shrnutí z Gemini se už neusekává (#85).
+- Oprava: Minutes nepadá po startu kvůli vadnému ovladači grafické karty.
 
 ## [8.36.0-m1.6.5-beta.1] - 2026-12-19
 

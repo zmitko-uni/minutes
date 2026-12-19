@@ -3,7 +3,6 @@
 import * as sinon from 'sinon';
 import { assert } from 'chai';
 import lodash, { pick } from 'lodash';
-import { type StatsFs } from 'node:fs';
 import { v7 } from 'uuid';
 import { emptyDir, ensureFile } from 'fs-extra';
 
@@ -19,7 +18,7 @@ import {
   AttachmentDownloadUrgency,
   MediaTier,
 } from '../../types/AttachmentDownload.std.ts';
-import { DataReader, DataWriter } from '../../sql/Client.preload.ts';
+import { DataReader, DataWriter } from '../../sql/Client.dom.ts';
 import { DAY, MINUTE, MONTH } from '../../util/durations/index.std.ts';
 import {
   type AttachmentType,
@@ -31,14 +30,18 @@ import type { downloadAttachment as downloadAttachmentUtil } from '../../util/do
 import { AttachmentDownloadSource } from '../../sql/Interface.std.ts';
 import { generateAttachmentKeys } from '../../AttachmentCrypto.node.ts';
 import { getAttachmentCiphertextSize } from '../../util/AttachmentCrypto.std.ts';
-import { KIBIBYTE, MEBIBYTE } from '../../types/AttachmentSize.std.ts';
+import {
+  KIBIBYTE,
+  MAX_STICKER_CIPHERTEXT_BYTE_LENGTH,
+  MEBIBYTE,
+} from '../../types/AttachmentSize.std.ts';
 import { toBase64 } from '../../Bytes.std.ts';
 import { JobCancelReason } from '../../jobs/types.std.ts';
 import {
   explodePromise,
   type ExplodePromiseResultType,
 } from '../../util/explodePromise.std.ts';
-import { itemStorage } from '../../textsecure/Storage.preload.ts';
+import { itemStorage } from '../../textsecure/Storage.dom.ts';
 import { composeAttachment } from '../../test-node/util/queueAttachmentDownloads_test.preload.ts';
 import { MessageCache } from '../../services/MessageCache.preload.ts';
 import { AttachmentNotNeededForMessageError } from '../../messageModifiers/AttachmentDownloads.preload.ts';
@@ -120,7 +123,7 @@ describe('AttachmentDownloadManager', () => {
   let hasMediaBackups: sinon.SinonStub;
   let isInCall: sinon.SinonStub;
   let onLowDiskSpaceBackupImport: sinon.SinonStub;
-  let statfs: sinon.SinonStub;
+  let getFreeDiskSpace: sinon.SinonStub;
 
   beforeEach(async () => {
     await DataWriter.removeAll();
@@ -128,7 +131,9 @@ describe('AttachmentDownloadManager', () => {
     MessageCache.install();
 
     sandbox = sinon.createSandbox();
-    clock = sandbox.useFakeTimers();
+    clock = sandbox.useFakeTimers({
+      toFake: ['setTimeout', 'clearTimeout', 'Date'],
+    });
 
     hasMediaBackups = sandbox.stub().returns(true);
     isInCall = sandbox.stub().returns(false);
@@ -150,12 +155,7 @@ describe('AttachmentDownloadManager', () => {
           });
         });
       });
-    statfs = sandbox.stub().callsFake(() =>
-      Promise.resolve({
-        bavail: minimumFreeDiskSpace * 100,
-        bsize: 8,
-      } as StatsFs)
-    );
+    getFreeDiskSpace = sandbox.stub().resolves(minimumFreeDiskSpace * 800);
 
     downloadManager = new AttachmentDownloadManager({
       ...AttachmentDownloadManager.defaultParams,
@@ -176,15 +176,16 @@ describe('AttachmentDownloadManager', () => {
       maxPlaintextTextAttachmentSize,
       minimumFreeDiskSpace,
       getMessageQueueTime: () => 45 * DAY,
-      statfs,
+      getFreeDiskSpace,
     });
   });
 
   afterEach(async () => {
     await downloadManager?.stop();
     sandbox.restore();
+    clock.runAll();
     await DataWriter.removeAll();
-    await itemStorage.fetch();
+    await itemStorage.fetch({ DataReader, DataWriter });
   });
 
   function assertAt<T>(array: ReadonlyArray<T>, index: number): T {
@@ -442,9 +443,7 @@ describe('AttachmentDownloadManager', () => {
 
     const jobAttempts = getPromisesForAttempts(assertAt(jobs, 0), 2);
 
-    statfs.callsFake(() =>
-      Promise.resolve({ bavail: minimumFreeDiskSpace / 8 - 1, bsize: 8 })
-    );
+    getFreeDiskSpace.resolves(minimumFreeDiskSpace - 8);
 
     await downloadManager?.start();
     await assertAt(jobAttempts, 0).completed;
@@ -453,9 +452,7 @@ describe('AttachmentDownloadManager', () => {
     assert.strictEqual(onLowDiskSpaceBackupImport.callCount, 1);
     assert.isTrue(itemStorage.get('backupMediaDownloadPaused'));
 
-    statfs.callsFake(() =>
-      Promise.resolve({ bavail: minimumFreeDiskSpace / 8, bsize: 8 })
-    );
+    getFreeDiskSpace.resolves(minimumFreeDiskSpace);
     await itemStorage.put('backupMediaDownloadPaused', false);
 
     await advanceTime(2 * MINUTE);
@@ -946,7 +943,7 @@ describe('AttachmentDownloadManager.runDownloadAttachmentJob', () => {
   > = {
     path: '/path/to/file',
     digest: 'digest',
-    plaintextHash: 'plaintextHash',
+    plaintextHash: testPlaintextHash(),
     localKey: 'localKey',
     version: 2,
     size: 128,
@@ -1370,7 +1367,7 @@ describe('AttachmentDownloadManager.runDownloadAttachmentJobInner', () => {
   > = {
     path: '/path/to/file',
     digest: 'digest',
-    plaintextHash: 'plaintextHash',
+    plaintextHash: testPlaintextHash(),
     localKey: 'localKey',
     version: 2,
     size: 128,
@@ -1393,7 +1390,7 @@ describe('AttachmentDownloadManager.runDownloadAttachmentJobInner', () => {
   afterEach(async () => {
     sandbox.restore();
     await DataWriter.removeAll();
-    await itemStorage.fetch();
+    await itemStorage.fetch({ DataReader, DataWriter });
   });
 
   describe('attachment size errors', () => {
@@ -1457,6 +1454,39 @@ describe('AttachmentDownloadManager.runDownloadAttachmentJobInner', () => {
         }),
         'AttachmentSizeError'
       );
+    });
+    it('throws AttachmentSizeError if sticker attachment ciphertext > MAX_STICKER_CIPHERTEXT_BYTE_LENGTH', async () => {
+      const job = composeJob({
+        messageId: '1',
+        receivedAt: 1,
+        attachmentOverrides: {
+          size: MAX_STICKER_CIPHERTEXT_BYTE_LENGTH,
+        },
+        jobOverrides: {
+          attachmentType: 'sticker',
+        },
+      });
+
+      await assert.isRejected(
+        runDownloadAttachmentJobInner({
+          job,
+          isForCurrentlyVisibleMessage: false,
+          hasMediaBackups: true,
+          abortSignal: abortController.signal,
+          maxCiphertextAttachmentSize,
+          maxPlaintextTextAttachmentSize,
+          messageExpiresAt: null,
+          dependencies: {
+            cleanupAttachmentFiles,
+            maybeDeleteAttachmentFile,
+            deleteDownloadFile,
+            downloadAttachment,
+            processNewAttachment,
+          },
+        }),
+        'AttachmentSizeError'
+      );
+      assert.strictEqual(downloadAttachment.callCount, 0);
     });
   });
 
@@ -1733,7 +1763,7 @@ describe('AttachmentDownloadManager.runDownloadAttachmentJobInner', () => {
         }
         return {
           path: '/path/to/thumbnail',
-          plaintextHash: 'plaintextHash',
+          plaintextHash: testPlaintextHash(),
           digest: 'digest',
         };
       });

@@ -3,13 +3,12 @@
 
 import PQueue from 'p-queue';
 import lodash from 'lodash';
-import { PublicKey, type KyberPreKeyRecord } from '@signalapp/libsignal-client';
+import { type KyberPreKeyRecord } from '@signalapp/libsignal-client';
 import {
   AccountEntropyPool,
   BackupKey,
 } from '@signalapp/libsignal-client/dist/AccountKeys.js';
 import type { RegisterAccountResponse } from '@signalapp/libsignal-client/dist/net';
-import { Base64 } from '@signalapp/types';
 
 import EventTarget from './EventTarget.std.ts';
 import {
@@ -18,6 +17,7 @@ import {
   type UploadPreKeyType,
   type UploadSignedPreKeyType,
   updateDeviceName,
+  changeDevicePassword,
   getMyKeyCounts,
   registerKeys,
   startRegistration,
@@ -44,14 +44,10 @@ import {
 } from '../environment.std.ts';
 import { senderCertificateService } from '../services/senderCertificate.preload.ts';
 import {
-  decryptDeviceName,
   deriveStorageServiceKey,
   deriveMasterKey,
-  encryptDeviceName,
   generateRegistrationId,
   getRandomBytes,
-  decryptDeviceCreatedAt,
-  encryptDeviceCreatedAt,
 } from '../Crypto.node.ts';
 import {
   generateKeyPair,
@@ -77,27 +73,27 @@ import { strictAssert } from '../util/assert.std.ts';
 import { getRegionCodeForNumber } from '../util/libphonenumberUtil.std.ts';
 import { isNotNil } from '../util/isNotNil.std.ts';
 import { missingCaseError } from '../util/missingCaseError.std.ts';
-import { SignalService as Proto } from '../protobuf/index.std.ts';
 import { createLogger } from '../logging/log.std.ts';
 import type { StorageAccessType } from '../types/Storage.d.ts';
 import { getRelativePath, createName } from '../util/attachmentPath.node.ts';
 import { isLinkAndSyncEnabled } from '../util/isLinkAndSyncEnabled.preload.ts';
-import { getMessageQueueTime } from '../util/getMessageQueueTime.dom.ts';
-import { canAttemptRemoteBackupDownload } from '../util/isBackupEnabled.preload.ts';
+import { getMessageQueueTime } from '../util/getMessageQueueTime.std.ts';
+import { canAttemptRemoteBackupDownload } from '../util/isBackupEnabled.dom.ts';
 import { signalProtocolStore } from '../SignalProtocolStore.preload.ts';
-import { itemStorage } from './Storage.preload.ts';
+import { itemStorage } from './Storage.dom.ts';
 import { deriveAccessKeyFromProfileKey } from '../util/zkgroup.node.ts';
 import { wrappingAdd24 } from '../util/wrappingAdd.std.ts';
 import {
   markDone,
   everDone as registrationEverDone,
-} from '../util/registration.preload.ts';
+} from '../util/registration.dom.ts';
 import {
   isRelinkingToSameAccount as getIsRelinkingToSameAccount,
   isCleanStart as getIsCleanStart,
 } from '../util/isRelinkingToSameAccount.std.ts';
 import type { PhoneNumberDiscoverability } from '../util/phoneNumberDiscoverability.std.ts';
 import { getRecoveryPassword } from '../util/getRecoveryPassword.preload.ts';
+import { encryptDeviceName } from '../util/decryptDevice.preload.ts';
 
 const { isNumber, omit, orderBy } = lodash;
 
@@ -248,8 +244,10 @@ function getNextKeyId(
     return 1;
   }
 
+  const bytes = getRandomBytes(4);
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
   // oxlint-disable-next-line no-bitwise
-  return Buffer.from(getRandomBytes(4)).readUint32LE(0) & 0xffffff;
+  return view.getUint32(0, true) & 0xffffff;
 }
 
 function kyberPreKeyToUploadSignedPreKey(
@@ -323,103 +321,6 @@ export default class AccountManager extends EventTarget {
     );
   }
 
-  encryptDeviceName(
-    name: string,
-    identityKey: KeyPairType
-  ): Base64 | undefined {
-    if (!name) {
-      return undefined;
-    }
-    const encrypted = encryptDeviceName(name, identityKey.publicKey);
-
-    const bytes = Proto.DeviceName.encode({
-      ephemeralPublic: encrypted.ephemeralPublic.serialize(),
-      syntheticIv: encrypted.syntheticIv,
-      ciphertext: encrypted.ciphertext,
-    });
-    return Base64.fromBytes(bytes);
-  }
-
-  async decryptDeviceName(base64: Base64): Promise<string> {
-    const ourAci = itemStorage.user.getCheckedAci();
-    const identityKey = signalProtocolStore.getIdentityKeyPair(ourAci);
-    if (!identityKey) {
-      throw new Error('decryptDeviceName: No identity key pair!');
-    }
-
-    const bytes = Base64.toBytes(base64);
-    const proto = Proto.DeviceName.decode(bytes);
-    strictAssert(
-      proto.ephemeralPublic,
-      'Missing ephemeralPublic field in DeviceName'
-    );
-    strictAssert(proto.syntheticIv, 'Missing syntheticIv field in DeviceName');
-    strictAssert(proto.ciphertext, 'Missing ciphertext field in DeviceName');
-
-    const name = decryptDeviceName(
-      {
-        ephemeralPublic: PublicKey.deserialize(proto.ephemeralPublic),
-        syntheticIv: proto.syntheticIv,
-        ciphertext: proto.ciphertext,
-      },
-      identityKey.privateKey
-    );
-
-    return name;
-  }
-
-  // For testing
-  async _encryptDeviceCreatedAt(
-    createdAt: number,
-    deviceId: number
-  ): Promise<Base64> {
-    const ourAci = itemStorage.user.getCheckedAci();
-    const identityKey = signalProtocolStore.getIdentityKeyPair(ourAci);
-    const registrationId =
-      await signalProtocolStore.getLocalRegistrationId(ourAci);
-    strictAssert(identityKey, 'Missing identity key pair');
-    strictAssert(registrationId, 'Missing registrationId for our Aci');
-
-    const createdAtCiphertextBytes = encryptDeviceCreatedAt(
-      createdAt,
-      deviceId,
-      registrationId,
-      identityKey.publicKey
-    );
-
-    return Base64.fromBytes(createdAtCiphertextBytes);
-  }
-
-  async decryptDeviceCreatedAt(
-    createdAtCiphertextBase64: Base64,
-    deviceId: number
-  ): Promise<number> {
-    const ourAci = itemStorage.user.getCheckedAci();
-    const identityKey = signalProtocolStore.getIdentityKeyPair(ourAci);
-    if (!identityKey) {
-      throw new Error('decryptDeviceCreatedAt: No identity key pair!');
-    }
-
-    const registrationId =
-      await signalProtocolStore.getLocalRegistrationId(ourAci);
-    if (!registrationId) {
-      throw new Error('decryptDeviceCreatedAt: No registrationId for our Aci!');
-    }
-
-    const createdAtCiphertextBytes = Bytes.fromBase64(
-      createdAtCiphertextBase64
-    );
-
-    const createdAt = decryptDeviceCreatedAt(
-      createdAtCiphertextBytes,
-      deviceId,
-      registrationId,
-      identityKey.privateKey
-    );
-
-    return createdAt;
-  }
-
   async maybeUpdateDeviceName(): Promise<void> {
     const isNameEncrypted = itemStorage.user.getDeviceNameEncrypted();
     if (isNameEncrypted) {
@@ -433,15 +334,32 @@ export default class AccountManager extends EventTarget {
       identityKeyPair !== undefined,
       "Can't encrypt device name without identity key pair"
     );
-    const base64 = this.encryptDeviceName(deviceName || '', identityKeyPair);
+    const bytes = encryptDeviceName(deviceName || '', identityKeyPair);
 
-    if (base64) {
+    if (bytes && bytes.length > 0) {
       await updateDeviceName({
         deviceId: itemStorage.user.getCheckedDeviceId(),
-        encryptedName: Base64.toBytes(base64),
+        encryptedName: bytes,
       });
       await itemStorage.user.setDeviceNameEncrypted();
     }
+  }
+
+  async rotatePassword(): Promise<void> {
+    log.info('rotatePassword');
+    const oldPassword = itemStorage.get('password');
+    if (oldPassword == null) {
+      throw new Error('Not authenticated');
+    }
+    if (itemStorage.get('fallbackPassword') != null) {
+      throw new Error('Last password rotation not fully completed');
+    }
+
+    const newPassword = this.#generatePassword();
+    await itemStorage.put('fallbackPassword', oldPassword);
+    await itemStorage.put('password', newPassword);
+    await changeDevicePassword(newPassword);
+    log.info('rotatePassword done');
   }
 
   async deviceNameIsEncrypted(): Promise<void> {
@@ -1096,8 +1014,7 @@ export default class AccountManager extends EventTarget {
       'Either master key or AEP is necessary for registration'
     );
 
-    let password = Bytes.toBase64(getRandomBytes(16));
-    password = password.substring(0, password.length - 2);
+    const password = this.#generatePassword();
     const registrationId = generateRegistrationId();
     const pniRegistrationId = generateRegistrationId();
 
@@ -1263,10 +1180,13 @@ export default class AccountManager extends EventTarget {
         response,
       };
     } else if (options.type === AccountType.Linked) {
-      const encryptedDeviceName = this.encryptDeviceName(
+      const encryptedDeviceNameBytes = encryptDeviceName(
         options.deviceName,
         aciKeyPair
       );
+      const encryptedDeviceName = encryptedDeviceNameBytes
+        ? Bytes.toBase64(encryptedDeviceNameBytes)
+        : undefined;
       await this.deviceNameIsEncrypted();
 
       ({ authCredentialSalt } = options);
@@ -1655,6 +1575,10 @@ export default class AccountManager extends EventTarget {
     } else {
       log.warn(`${logId}: no key material`);
     }
+  }
+
+  #generatePassword(): string {
+    return Bytes.toBase64(getRandomBytes(24));
   }
 }
 

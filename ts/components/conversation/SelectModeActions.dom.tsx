@@ -4,8 +4,8 @@
 import type { JSX } from 'react';
 
 import classNames from 'classnames';
-import type { ShowToastAction } from '../../state/ducks/toast.preload.ts';
-import { ToastType } from '../../types/Toast.dom.tsx';
+import type { ShowToastAction } from '../../state/ducks/toast.dom.ts';
+import { ToastType } from '../../types/Toast.std.ts';
 import type { LocalizerType } from '../../types/Util.std.ts';
 import { MinutesSelectModeContextActions } from '../../minutes/components/MinutesSelectModeContextActions.dom.tsx';
 

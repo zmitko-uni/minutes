@@ -1,18 +1,26 @@
 {
   "include": [
     "ts/**/*",
+    "packages/axo/src/**/*",
+    "packages/emoji/src/**/*",
     "app/**/*",
     "package.json",
     "build/intl-linter/**/*.ts",
     ".oxlint/**/*",
     "scripts/**/*",
+    ".github/scripts/**/*",
+    ".github/test-engine/**/*",
     "codemods/**/*",
     "test/test.mjs",
-    ".babelrc.mjs",
-    ".prettierrc.mjs",
-    ".stylelintrc.mjs",
+    ".prettierrc.mts",
+    ".stylelintrc.ts",
     "knip.js",
     "vitest.config.mts"
+  ],
+  "exclude": [
+    "**/node_modules",
+    // Has its own package.json and dependencies, like danger/
+    ".github/scripts/min-os-version/**"
   ],
   "compilerOptions": {
     /*

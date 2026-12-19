@@ -4,7 +4,7 @@
 import lodash from 'lodash';
 import pMap from 'p-map';
 
-import { DataReader, DataWriter } from '../sql/Client.preload.ts';
+import { DataReader, DataWriter } from '../sql/Client.dom.ts';
 import * as Bytes from '../Bytes.std.ts';
 import {
   getRandomBytes,
@@ -38,6 +38,8 @@ import {
   mergeNotificationProfileRecord,
   mergeFavoriteStickerRecord,
   toFavoriteStickerPackRecord,
+  toHiddenStickerPackRecord,
+  mergeHiddenStickerPackRecord,
 } from './storageRecordOps.preload.ts';
 import type { MergeResultType } from './storageRecordOps.preload.ts';
 import { MAX_READ_KEYS } from './storageConstants.std.ts';
@@ -47,11 +49,12 @@ import { drop } from '../util/drop.std.ts';
 import { dropNull } from '../util/dropNull.std.ts';
 import * as durations from '../util/durations/index.std.ts';
 import { BackOff } from '../util/BackOff.std.ts';
+import { TaskDeduplicator } from '../util/TaskDeduplicator.std.ts';
 import { storageJobQueue } from '../util/JobQueue.std.ts';
 import { sleep } from '../util/sleep.std.ts';
 import { isMoreRecentThan, isOlderThan } from '../util/timestamp.std.ts';
 import { map, filter } from '../util/iterables.std.ts';
-import { getMessageQueueTime } from '../util/getMessageQueueTime.dom.ts';
+import { getMessageQueueTime } from '../util/getMessageQueueTime.std.ts';
 import { ourProfileKeyService } from './ourProfileKey.std.ts';
 import {
   ConversationTypes,
@@ -82,7 +85,7 @@ import type {
 } from '../sql/Interface.std.ts';
 import { MY_STORY_ID } from '../types/Stories.std.ts';
 import { isNotNil } from '../util/isNotNil.std.ts';
-import { isSignalConversation } from '../util/isSignalConversation.dom.ts';
+import { isReservedConversation } from '../util/isReservedConversation.dom.ts';
 import {
   redactExtendedStorageID,
   redactStorageID,
@@ -97,17 +100,21 @@ import {
   getRoomIdFromRootKeyString,
 } from '../util/callLinksRingrtc.node.ts';
 import { fromPniUuidBytesOrUntaggedString } from '../util/ServiceId.node.ts';
-import { isDone as isRegistrationDone } from '../util/registration.preload.ts';
+import { isDone as isRegistrationDone } from '../util/registration.dom.ts';
 import { callLinkRefreshJobQueue } from '../jobs/callLinkRefreshJobQueue.preload.ts';
 import { isMockEnvironment } from '../environment.std.ts';
 import { validateConversation } from '../util/validateConversation.dom.ts';
 import type { ChatFolder } from '../types/ChatFolder.std.ts';
 import { isCurrentAllChatFolder } from '../types/CurrentChatFolders.std.ts';
 import type { NotificationProfileType } from '../types/NotificationProfile.std.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 import { toNumber } from '../util/toNumber.std.ts';
-import type { FavoriteStickerType } from '../types/Stickers.preload.ts';
+import type {
+  FavoriteStickerType,
+  HiddenStickerPackType,
+} from '../types/Stickers.preload.ts';
 import { redactPackId } from '../util/Stickers.std.ts';
+import { explodePromise } from '../util/explodePromise.std.ts';
 
 const { debounce, isNumber, chunk } = lodash;
 
@@ -148,6 +155,7 @@ const validRecordTypes = new Set([
   ITEM_TYPE.CALL_LINK,
   ITEM_TYPE.CHAT_FOLDER,
   ITEM_TYPE.NOTIFICATION_PROFILE,
+  ITEM_TYPE.HIDDEN_STICKER_PACK,
   ITEM_TYPE.FAVORITE_STICKER_PACK,
 ]);
 
@@ -338,7 +346,7 @@ async function generateManifest(
 
     // Metadata for the Signal (release notes) and self conversation is included in AccountRecord
     if (
-      isSignalConversation(conversation.attributes) ||
+      isReservedConversation(conversation.attributes) ||
       conversationType === ConversationTypes.Me
     ) {
       continue;
@@ -450,6 +458,7 @@ async function generateManifest(
     storyDistributionLists,
     installedStickerPacks,
     uninstalledStickerPacks,
+    hiddenStickerPacks,
     favoriteStickers,
     chatFolders,
   } = await getNonConversationRecords();
@@ -693,6 +702,66 @@ async function generateManifest(
       `installed=${newlyInstalledPacks}/${installedStickerPacks.length} ` +
       `uninstalled=${newlyUninstalledPacks}/${uninstalledStickerPacks.length}`
   );
+
+  log.info(`${logId}: adding hiddenStickerPacks=${hiddenStickerPacks.length}`);
+
+  let newHiddenStickerPacks = 0;
+  hiddenStickerPacks.forEach(hiddenPack => {
+    const storageRecord: Proto.StorageRecord.Params = {
+      record: {
+        hiddenStickerPack: toHiddenStickerPackRecord(hiddenPack),
+      },
+    };
+
+    const { unhiddenAtTimestampMs, packId } = hiddenPack;
+
+    if (
+      unhiddenAtTimestampMs &&
+      unhiddenAtTimestampMs !== 0 &&
+      isOlderThan(unhiddenAtTimestampMs, getMessageQueueTime())
+    ) {
+      const droppedID = hiddenPack.storageID;
+      const droppedVersion = hiddenPack.storageVersion;
+      if (droppedID) {
+        const recordID = redactStorageID(droppedID, droppedVersion);
+
+        log.info(
+          `${logId}: dropping hiddenStickerPack=${recordID} ` +
+            `due to expired deleted timestamp=${unhiddenAtTimestampMs}`
+        );
+        deleteKeys.add(droppedID);
+      } else {
+        const safePackId = redactPackId(hiddenPack.packId);
+        log.info(
+          `${logId}: dropping never uploaded hiddenStickerPack from pack=${safePackId}` +
+            `due to expired deleted timestamp=${unhiddenAtTimestampMs}`
+        );
+      }
+
+      drop(DataWriter.deleteHiddenStickerPack(packId));
+      return;
+    }
+
+    const { isNewItem, storageID } = processStorageRecord({
+      currentStorageID: hiddenPack.storageID,
+      currentStorageVersion: hiddenPack.storageVersion,
+      identifierType: ITEM_TYPE.HIDDEN_STICKER_PACK,
+      storageNeedsSync: hiddenPack.storageNeedsSync,
+      storageRecord,
+    });
+
+    if (isNewItem) {
+      newHiddenStickerPacks += 1;
+      postUploadUpdateFunctions.push(() =>
+        DataWriter.updateHiddenStickerPack({
+          ...hiddenPack,
+          storageID,
+          storageVersion: version,
+          storageNeedsSync: false,
+        })
+      );
+    }
+  });
 
   log.info(`${logId}: adding favoriteStickers=${favoriteStickers.length}`);
 
@@ -1282,10 +1351,20 @@ async function uploadManifest(
   }
 }
 
-async function stopStorageServiceSync(reason: Error) {
-  const logId = 'stopStorageServiceSync';
+// Several queued jobs can fail at once, but they only need one retry.
+// Retrying for each one would use up the whole backOff at once.
+const storageServiceStop = new TaskDeduplicator(
+  'stopStorageServiceSync',
+  runStopStorageServiceSync
+);
 
-  log.warn(logId, Errors.toLogFormat(reason));
+async function stopStorageServiceSync(reason: Error): Promise<void> {
+  log.warn('stopStorageServiceSync', Errors.toLogFormat(reason));
+  await storageServiceStop.run();
+}
+
+async function runStopStorageServiceSync(): Promise<void> {
+  const logId = 'stopStorageServiceSync';
 
   await sleep(backOff.getAndIncrement());
 
@@ -1685,6 +1764,15 @@ async function mergeRecord(
         storageRecord.record.installedStickerPack
       );
     } else if (
+      itemType === ITEM_TYPE.HIDDEN_STICKER_PACK &&
+      storageRecord.record?.hiddenStickerPack
+    ) {
+      mergeResult = await mergeHiddenStickerPackRecord(
+        storageID,
+        storageVersion,
+        storageRecord.record.hiddenStickerPack
+      );
+    } else if (
       itemType === ITEM_TYPE.FAVORITE_STICKER_PACK &&
       storageRecord.record?.sticker
     ) {
@@ -1777,6 +1865,7 @@ type NonConversationRecordsResultType = Readonly<{
   chatFolders: ReadonlyArray<ChatFolder>;
   defunctCallLinks: ReadonlyArray<DefunctCallLinkType>;
   favoriteStickers: ReadonlyArray<FavoriteStickerType>;
+  hiddenStickerPacks: ReadonlyArray<HiddenStickerPackType>;
   installedStickerPacks: ReadonlyArray<StickerPackType>;
   notificationProfiles: ReadonlyArray<NotificationProfileType>;
   pendingCallLinks: ReadonlyArray<PendingCallLinkType>;
@@ -1794,6 +1883,7 @@ async function getNonConversationRecords(): Promise<NonConversationRecordsResult
     storyDistributionLists,
     uninstalledStickerPacks,
     installedStickerPacks,
+    hiddenStickerPacks,
     favoriteStickers,
     chatFolders,
   ] = await Promise.all([
@@ -1806,6 +1896,7 @@ async function getNonConversationRecords(): Promise<NonConversationRecordsResult
     DataReader.getAllStoryDistributionsWithMembers(),
     DataReader.getUninstalledStickerPacks(),
     DataReader.getInstalledStickerPacks(),
+    DataReader.getAllHiddenStickerPacks(),
     DataReader.getAllFavoriteStickers(),
     DataReader.getAllChatFolders(),
   ]);
@@ -1815,6 +1906,7 @@ async function getNonConversationRecords(): Promise<NonConversationRecordsResult
     chatFolders,
     defunctCallLinks,
     favoriteStickers,
+    hiddenStickerPacks,
     installedStickerPacks,
     notificationProfiles,
     pendingCallLinks,
@@ -1858,6 +1950,7 @@ async function processManifest(
       storyDistributionLists,
       installedStickerPacks,
       uninstalledStickerPacks,
+      hiddenStickerPacks,
       favoriteStickers,
       chatFolders,
     } = await getNonConversationRecords();
@@ -1893,6 +1986,9 @@ async function processManifest(
 
     installedStickerPacks.forEach(collectLocalKeysFromFields);
     localRecordCount += installedStickerPacks.length;
+
+    hiddenStickerPacks.forEach(collectLocalKeysFromFields);
+    localRecordCount += hiddenStickerPacks.length;
 
     favoriteStickers.forEach(collectLocalKeysFromFields);
     localRecordCount += favoriteStickers.length;
@@ -2019,6 +2115,7 @@ async function processManifest(
       pendingCallLinks,
       storyDistributionLists,
       uninstalledStickerPacks,
+      hiddenStickerPacks,
       favoriteStickers,
     } = await getNonConversationRecords();
 
@@ -2055,6 +2152,35 @@ async function processManifest(
         storageNeedsSync: false,
         uninstalledAt: stickerPack.uninstalledAt,
       });
+    });
+
+    hiddenStickerPacks.forEach(hiddenPack => {
+      const { unhiddenAtTimestampMs, packId, storageID, storageVersion } =
+        hiddenPack;
+      if (!storageID || remoteKeys.has(storageID)) {
+        return;
+      }
+
+      const missingKey = redactStorageID(storageID, storageVersion);
+      if (unhiddenAtTimestampMs) {
+        log.info(
+          `${logId}/hiddenStickerPack: localKey=${missingKey} was not in remote manifest. Removing.`
+        );
+        drop(DataWriter.deleteHiddenStickerPack(packId));
+        return;
+      }
+
+      log.info(
+        `${logId}/hiddenStickerPack: localKey=${missingKey} was not in remote manifest`
+      );
+
+      drop(
+        DataWriter.updateHiddenStickerPack({
+          ...hiddenPack,
+          storageID: null,
+          storageVersion: null,
+        })
+      );
     });
 
     favoriteStickers.forEach(favoriteSticker => {
@@ -3163,6 +3289,12 @@ export const runStorageServiceUploadJob = debounce(
   isMockEnvironment() ? 0 : 500
 );
 
+let nextSyncComplete = explodePromise<void>();
+
+export function waitForStorageServiceSyncComplete(): Promise<void> {
+  return nextSyncComplete.promise;
+}
+
 export const runStorageServiceSyncJob = debounce(
   ({ reason }: { reason: string }) => {
     const logId = `runStorageServiceSyncJob(${reason})`;
@@ -3195,8 +3327,8 @@ export const runStorageServiceSyncJob = debounce(
             }
           }
 
-          // Notify listeners about sync completion
-          window.Whisper.events.emit('storageService:syncComplete');
+          nextSyncComplete.resolve();
+          nextSyncComplete = explodePromise<void>();
         },
         `${logId} v${itemStorage.get('manifestVersion')}`
       )

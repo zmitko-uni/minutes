@@ -3,7 +3,7 @@
 
 import { useCallback, useEffect, useState, type JSX } from 'react';
 
-import { tw } from '../../axo/tw.dom.tsx';
+import { tw } from '@signalapp/axo/tw';
 import { drop } from '../../util/drop.std.ts';
 import { openLinkInWebBrowser } from '../../util/openLinkInWebBrowser.dom.ts';
 import {

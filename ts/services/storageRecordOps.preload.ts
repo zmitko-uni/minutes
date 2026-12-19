@@ -39,11 +39,11 @@ import {
   getSafeLongFromTimestamp,
   getTimestampFromLong,
 } from '../util/timestampLongUtils.std.ts';
-import { canHaveUsername } from '../util/getTitle.preload.ts';
+import { canHaveUsername } from '../util/getTitle.dom.ts';
 import {
   get as getUniversalExpireTimer,
   set as setUniversalExpireTimer,
-} from '../util/universalExpireTimer.preload.ts';
+} from '../util/universalExpireTimer.dom.ts';
 import {
   isDirectConversation,
   isGroupV1,
@@ -56,19 +56,15 @@ import { createLogger } from '../logging/log.std.ts';
 import { normalizeStoryDistributionId } from '../types/StoryDistributionId.std.ts';
 import type { StoryDistributionIdString } from '../types/StoryDistributionId.std.ts';
 import type { ServiceIdString } from '../types/ServiceId.std.ts';
-import {
-  ServiceIdKind,
-  normalizeServiceId,
-  toUntaggedPni,
-} from '../types/ServiceId.std.ts';
+import { ServiceIdKind, normalizeServiceId } from '../types/ServiceId.std.ts';
 import { isAciString } from '../util/isAciString.std.ts';
-import { isSignalServiceId } from '../types/SignalConversation.std.ts';
+import { isReservedServiceId } from '../types/ReservedConversations.std.ts';
 import * as Stickers from '../types/Stickers.preload.ts';
 import type {
   StoryDistributionWithMembersType,
   StickerPackInfoType,
 } from '../sql/Interface.std.ts';
-import { DataReader, DataWriter } from '../sql/Client.preload.ts';
+import { DataReader, DataWriter } from '../sql/Client.dom.ts';
 import { MY_STORY_ID, StorySendMode } from '../types/Stories.std.ts';
 import { findAndDeleteOnboardingStoryIfExists } from '../util/findAndDeleteOnboardingStoryIfExists.preload.ts';
 import { downloadOnboardingStory } from '../util/downloadOnboardingStory.preload.ts';
@@ -87,7 +83,7 @@ import {
 } from '../util/callLinksRingrtc.node.ts';
 import { fromAdminKeyBytes, toAdminKeyBytes } from '../util/callLinks.std.ts';
 import { isOlderThan } from '../util/timestamp.std.ts';
-import { getMessageQueueTime } from '../util/getMessageQueueTime.dom.ts';
+import { getMessageQueueTime } from '../util/getMessageQueueTime.std.ts';
 import { callLinkRefreshJobQueue } from '../jobs/callLinkRefreshJobQueue.preload.ts';
 import {
   generateBackupsSubscriberData,
@@ -102,13 +98,12 @@ import {
   fromAciUuidBytesOrString,
   fromPniUuidBytesOrUntaggedString,
 } from '../util/ServiceId.node.ts';
-import { isProtoBinaryEncodingEnabled } from '../util/isProtoBinaryEncodingEnabled.dom.ts';
 import {
   getLinkPreviewSetting,
   getReadReceiptSetting,
   getSealedSenderIndicatorSetting,
   getTypingIndicatorSetting,
-} from '../util/Settings.preload.ts';
+} from '../util/Settings.dom.ts';
 import { MessageRequestResponseSource } from '../types/MessageRequestResponseEvent.std.ts';
 import type { ChatFolder, ChatFolderId } from '../types/ChatFolder.std.ts';
 import {
@@ -119,7 +114,7 @@ import {
   deriveGroupID,
   deriveGroupSecretParams,
 } from '../util/zkgroup.node.ts';
-import { chatFolderCleanupService } from './expiring/chatFolderCleanupService.preload.ts';
+import { chatFolderCleanupService } from './expiring/chatFolderCleanupService.dom.ts';
 import { signalProtocolStore } from '../SignalProtocolStore.preload.ts';
 import type {
   NotificationProfileOverride,
@@ -135,16 +130,22 @@ import {
   generateNotificationProfileId,
   normalizeNotificationProfileId,
 } from '../types/NotificationProfile-node.node.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import * as Errors from '../types/errors.std.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 import { onHasStoriesDisabledChange } from '../textsecure/WebAPI.preload.ts';
+import {
+  getProfileAvatarPath,
+  getProfileAvatarUrl,
+  getProfileAvatarUrlFromRecord,
+} from '../util/profileAvatarUrl.preload.ts';
 import { keyTransparency } from './keyTransparency.preload.ts';
 import { toNumber } from '../util/toNumber.std.ts';
 import { isKnownProtoEnumMember } from '../util/isKnownProtoEnumMember.std.ts';
-import { Emoji } from '../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
 import { getOurAddress } from '../util/sendToGroup.preload.ts';
 import { QualifiedAddress } from '../types/QualifiedAddress.std.ts';
-import { callLinkCleanupService } from './expiring/callLinkCleanupService.preload.ts';
-import { defunctCallLinkCleanupService } from './expiring/defunctCallLinkCleanupService.preload.ts';
+import { callLinkCleanupService } from './expiring/callLinkCleanupService.dom.ts';
+import { defunctCallLinkCleanupService } from './expiring/defunctCallLinkCleanupService.dom.ts';
 import {
   installFavoriteSticker,
   uninstallFavoriteSticker,
@@ -352,12 +353,24 @@ export async function toContactRecord(
 
   const profileKey = conversation.get('profileKey');
   const serviceId = aci ?? pni;
-  const verified = conversation.get('verified');
   const nicknameGivenName = conversation.get('nicknameGivenName');
   const nicknameFamilyName = conversation.get('nicknameFamilyName');
   const sharedGivenName = conversation.get('sharedGivenName');
   const sharedFamilyName = conversation.get('sharedFamilyName');
   const hideStory = conversation.get('hideStory');
+
+  let identityKey: Uint8Array<ArrayBuffer> | null = null;
+  let identityState: Proto.ContactRecord.IdentityState | null = null;
+  if (serviceId != null) {
+    const identityRecord =
+      await signalProtocolStore.getOrMigrateIdentityRecord(serviceId);
+    if (identityRecord != null) {
+      identityKey = identityRecord.publicKey;
+      if (identityRecord.verified) {
+        identityState = toRecordVerified(identityRecord.verified);
+      }
+    }
+  }
 
   const blockedServiceId = serviceId
     ? itemStorage.blocked.getBlockedServiceIds().get(serviceId)
@@ -368,24 +381,16 @@ export async function toContactRecord(
 
   return {
     e164: e164 ?? null,
-    aciBinary:
-      isProtoBinaryEncodingEnabled() && aci
-        ? toAciObject(aci).getRawUuidBytes()
-        : null,
-    aci: !isProtoBinaryEncodingEnabled() && aci ? aci : null,
-    pniBinary:
-      isProtoBinaryEncodingEnabled() && pni
-        ? toPniObject(pni).getRawUuidBytes()
-        : null,
-    pni: !isProtoBinaryEncodingEnabled() && pni ? toUntaggedPni(pni) : null,
+    aciBinary: aci ? toAciObject(aci).getRawUuidBytes() : null,
+    aci: null,
+    pniBinary: pni ? toPniObject(pni).getRawUuidBytes() : null,
+    pni: null,
     username:
       username && canHaveUsername(conversation.attributes, ourID)
         ? username
         : null,
-    identityKey: serviceId
-      ? ((await signalProtocolStore.loadIdentityKey(serviceId)) ?? null)
-      : null,
-    identityState: verified ? toRecordVerified(verified) : null,
+    identityKey,
+    identityState,
     pniSignatureVerified: conversation.get('pniSignatureVerified') ?? false,
     profileKey: profileKey ? Bytes.fromBase64(profileKey) : null,
     givenName: conversation.get('profileName') || null,
@@ -512,18 +517,11 @@ export function toAccountRecord({
         return {
           identifier: {
             contact: {
-              ...(isProtoBinaryEncodingEnabled()
-                ? {
-                    serviceIdBinary:
-                      serviceId == null
-                        ? null
-                        : toServiceIdObject(serviceId).getServiceIdBinary(),
-                    serviceId: null,
-                  }
-                : {
-                    serviceId: serviceId ?? null,
-                    serviceIdBinary: null,
-                  }),
+              serviceIdBinary:
+                serviceId == null
+                  ? null
+                  : toServiceIdObject(serviceId).getServiceIdBinary(),
+              serviceId: null,
               e164: pinnedConversation.get('e164') ?? null,
             },
           },
@@ -632,11 +630,16 @@ export function toAccountRecord({
     ? itemStorage.blocked.whenWasReleaseNotesChatBlocked()
     : undefined;
 
+  const avatar = itemStorage.get('avatarUrl') || null;
+  const avatarUrl = avatar != null ? getProfileAvatarUrl(avatar) : null;
+  const avatarUrlPath = avatar != null ? getProfileAvatarPath(avatar) : null;
+
   return {
     profileKey: profileKey ? Bytes.fromBase64(profileKey) : null,
     givenName: ourConversation.get('profileName') || null,
     familyName: ourConversation.get('profileFamilyName') || null,
-    avatarUrlPath: itemStorage.get('avatarUrl') || null,
+    avatarUrlPath,
+    avatarUrl,
     username: ourConversation.get('username') || null,
     noteToSelfArchived: Boolean(ourConversation.get('isArchived')),
     noteToSelfMarkedUnread: Boolean(ourConversation.get('markedUnread')),
@@ -820,14 +823,10 @@ export function toStoryDistributionListRecord(
     ),
     allowsReplies: storyDistributionList.allowsReplies,
     isBlockList: storyDistributionList.isBlockList,
-    recipientServiceIdsBinary: isProtoBinaryEncodingEnabled()
-      ? storyDistributionList.members.map(serviceId => {
-          return toServiceIdObject(serviceId).getServiceIdBinary();
-        })
-      : null,
-    recipientServiceIds: isProtoBinaryEncodingEnabled()
-      ? null
-      : storyDistributionList.members,
+    recipientServiceIdsBinary: storyDistributionList.members.map(serviceId => {
+      return toServiceIdObject(serviceId).getServiceIdBinary();
+    }),
+    recipientServiceIds: null,
 
     $unknown: fromStorageUnknownFields(
       storyDistributionList.storageUnknownFields
@@ -890,6 +889,35 @@ export function toFavoriteStickerPackRecord(
     stickerId,
     favoritedAtTimestamp: BigInt(favoritedAtTimestampMs ?? 0),
     deletedAtTimestamp: null,
+    $unknown,
+  };
+}
+
+export function toHiddenStickerPackRecord(
+  hiddenPack: Stickers.HiddenStickerPackType
+): Proto.HiddenStickerPackRecord.Params {
+  const {
+    packId: packIdString,
+    packKey: packKeyString,
+    unhiddenAtTimestampMs,
+    storageUnknownFields,
+  } = hiddenPack;
+  const packId = Bytes.fromHex(packIdString);
+  const $unknown = fromStorageUnknownFields(storageUnknownFields);
+
+  if (unhiddenAtTimestampMs !== undefined) {
+    return {
+      packId,
+      packKey: null,
+      unhiddenAtTimestamp: BigInt(unhiddenAtTimestampMs),
+      $unknown,
+    };
+  }
+
+  return {
+    packId,
+    packKey: packKeyString ? Bytes.fromBase64(packKeyString) : null,
+    unhiddenAtTimestamp: BigInt(unhiddenAtTimestampMs ?? 0),
     $unknown,
   };
 }
@@ -1574,8 +1602,8 @@ export async function mergeContactRecord(
   }
 
   // Release notes chat state is synced via AccountRecord, not ContactRecord
-  if (isSignalServiceId(serviceId)) {
-    return { shouldDrop: true, details: ['signal release notes aci'] };
+  if (isReservedServiceId(serviceId)) {
+    return { shouldDrop: true, details: ['reserved aci'] };
   }
 
   const { conversation } = window.ConversationController.maybeMergeContacts({
@@ -1611,7 +1639,8 @@ export async function mergeContactRecord(
     };
   }
 
-  await conversation.updateUsername(dropNull(contactRecord.username || null), {
+  const remoteUsername = dropNull(contactRecord.username || null);
+  await conversation.updateUsername(remoteUsername, {
     shouldSave: false,
     fromStorageService: true,
   });
@@ -1755,6 +1784,18 @@ export async function mergeContactRecord(
     }
   } else if (haveRemoteKey && haveLocalKey && !keysMatch && aci) {
     needsProfileFetch = true;
+    needsStorageServiceSync = true;
+  }
+
+  // A new name drops the username, which the remote record still has
+  if (
+    remoteUsername != null &&
+    !canHaveUsername(
+      conversation.attributes,
+      window.ConversationController.getOurConversationId()
+    )
+  ) {
+    details.push('dropping username');
     needsStorageServiceSync = true;
   }
 
@@ -2164,7 +2205,7 @@ export async function mergeAccountRecord(
     );
     await itemStorage.put('unreadCountBadgeType', unreadCountBadgeType);
     if (previousUnreadCountBadgeType !== unreadCountBadgeType) {
-      window.Whisper.events.emit('updateUnreadCount');
+      window.ConversationController.queueUnreadCountUpdate();
     }
   }
   await itemStorage.put('hasSetMyStoriesPrivacy', hasSetMyStoriesPrivacy);
@@ -2198,7 +2239,7 @@ export async function mergeAccountRecord(
       countMutedConversations
     );
     if (previous !== countMutedConversations) {
-      window.Whisper.events.emit('updateUnreadCount');
+      window.ConversationController.queueUnreadCountUpdate();
     }
   }
   await itemStorage.put(
@@ -2380,12 +2421,22 @@ export async function mergeAccountRecord(
     fromStorageService: true,
   });
 
-  const avatarUrl = dropNull(accountRecord.avatarUrlPath || null);
-  await ourConversation.setAndMaybeFetchProfileAvatar({
-    avatarUrl,
-    decryptionKey: profileKey,
-  });
-  await itemStorage.put('avatarUrl', avatarUrl);
+  const avatarUrl = getProfileAvatarUrlFromRecord(
+    accountRecord.avatarUrl,
+    accountRecord.avatarUrlPath
+  );
+  try {
+    await ourConversation.setAndMaybeFetchProfileAvatar({
+      avatarUrl,
+      decryptionKey: profileKey,
+    });
+  } catch (error) {
+    // e.g. a URL on a CDN this version doesn't know; keep the current avatar
+    log.warn(
+      'mergeAccountRecord: Failed to fetch avatar',
+      Errors.toLogFormat(error)
+    );
+  }
 
   applyAvatarColor(ourConversation, accountRecord.avatarColor);
 
@@ -2886,6 +2937,127 @@ export async function mergeFavoriteStickerRecord(
       favoriteSticker.favoritedAtTimestampMs
     ) {
       window.reduxActions.stickers.reloadFavoriteStickers();
+    }
+  }
+
+  return {
+    details,
+    oldStorageID,
+    oldStorageVersion,
+    shouldDrop,
+  };
+}
+
+export async function mergeHiddenStickerPackRecord(
+  storageID: string,
+  storageVersion: number,
+  storageRecord: Proto.HiddenStickerPackRecord
+): Promise<MergeResultType> {
+  const redactedStorageID = redactExtendedStorageID({
+    storageID,
+    storageVersion,
+  });
+  const {
+    packId: packIdRaw,
+    packKey: packKeyRaw,
+    unhiddenAtTimestamp: unhiddenAtTimestampRaw,
+  } = storageRecord;
+  if (!packIdRaw || Bytes.isEmpty(packIdRaw)) {
+    throw new Error(
+      `No hiddenStickerPackRecord packId for ${redactedStorageID}`
+    );
+  }
+
+  const packId = Bytes.toHex(packIdRaw);
+  const remoteUnhiddenAtTimestamp = toNumber(unhiddenAtTimestampRaw);
+
+  const localHiddenPack = await DataReader.getHiddenStickerPack(packId);
+  const oldStorageID = localHiddenPack?.storageID;
+  const oldStorageVersion = localHiddenPack?.storageVersion;
+  const wasDeletedLocally = Boolean(localHiddenPack?.unhiddenAtTimestampMs);
+
+  const details = logRecordChanges(
+    localHiddenPack == null
+      ? undefined
+      : toHiddenStickerPackRecord(localHiddenPack),
+    storageRecord
+  );
+
+  const storageUnknownFields =
+    toStorageUnknownFields(storageRecord.$unknown) ?? undefined;
+  const needsToClearUnknownFields =
+    !storageRecord.$unknown && localHiddenPack?.storageUnknownFields;
+  if (needsToClearUnknownFields) {
+    details.push('clearing unknown fields');
+  }
+
+  const isDeleted = remoteUnhiddenAtTimestamp > 0;
+  const shouldDrop =
+    isDeleted && isOlderThan(remoteUnhiddenAtTimestamp, getMessageQueueTime());
+
+  details.push(
+    `wasDeletedLocally=${wasDeletedLocally}`,
+    `isDeleted=${isDeleted}`
+  );
+
+  let hiddenPack: Stickers.HiddenStickerPackType | null;
+  if (shouldDrop) {
+    // Tombstone has aged out, so we can delete it.
+    hiddenPack = null;
+    if (localHiddenPack) {
+      await DataWriter.deleteHiddenStickerPack(packId);
+    }
+  } else {
+    if (isDeleted) {
+      // Save tombstone
+      hiddenPack = {
+        packId,
+        packKey: undefined,
+        unhiddenAtTimestampMs: remoteUnhiddenAtTimestamp,
+        storageID,
+        storageVersion,
+        storageUnknownFields,
+        storageNeedsSync: false,
+      };
+    } else {
+      // Save active hidden pack
+      if (!packKeyRaw || Bytes.isEmpty(packKeyRaw)) {
+        throw new Error(
+          `No hiddenStickerPack packKey for active hidden pack ${redactedStorageID}`
+        );
+      }
+
+      const packKey = Bytes.toBase64(packKeyRaw);
+
+      hiddenPack = {
+        packId,
+        packKey,
+        unhiddenAtTimestampMs: undefined,
+        storageID,
+        storageVersion,
+        storageUnknownFields,
+        storageNeedsSync: false,
+      };
+    }
+
+    if (localHiddenPack) {
+      await DataWriter.updateHiddenStickerPack(hiddenPack);
+    } else {
+      await DataWriter.createHiddenStickerPack(hiddenPack);
+    }
+  }
+
+  const isPackHiddenLocally = Boolean(
+    localHiddenPack && !localHiddenPack.unhiddenAtTimestampMs
+  );
+  if (isDeleted || shouldDrop) {
+    // Unhiding a pack
+    if (isPackHiddenLocally) {
+      window.reduxActions.stickers.removeHiddenStickerPack(packId);
+    }
+  } else if (hiddenPack) {
+    if (!isPackHiddenLocally) {
+      window.reduxActions.stickers.addHiddenStickerPack(packId);
     }
   }
 

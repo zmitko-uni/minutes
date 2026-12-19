@@ -3,8 +3,8 @@
 
 import type { JSX, ReactNode } from 'react';
 
-import { AxoDialog } from '../../axo/AxoDialog.dom.tsx';
-import { tw } from '../../axo/tw.dom.tsx';
+import { AxoDialog } from '@signalapp/axo/AxoDialog';
+import { tw } from '@signalapp/axo/tw';
 
 /** Potvrzení nevratné akce — mazání nahrávky, odebrání záložky, uzavření schůzky. */
 export function MinutesConfirmDialog({

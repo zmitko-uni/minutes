@@ -4,8 +4,8 @@
 import { ipcRenderer } from 'electron';
 
 import { createLogger } from '../logging/log.std.ts';
-import { getMessageById } from '../messages/getMessageById.preload.ts';
-import { ToastType } from '../types/Toast.dom.tsx';
+import { getMessageById } from '../messages/getMessageById.dom.ts';
+import { ToastType } from '../types/Toast.std.ts';
 import type { AddBookmarkInput, MinutesBookmark } from './bookmarks.std.ts';
 import { summaryUi } from './summaryUiEvents.std.ts';
 import { showMinutesBookmarksTab } from './navTabsService.preload.ts';

@@ -8,9 +8,9 @@ import { createLogger } from '../logging/log.std.ts';
 import * as Errors from '../types/errors.std.ts';
 
 import { isIncomingStory, isStory } from './helpers.std.ts';
-import { getAuthor } from './sources.preload.ts';
+import { getAuthor } from './sources.dom.ts';
 import { messageHasPaymentEvent } from './payments.std.ts';
-import { getMessageIdForLogging } from '../util/idForLogging.preload.ts';
+import { getMessageIdForLogging } from '../util/idForLogging.dom.ts';
 import {
   deliveryReceiptQueue,
   deliveryReceiptBatcher,
@@ -22,14 +22,20 @@ import {
   sendStateReducer,
   SendStatus,
 } from './MessageSendState.std.ts';
-import { DataReader, DataWriter } from '../sql/Client.preload.ts';
+import { DataReader, DataWriter } from '../sql/Client.dom.ts';
 import { eraseMessageContents } from '../util/cleanup.preload.ts';
 import {
   isDirectConversation,
   isGroup,
   isGroupV1,
+  isGroupV2,
   isMe,
 } from '../util/whatTypeOfConversation.dom.ts';
+import {
+  getCallIdFromEra,
+  updateLocalHistoryFromGroupCallUpdateMessage,
+} from '../util/callDisposition.preload.ts';
+import { CallMode } from '../types/CallDisposition.std.ts';
 import {
   respondToGroupV2Migration,
   maybeUpdateGroup,
@@ -47,7 +53,7 @@ import { drop } from '../util/drop.std.ts';
 import { strictAssert } from '../util/assert.std.ts';
 import { isAciString } from '../util/isAciString.std.ts';
 import { copyFromQuotedMessage } from './copyQuote.preload.ts';
-import { findStoryMessage } from '../util/findStoryMessage.preload.ts';
+import { findStoryMessage } from '../util/findStoryMessage.dom.ts';
 import { getValidLinkPreviews } from '../util/getValidLinkPreviews.node.ts';
 import { getStoryExpirationStartTimestamp } from '../util/expirationTimer.std.ts';
 import { normalizeServiceId } from '../types/ServiceId.std.ts';
@@ -61,14 +67,14 @@ import {
   getMessageAuthorText,
 } from '../util/getMessageAuthorText.preload.ts';
 import { GiftBadgeStates } from '../types/GiftBadgeStates.std.ts';
-import { parseBoostBadgeListFromServer } from '../badges/parseBadgesFromServer.std.ts';
 import { SignalService as Proto } from '../protobuf/index.std.ts';
 import {
   modifyTargetMessage,
   ModifyTargetMessageResult,
 } from '../util/modifyTargetMessage.preload.ts';
 import type { saveAndNotify } from './saveAndNotify.preload.ts';
-import type { MessageModel } from '../models/messages.preload.ts';
+import type { ConversationModel } from '../models/conversations.preload.ts';
+import type { MessageModel } from '../models/messages.dom.ts';
 import { safeParsePartial } from '../util/schemas.std.ts';
 import { PollCreateSchema } from '../types/Polls.dom.ts';
 
@@ -78,9 +84,9 @@ import type {
   ProcessedUnidentifiedDeliveryStatus,
 } from '../textsecure/Types.d.ts';
 import type { ServiceIdString } from '../types/ServiceId.std.ts';
-import { getCachedSubscriptionConfiguration } from '../util/subscriptionConfiguration.preload.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
-import { canConversationBeUnarchived } from '../util/canConversationBeUnarchived.preload.ts';
+import { getBadgeForDonationLevel } from '../util/subscriptionConfiguration.preload.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
+import { canConversationBeUnarchived } from '../util/canConversationBeUnarchived.dom.ts';
 
 const { isNumber } = lodash;
 
@@ -271,7 +277,7 @@ export async function handleDataMessage(
           (isFirstUpdate || initialMessage.groupV2.revision > existingRevision);
 
         if (isV2GroupUpdate && initialMessage.groupV2) {
-          const { revision, groupChange } = initialMessage.groupV2;
+          const { revision, groupChange, deleteData } = initialMessage.groupV2;
           try {
             await maybeUpdateGroup({
               conversation,
@@ -279,6 +285,11 @@ export async function handleDataMessage(
                 ? {
                     base64: groupChange,
                     isTrusted: false,
+                    p2pGroupChangeOptions: deleteData
+                      ? {
+                          deleteData,
+                        }
+                      : undefined,
                   }
                 : undefined,
               newRevision: revision,
@@ -357,6 +368,19 @@ export async function handleDataMessage(
       return;
     }
 
+    if (initialMessage.groupCallUpdate) {
+      await handleGroupCallUpdateMessage({
+        conversation,
+        sender,
+        isIncoming: type === 'incoming',
+        dataMessage: initialMessage,
+        receivedAt: message.get('received_at'),
+        receivedAtMs: message.get('received_at_ms') ?? null,
+      });
+      confirm();
+      return;
+    }
+
     // Drop incoming messages to announcement only groups where sender is not admin
     if (conversation.get('announcementsOnly')) {
       const senderServiceId = sender.getServiceId();
@@ -415,17 +439,38 @@ export async function handleDataMessage(
         `${storyContext.authorAci})`;
     }
 
+    let initialQuote = initialMessage.quote;
+    if (initialQuote?.groupId) {
+      let expectedQuoteAuthorAci: string | undefined;
+      if (type === 'incoming') {
+        expectedQuoteAuthorAci = ourAci;
+      } else if (type === 'outgoing') {
+        expectedQuoteAuthorAci = conversation.getServiceId();
+      }
+
+      if (!isDirectConversation(conversation.attributes)) {
+        log.warn(`${idLog}: Dropping quote with groupId outside of 1:1`);
+        initialQuote = undefined;
+      } else if (
+        !expectedQuoteAuthorAci ||
+        initialQuote.authorAci !== expectedQuoteAuthorAci
+      ) {
+        log.warn(`${idLog}: Dropping quote with groupId from wrong author`);
+        initialQuote = undefined;
+      }
+    }
+
     // Ensure that quote author's conversation exist
-    if (initialMessage.quote) {
+    if (initialQuote) {
       window.ConversationController.lookupOrCreate({
-        serviceId: initialMessage.quote.authorAci,
+        serviceId: initialQuote.authorAci,
         reason: 'handleDataMessage.quote.author',
       });
     }
 
     const [quote, storyQuote] = await Promise.all([
-      initialMessage.quote
-        ? copyFromQuotedMessage(initialMessage.quote, conversation.id)
+      initialQuote
+        ? copyFromQuotedMessage(initialQuote, conversation.id, type)
         : undefined,
       findStoryMessage({
         conversation: conversation.attributes,
@@ -686,11 +731,7 @@ export async function handleDataMessage(
 
         if (initialMessage.profileKey && !isMe(conversation.attributes)) {
           const { profileKey } = initialMessage;
-          const ourE164 = itemStorage.user.getOptionalNumber();
-          if (
-            (ourE164 != null && source === ourE164) ||
-            sourceServiceId === itemStorage.user.getAci()
-          ) {
+          if (sourceServiceId === ourAci) {
             conversation.set({ profileSharing: true });
           } else if (isDirectConversation(conversation.attributes)) {
             drop(
@@ -768,12 +809,7 @@ export async function handleDataMessage(
           typeof updatesUrl === 'string',
           'getProfile: expected updatesUrl to be a defined string'
         );
-        const response = await getCachedSubscriptionConfiguration();
-        const boostBadgesByLevel = parseBoostBadgeListFromServer(
-          response,
-          updatesUrl
-        );
-        const badge = boostBadgesByLevel[level];
+        const badge = await getBadgeForDonationLevel(level, updatesUrl);
         if (!badge) {
           log.error(
             `${idLog}: gift badge with level ${level} not found on server`
@@ -801,4 +837,67 @@ export async function handleDataMessage(
       throw error;
     }
   });
+}
+
+async function handleGroupCallUpdateMessage({
+  conversation,
+  sender,
+  isIncoming,
+  dataMessage,
+  receivedAt,
+  receivedAtMs,
+}: Readonly<{
+  conversation: ConversationModel;
+  sender: ConversationModel;
+  isIncoming: boolean;
+  dataMessage: ProcessedDataMessage;
+  receivedAt: number;
+  receivedAtMs: number | null;
+}>): Promise<void> {
+  strictAssert(dataMessage.groupCallUpdate, 'groupCallUpdate must exist');
+
+  if (!dataMessage.groupV2 || !isGroupV2(conversation.attributes)) {
+    log.warn(
+      'Dropping a group call update for a conversation that is not a GV2 group'
+    );
+    return;
+  }
+
+  if (conversation.get('terminated')) {
+    log.warn(
+      `handleGroupCallUpdateMessage: Dropping group call update for terminated group ${conversation.idForLogging()}`
+    );
+    return;
+  }
+
+  const conversationId = conversation.id;
+  const { eraId } = dataMessage.groupCallUpdate;
+  const callId = eraId != null ? getCallIdFromEra(eraId) : null;
+  log.info(
+    'handleGroupCallUpdateMessage',
+    dataMessage.timestamp,
+    callId,
+    conversationId
+  );
+  window.reduxActions.calling.peekNotConnectedGroupCall({
+    callMode: CallMode.Group,
+    conversationId,
+    callIdAwaitingPeek: callId ?? undefined,
+  });
+  if (callId != null) {
+    const senderServiceId = sender.getServiceId();
+    const canCreate =
+      isIncoming &&
+      conversation.getAccepted({ ignoreEmptyConvo: true }) &&
+      (!conversation.get('announcementsOnly') ||
+        (senderServiceId != null && conversation.isAdmin(senderServiceId)));
+    await updateLocalHistoryFromGroupCallUpdateMessage({
+      conversation,
+      callId,
+      canCreate,
+      timestamp: dataMessage.timestamp,
+      receivedAtCounter: receivedAt,
+      receivedAtMs,
+    });
+  }
 }

@@ -1,7 +1,6 @@
 // Copyright 2024 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 import lodash from 'lodash';
-import { statfs } from 'node:fs/promises';
 
 import * as durations from '../util/durations/index.std.ts';
 import { createLogger } from '../logging/log.std.ts';
@@ -24,8 +23,8 @@ import {
   deleteDownloadFile,
   processNewAttachment,
 } from '../util/migrations.preload.ts';
-import { DataReader, DataWriter } from '../sql/Client.preload.ts';
-import { getValue } from '../RemoteConfig.dom.ts';
+import { DataReader, DataWriter } from '../sql/Client.dom.ts';
+import { getValue } from '../RemoteConfig.std.ts';
 
 import { isInCall as isInCallSelector } from '../state/selectors/calling.std.ts';
 import {
@@ -46,10 +45,11 @@ import {
 } from '../util/Attachment.std.ts';
 import type { ReadonlyMessageAttributesType } from '../model-types.std.ts';
 import { backupsService } from '../services/backups/index.preload.ts';
-import { getMessageById } from '../messages/getMessageById.preload.ts';
+import { getMessageById } from '../messages/getMessageById.dom.ts';
 import {
   getMaximumIncomingAttachmentSize,
   isAttachmentTooLarge,
+  MAX_STICKER_CIPHERTEXT_BYTE_LENGTH,
 } from '../types/AttachmentSize.std.ts';
 import {
   addAttachmentToMessage,
@@ -75,13 +75,13 @@ import { AttachmentBackfill } from './helpers/attachmentBackfill.preload.ts';
 import { formatCountForLogging } from '../logging/formatCountForLogging.std.ts';
 import { strictAssert } from '../util/assert.std.ts';
 import { getAttachmentCiphertextSize } from '../util/AttachmentCrypto.std.ts';
-import { updateBackupMediaDownloadProgress } from '../util/updateBackupMediaDownloadProgress.preload.ts';
+import { updateBackupMediaDownloadProgress } from '../util/updateBackupMediaDownloadProgress.dom.ts';
 import { HTTPError } from '../types/HTTPError.std.ts';
 import { isOlderThan } from '../util/timestamp.std.ts';
-import { getMessageQueueTime as doGetMessageQueueTime } from '../util/getMessageQueueTime.dom.ts';
+import { getMessageQueueTime as doGetMessageQueueTime } from '../util/getMessageQueueTime.std.ts';
 import { JobCancelReason } from './types.std.ts';
 import { isAbortError } from '../util/isAbortError.std.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
 import { calculateExpirationTimestamp } from '../util/expirationTimer.std.ts';
 import { cleanupAttachmentFiles } from '../util/cleanup.preload.ts';
 import { getExistingAttachmentDataForReuse } from '../util/attachments/deduplicateAttachment.preload.ts';
@@ -156,7 +156,7 @@ type AttachmentDownloadManagerParamsType = Omit<
   maxCiphertextAttachmentSize?: number;
   maxPlaintextTextAttachmentSize?: number;
   minimumFreeDiskSpace?: number;
-  statfs: typeof statfs;
+  getFreeDiskSpace: () => Promise<number>;
 };
 
 function getJobId(job: CoreAttachmentDownloadJobType): string {
@@ -186,7 +186,7 @@ export class AttachmentDownloadManager extends JobManager<CoreAttachmentDownload
   readonly #onLowDiskSpaceBackupImport: (bytesNeeded: number) => Promise<void>;
   readonly #getMessageQueueTime: () => number;
   readonly #hasMediaBackups: () => boolean;
-  readonly #statfs: typeof statfs;
+  readonly #getFreeDiskSpace: () => Promise<number>;
   readonly #maxCiphertextAttachmentSize: number;
   readonly #maxPlaintextTextAttachmentSize: number;
   readonly #minimumFreeDiskSpace: number;
@@ -240,7 +240,7 @@ export class AttachmentDownloadManager extends JobManager<CoreAttachmentDownload
     },
     hasMediaBackups: () => backupsService.hasMediaBackups(),
     getMessageQueueTime: () => doGetMessageQueueTime(),
-    statfs,
+    getFreeDiskSpace: () => window.IPC.getFreeDiskSpace(),
   };
 
   constructor(params: AttachmentDownloadManagerParamsType) {
@@ -304,7 +304,7 @@ export class AttachmentDownloadManager extends JobManager<CoreAttachmentDownload
     this.#minimumFreeDiskSpace =
       params.minimumFreeDiskSpace ?? 5 * this.#maxCiphertextAttachmentSize;
 
-    this.#statfs = params.statfs;
+    this.#getFreeDiskSpace = params.getFreeDiskSpace;
   }
 
   // @ts-expect-error we are overriding the return type of JobManager's addJob
@@ -420,13 +420,6 @@ export class AttachmentDownloadManager extends JobManager<CoreAttachmentDownload
 
   updateVisibleTimelineMessages(messageIds: Array<string>): void {
     this.#visibleTimelineMessages = new Set(messageIds);
-  }
-
-  async #getFreeDiskSpace(): Promise<number> {
-    const { bsize, bavail } = await this.#statfs(
-      window.SignalContext.getPath('userData')
-    );
-    return bsize * bavail;
   }
 
   async #checkFreeDiskSpaceForBackupImport(): Promise<{
@@ -809,6 +802,18 @@ export async function runDownloadAttachmentJobInner({
   ) {
     throw new AttachmentSizeError(
       `${logId}: Text attachment was ${size}, max is ${maxPlaintextTextAttachmentSize}`
+    );
+  }
+
+  if (
+    attachmentType === 'sticker' &&
+    isAttachmentTooLarge({
+      plaintextSize: size,
+      ciphertextLimit: MAX_STICKER_CIPHERTEXT_BYTE_LENGTH,
+    })
+  ) {
+    throw new AttachmentSizeError(
+      `${logId}: Sticker attachment was ${size}, max is ${MAX_STICKER_CIPHERTEXT_BYTE_LENGTH}`
     );
   }
   const mightBeInRemoteBackup = isDownloadableFromBackupTier(attachment, {

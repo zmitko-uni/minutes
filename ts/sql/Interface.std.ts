@@ -56,6 +56,7 @@ import type {
   UnreadReminderConversationCandidate,
   UnreadReminderSummaryData,
 } from './server/unreadReminders.std.ts';
+import type { ProfileEtagType } from './server/profiles.std.ts';
 import type { AttachmentBackupJobType } from '../types/AttachmentBackup.std.ts';
 import type { AttachmentType } from '../types/Attachment.std.ts';
 import type { MediaItemMessageType } from '../types/MediaItem.std.ts';
@@ -82,7 +83,7 @@ import type {
 } from '../types/Megaphone.std.ts';
 import { sqlFragment, sqlId, sqlJoin } from './util.std.ts';
 import type { MIMEType } from '../types/MIME.std.ts';
-import type { Emoji } from '../axo/emoji.std.ts';
+import type { Emoji } from '@signalapp/emoji';
 import type {
   ReceivedTimestampMs,
   SentTimestampMs,
@@ -91,6 +92,7 @@ import type {
 import type {
   FavoriteStickerStatusType,
   FavoriteStickerType,
+  HiddenStickerPackType,
   StickerReferenceType,
 } from '../types/Stickers.preload.ts';
 
@@ -147,6 +149,15 @@ export type StoredIdentityKeyType = {
   verified: number;
 };
 export type IdentityKeyIdType = IdentityKeyType['id'];
+
+export type LinkedDevice = {
+  readonly id: number;
+
+  readonly createdAt: number | null;
+  readonly lastSeenAt: number;
+  readonly name: string | null;
+  readonly registrationId: number;
+};
 
 export type ItemKeyType = keyof StorageAccessType;
 export type AllItemsType = Partial<StorageAccessType>;
@@ -1104,6 +1115,11 @@ type ReadableInterface = {
   getFavoriteSticker: (
     stickerRef: StickerReferenceType
   ) => FavoriteStickerType | undefined;
+  getAllHiddenStickerPacks: () => ReadonlyArray<HiddenStickerPackType>;
+  getAllHiddenStickerPacksActive: () => ReadonlyArray<HiddenStickerPackType>;
+  getHiddenStickerPack: (packId: string) => HiddenStickerPackType | undefined;
+  getKeyFromStickerPack: (packId: string) => string | undefined;
+  getProfileEtag: (conversationId: string) => ProfileEtagType | null;
 
   getRecentEmojis: (limit: number) => ReadonlyArray<Emoji.Parent>;
   getRecentGifs: (limit: number) => ReadonlyArray<GifType>;
@@ -1186,6 +1202,8 @@ type ReadableInterface = {
   getMostRecentAttachmentUploadData: (
     plaintextHash: string
   ) => ExistingAttachmentUploadData | undefined;
+
+  getAllLinkedDevices: () => ReadonlyArray<LinkedDevice>;
 
   __dangerouslyRunAbitraryReadOnlySqlQuery: (
     readOnlySqlQuery: string
@@ -1347,7 +1365,7 @@ type WritableInterface = {
     readAt: number,
     activeCallIds: Set<string>
   ) => ReadonlyArray<GetUnreadCallMessagesAndMarkReadResult>;
-  saveCallHistory: (callHistory: CallHistoryDetails) => void;
+  saveCallHistory: (callHistory: CallHistoryDetails) => boolean;
   markCallHistoryMissed: (callIds: ReadonlyArray<string>) => void;
   getRecentStaleRingsAndMarkOlderMissed: () => ReadonlyArray<MaybeStaleCallHistory>;
   insertCallLink: (callLink: CallLinkType) => void;
@@ -1492,6 +1510,16 @@ type WritableInterface = {
   ) => { deletedAtTimestampMs: number; storageNeedsSync: boolean } | undefined;
   deleteFavoriteSticker: (stickerRef: StickerReferenceType) => void;
   maybeDeleteSticker: (stickerRef: StickerReferenceType) => string | undefined;
+  createHiddenStickerPack: (hiddenPack: HiddenStickerPackType) => void;
+  updateHiddenStickerPack: (hiddenPack: HiddenStickerPackType) => void;
+  markHiddenStickerPackDeleted: (
+    packId: string
+  ) => { storageNeedsSync: boolean } | undefined;
+  deleteHiddenStickerPack: (packId: string) => void;
+  setProfileEtag: (
+    conversationId: string,
+    profileEtag: ProfileEtagType | null
+  ) => void;
 
   updateEmojiUsage: (emoji: Emoji.Parent, lastUsedAt: number) => void;
 
@@ -1606,6 +1634,11 @@ type WritableInterface = {
   removeAll: () => void;
   removeAllConfiguration: (isPrimary: boolean) => void;
   eraseStorageServiceState: () => void;
+
+  createOrUpdateLinkedDevice: (linkedDevice: LinkedDevice) => void;
+  removeAllLinkedDevices: () => void;
+  removeLinkedDeviceById: (id: number) => void;
+  replaceAllLinkedDevices: (linkedDevices: ReadonlyArray<LinkedDevice>) => void;
 
   insertJob: (job: Readonly<StoredJob>) => void;
   deleteJob: (id: string) => void;

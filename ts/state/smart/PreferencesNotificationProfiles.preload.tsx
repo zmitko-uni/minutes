@@ -5,11 +5,7 @@ import { memo, useCallback } from 'react';
 import type { MutableRefObject } from 'react';
 import { useSelector } from 'react-redux';
 
-import {
-  getDoWeHaveOtherDevices,
-  getIntl,
-  getTheme,
-} from '../selectors/user.std.ts';
+import { getIntl, getTheme } from '../selectors/user.std.ts';
 import {
   NotificationProfilesCreateFlow,
   NotificationProfilesHome,
@@ -18,16 +14,18 @@ import {
   getAllConversationsForNotificationProfiles,
   getConversationSelector,
 } from '../selectors/conversations.dom.ts';
-import { getPreferredBadgeSelector } from '../selectors/badges.preload.ts';
+import { getPreferredBadgeSelector } from '../selectors/badges.std.ts';
 import { useNotificationProfilesActions } from '../ducks/notificationProfiles.preload.ts';
 import {
   getActiveProfile,
   getLoading,
   getProfiles,
 } from '../selectors/notificationProfiles.dom.ts';
-import type { SettingsLocation } from '../../types/Nav.std.ts';
 import { getItems } from '../selectors/items.dom.ts';
 import { useItemsActions } from '../ducks/items.preload.ts';
+import { getDoWeHaveOtherDevices } from '../selectors/linkedDevices.std.ts';
+
+import type { SettingsLocation } from '../../types/Nav.std.ts';
 
 export type ExternalProps = {
   contentsRef: MutableRefObject<HTMLDivElement | null>;

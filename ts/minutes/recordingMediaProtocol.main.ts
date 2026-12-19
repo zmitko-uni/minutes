@@ -1,6 +1,7 @@
 // Copyright 2026 minutes contributors
 // SPDX-License-Identifier: AGPL-3.0-only
 
+import { Readable } from 'node:stream';
 import { createReadStream } from 'node:fs';
 import { stat } from 'node:fs/promises';
 
@@ -8,7 +9,6 @@ import { protocol } from 'electron';
 
 import { createLogger } from '../logging/log.std.ts';
 import { isPathInside } from '../util/isPathInside.node.ts';
-import { toWebStream } from '../util/toWebStream.node.ts';
 import {
   RECORDING_MEDIA_SCHEME,
   getRecordingMediaContentType,
@@ -90,7 +90,7 @@ async function handleRequest(
 
   if (range == null) {
     headers['content-length'] = String(size);
-    return new Response(toWebStream(createReadStream(filePath)), {
+    return new Response(Readable.toWeb(createReadStream(filePath)) as BodyInit, {
       status: 200,
       headers,
     });
@@ -99,9 +99,9 @@ async function handleRequest(
   headers['content-length'] = String(range.end - range.start + 1);
   headers['content-range'] = `bytes ${range.start}-${range.end}/${size}`;
   return new Response(
-    toWebStream(
+    Readable.toWeb(
       createReadStream(filePath, { start: range.start, end: range.end })
-    ),
+    ) as BodyInit,
     { status: 206, headers }
   );
 }

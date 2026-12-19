@@ -692,9 +692,6 @@
   "icu:SafetyNumberViewer__KeyTransparency__popup--unavailable__body": {
     "messageformat": "Signal може підтверджувати шифрування автоматично лише в чатах, які було почато через номер телефону. Якщо ви почали чат через ім'я користувача або спільну групу, перевірте наявність наскрізного шифрування, порівнявши цифри з попереднього екрана з цифрами на пристрої співрозмовника або зісканувавши код з його пристрою."
   },
-  "icu:SafetyNumberViewer__KeyTransparency__popup__okay": {
-    "messageformat": "Зрозуміло"
-  },
   "icu:SafetyNumberNotReady__body": {
     "messageformat": "Код безпеки буде згенеровано після обміну повідомленнями із цим користувачем."
   },
@@ -721,9 +718,6 @@
   },
   "icu:KeyTransparencyOnboardingDialog__Title": {
     "messageformat": "Тепер Signal автоматично перевіряє шифрування"
-  },
-  "icu:KeyTransparencyOnboardingDialog__Description": {
-    "messageformat": "Signal може автоматично підтверджувати надійність з'єднання з контактами, з якими ви пов'язані через номер телефону, за допомогою процесу, що називається прозорістю ключа. Для надійності ви все ще можете підтверджувати особу співрозмовника вручну за допомогою QR-коду або порівнявши коди безпеки."
   },
   "icu:KeyTransparencyOnboardingDialog__Description-v2": {
     "messageformat": "<paragraph>Signal може автоматично підтверджувати надійність з'єднання з контактами, з якими ви пов'язані через номер телефону, за допомогою процесу, що називається прозорістю ключа.</paragraph><paragraph>Для надійності ви все ще можете підтверджувати особу співрозмовника вручну за допомогою QR-коду або порівнявши коди безпеки.</paragraph>"
@@ -808,6 +802,18 @@
   },
   "icu:Toast--ChatFolderCreated": {
     "messageformat": "Додано папку «{chatFolderName}»"
+  },
+  "icu:Toast--LinkedDeviceAdded": {
+    "messageformat": "Зв'язано новий пристрій «{name}»"
+  },
+  "icu:Toast--LinkedDeviceRemoved": {
+    "messageformat": "«{name}» відв'язано"
+  },
+  "icu:Toast--LinkedDeviceNameUpdated": {
+    "messageformat": "Назву пристрою оновлено"
+  },
+  "icu:Toast--LinkedDeviceSyncComplete": {
+    "messageformat": "Повідомлення синхронізовано"
   },
   "icu:cannotSelectPhotosAndVideosAlongWithFiles": {
     "messageformat": "Неможливо вибрати фото і відео разом з файлами."
@@ -977,24 +983,6 @@
   "icu:sendMessageToContact": {
     "messageformat": "Надіслати повідомлення"
   },
-  "icu:home": {
-    "messageformat": "дім"
-  },
-  "icu:work": {
-    "messageformat": "робота"
-  },
-  "icu:mobile": {
-    "messageformat": "мобільний"
-  },
-  "icu:email": {
-    "messageformat": "email"
-  },
-  "icu:phone": {
-    "messageformat": "телефон"
-  },
-  "icu:address": {
-    "messageformat": "адреса"
-  },
   "icu:poBox": {
     "messageformat": "абонементна скринька"
   },
@@ -1051,6 +1039,9 @@
   },
   "icu:videoCallingPermissionNeeded": {
     "messageformat": "Щоб здійснювати відеовиклики, необхідно надати Signal Desktop доступ до вашої камери."
+  },
+  "icu:cameraPermissionNeeded": {
+    "messageformat": "Надайте Signal Desktop доступ до камери."
   },
   "icu:allowAccess": {
     "messageformat": "Надати доступ"
@@ -1405,9 +1396,6 @@
   },
   "icu:PinMessageDisappearingMessagesWarningDialog__Description": {
     "messageformat": "Тимчасові повідомлення буде відкріплено, коли вони зникнуть із чату."
-  },
-  "icu:PinMessageDisappearingMessagesWarningDialog__Okay": {
-    "messageformat": "Зрозуміло"
   },
   "icu:PinnedMessagesBar__AccessibilityLabel": {
     "messageformat": "{pinsCount, plural, one {Закріплене повідомлення} few {Закріплені повідомлення} many {Закріплені повідомлення} other {Закріплені повідомлення}}"
@@ -2351,6 +2339,24 @@
   "icu:notificationPollVoteMessage": {
     "messageformat": "Користувач {sender} взяв участь в опитуванні «{pollQuestion}»"
   },
+  "icu:notification--YouLinkedDevice--title": {
+    "messageformat": "Ви зв'язали новий пристрій"
+  },
+  "icu:notification--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}. Click to view."
+  },
+  "icu:megaphone--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}"
+  },
+  "icu:notification--YouLinkedDevice--view-button": {
+    "messageformat": "Переглянути пристрій"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--title": {
+    "messageformat": "Пристрій відв'язано"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--description": {
+    "messageformat": "The device that was linked on {day} at {time} is no longer linked."
+  },
   "icu:sendFailed": {
     "messageformat": "Не вдалося надіслати"
   },
@@ -2509,6 +2515,9 @@
   },
   "icu:ConversationDetails__GroupTerminatedBanner": {
     "messageformat": "Групу закрито"
+  },
+  "icu:ConversationDetails__NoLongerMemberBanner": {
+    "messageformat": "Ви більше не учасник цієї групи"
   },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "Переглянути код безпеки"
@@ -2903,6 +2912,15 @@
   "icu:stickers--StickerManager--ReceivedPacksDescription": {
     "messageformat": "Коли хтось надсилає вам стікер, тут з'являється відповідний набір стікерів."
   },
+  "icu:stickers--StickerManager--HiddenPacks": {
+    "messageformat": "Приховані набори стікерів"
+  },
+  "icu:stickers--StickerManager--ShowHiddenPacks": {
+    "messageformat": "Показати приховані набори стікерів"
+  },
+  "icu:stickers--StickerManager--HideHiddenPacks": {
+    "messageformat": "Приховати приховані набори стікерів"
+  },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "Установити"
   },
@@ -2915,17 +2933,44 @@
   "icu:stickers--StickerManager--UninstallWarning": {
     "messageformat": "Можливо, ви не зможете встановити цей набір стікерів знову, якщо вже видалили повідомлення, з якого ви його отримали."
   },
+  "icu:stickers--StickerManager--UninstallWarning--Title": {
+    "messageformat": "Вилучити набір стікерів?"
+  },
+  "icu:stickers--StickerManager--UninstallWarning--Body": {
+    "messageformat": "Цей набір стікерів буде вилучено. Додати його повторно можна тільки через посилання або повідомлення з таким стікером."
+  },
+  "icu:stickers--StickerManager--UninstallWarning--Remove": {
+    "messageformat": "Вилучити"
+  },
   "icu:stickers--StickerManagerHeader--All": {
     "messageformat": "Усі"
   },
   "icu:stickers--StickerManagerHeader--MyStickers": {
     "messageformat": "Мої стікери"
   },
+  "icu:stickers--StickerManagerHidePackDialog--Title": {
+    "messageformat": "Приховати набір стікерів?"
+  },
+  "icu:stickers--StickerManagerHidePackDialog--Body": {
+    "messageformat": "Цей набір стікерів буде вилучено. Додати його повторно можна тільки через посилання або повідомлення з таким стікером."
+  },
+  "icu:stickers--StickerManagerHidePackDialog--Body-2": {
+    "messageformat": "Цей набір стікерів буде приховано зі списку ваших наборів."
+  },
+  "icu:stickers--StickerManagerHidePackDialog--Hide": {
+    "messageformat": "Сховати"
+  },
   "icu:stickers--StickerManagerPackContextMenu--Add": {
     "messageformat": "Додати"
   },
   "icu:stickers--StickerManagerPackContextMenu--Remove": {
     "messageformat": "Вилучити"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Hide": {
+    "messageformat": "Сховати"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Unhide": {
+    "messageformat": "Не приховувати"
   },
   "icu:stickers--StickerManagerPackDragHandle--Label": {
     "messageformat": "Перетягніть, щоб впорядкувати набір стікерів"
@@ -2984,8 +3029,20 @@
   "icu:stickers--Toast--StickerFavoriteRemoved": {
     "messageformat": "Стікер вилучено з улюблених"
   },
+  "icu:stickers--Toast--StickerFavoritesHint": {
+    "messageformat": "Клацніть правою кнопкою миші на стікері, щоб додати його до улюблених"
+  },
   "icu:stickers--Toast--StickerFavoritesTooMany": {
     "messageformat": "{count, plural, one {До улюблених можна додати до {count,number} стікера} few {До улюблених можна додати до {count,number} стікерів} many {До улюблених можна додати до {count,number} стікерів} other {До улюблених можна додати до {count,number} стікера}}"
+  },
+  "icu:stickers--Toast--StickerPackHidden": {
+    "messageformat": "Набір стікерів приховано"
+  },
+  "icu:stickers--Toast--StickerPackHidden--Undo": {
+    "messageformat": "Скасувати зміни"
+  },
+  "icu:stickers--Toast--StickerPackUnhidden": {
+    "messageformat": "Набір стікерів знову видно"
   },
   "icu:stickers--ViewPack": {
     "messageformat": "Переглянути набір"
@@ -3211,18 +3268,6 @@
   },
   "icu:FunButton__Label--StickerPicker": {
     "messageformat": "Додати стікер"
-  },
-  "icu:FunPicker__Label--StickerReply": {
-    "messageformat": "Відповісти"
-  },
-  "icu:FunPicker__Label--SendStickerReply": {
-    "messageformat": "Надіслати"
-  },
-  "icu:FunPicker__Label--CancelStickerReply": {
-    "messageformat": "Скасувати"
-  },
-  "icu:FunPicker__Label--Sticker": {
-    "messageformat": "Стікер"
   },
   "icu:confirmation-dialog--Cancel": {
     "messageformat": "Закрити"
@@ -3458,6 +3503,9 @@
   "icu:FormatMenu--guide--spoiler": {
     "messageformat": "Спойлер"
   },
+  "icu:FormatMenu__ToolbarLabel": {
+    "messageformat": "Форматування тексту"
+  },
   "icu:Keyboard--scroll-to-top": {
     "messageformat": "Перейти вгору списку"
   },
@@ -3538,6 +3586,9 @@
   },
   "icu:ReactionsViewer--all": {
     "messageformat": "Усі"
+  },
+  "icu:ReactionViewer__Label": {
+    "messageformat": "Реакції"
   },
   "icu:SafetyTipsModal__Title-v2": {
     "messageformat": "Заходи безпеки"
@@ -3974,9 +4025,6 @@
   "icu:CallControls__MenuItemRaiseHand--lower": {
     "messageformat": "Опустити руку"
   },
-  "icu:callingDeviceSelection__settings": {
-    "messageformat": "Налаштування"
-  },
   "icu:callingDeviceSelection__settings-v2": {
     "messageformat": "Налаштування викликів"
   },
@@ -4006,6 +4054,9 @@
   },
   "icu:calling__pip--off": {
     "messageformat": "Виклик на весь екран"
+  },
+  "icu:CallingPip__RegionLabel": {
+    "messageformat": "Виклик з користувачем {conversationTitle}"
   },
   "icu:calling__preview--maximize": {
     "messageformat": "Збільшити попередній вигляд"
@@ -4081,9 +4132,6 @@
   },
   "icu:callingDeviceSelection__select--no-device": {
     "messageformat": "Немає доступних пристроїв"
-  },
-  "icu:callingDeviceSelection__select--default": {
-    "messageformat": "Стандартний вибір"
   },
   "icu:callingDeviceSelection__select--default-nonwin": {
     "messageformat": "Стандартний вибір: {deviceName}"
@@ -4162,9 +4210,6 @@
   },
   "icu:DebugLogErrorModal__SubmitDebugLog__Cancel": {
     "messageformat": "Не надсилати"
-  },
-  "icu:Confirmation--confirm": {
-    "messageformat": "Зрозуміло"
   },
   "icu:MessageMaxEditsModal__Title": {
     "messageformat": "Не вдалося відредагувати повідомлення"
@@ -4454,17 +4499,26 @@
   "icu:GroupV2--member-remove--other--other": {
     "messageformat": "Користувач {adminName} видалив користувача {memberName}."
   },
+  "icu:GroupV2--member-super-remove--other--other": {
+    "messageformat": "Адміністратор {adminName} вилучив користувача {memberName} і видалив повідомлення групи для його пристрою."
+  },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "Користувач {memberName} покинув групу."
   },
   "icu:GroupV2--member-remove--other--you": {
     "messageformat": "Ви видалили користувача {memberName}."
   },
+  "icu:GroupV2--member-remove-super--other--you": {
+    "messageformat": "Ви вилучили користувача {memberName} і видалили повідомлення групи для його пристрою."
+  },
   "icu:GroupV2--member-remove--other--unknown": {
     "messageformat": "Один з учасників видалив користувача {memberName}."
   },
   "icu:GroupV2--member-remove--you--other": {
     "messageformat": "Користувач {adminName} видалив вас із групи."
+  },
+  "icu:GroupV2--member-remove-super--you--other": {
+    "messageformat": "Користувач {adminName} вилучив вас із групи й видалив повідомлення групи для вашого пристрою."
   },
   "icu:GroupV2--member-remove--you--you": {
     "messageformat": "Ви покинули групу."
@@ -4703,8 +4757,14 @@
   "icu:GroupV2--terminated--you": {
     "messageformat": "Ви закрили групу"
   },
+  "icu:GroupV2--terminated-super--you": {
+    "messageformat": "Ви закрили групу і видалили повідомлення групи."
+  },
   "icu:GroupV2--terminated--other": {
     "messageformat": "Користувач {memberName} закрив групу"
+  },
+  "icu:GroupV2--terminated-super--other": {
+    "messageformat": "Користувач {memberName} закрив групу і видалив повідомлення групи."
   },
   "icu:GroupV2--terminated--unknown": {
     "messageformat": "Групу закрито"
@@ -4718,23 +4778,14 @@
   "icu:GroupV1--Migration--learn-more": {
     "messageformat": "Докладніше"
   },
-  "icu:GroupV1--Migration--migrate": {
-    "messageformat": "Оновити"
-  },
   "icu:GroupV1--Migration--info--title": {
     "messageformat": "Що таке «нові групи»?"
-  },
-  "icu:GroupV1--Migration--migrate--title": {
-    "messageformat": "Оновити до нової групи"
   },
   "icu:GroupV1--Migration--info--summary": {
     "messageformat": "У нових групах доступні @згадки та можна призначати адміністраторів. Згодом вони підтримуватимуть ще більше можливостей."
   },
   "icu:GroupV1--Migration--info--keep-history": {
     "messageformat": "Під час оновлення всю попередню історію повідомлень і медіафайли були збережено."
-  },
-  "icu:GroupV1--Migration--migrate--keep-history": {
-    "messageformat": "Під час оновлення буде збережено всю попередню історію повідомлень і медіафайли."
   },
   "icu:GroupV1--Migration--info--invited--you": {
     "messageformat": "Щоб приєднатися до цієї групи знову, вам потрібно буде прийняти запрошення. Ви не отримуватимете повідомлень від групи, поки не приймете його."
@@ -4747,15 +4798,6 @@
   },
   "icu:GroupV1--Migration--info--invited--count": {
     "messageformat": "{count, plural, one {{count,number} користувач повинен прийняти запрошення, щоб повернутися в групу й знов отримувати від неї повідомлення.} few {{count,number} користувачі повинні прийняти запрошення, щоб повернутися в групу й знов отримувати від неї повідомлення.} many {{count,number} користувачів повинні прийняти запрошення, щоб повернутися в групу й знов отримувати від неї повідомлення.} other {{count,number} користувача повинні прийняти запрошення, щоб повернутися в групу й знов отримувати від неї повідомлення.}}"
-  },
-  "icu:GroupV1--Migration--info--removed--before--many": {
-    "messageformat": "Ці учасники не можуть приєднуватися до нових груп, їх буде видалено з групи:"
-  },
-  "icu:GroupV1--Migration--info--removed--before--one": {
-    "messageformat": "Цей учасник не може приєднуватися до нових груп, його буде видалено з групи:"
-  },
-  "icu:GroupV1--Migration--info--removed--before--count": {
-    "messageformat": "{count, plural, one {{count,number} учасник не може приєднуватися до нових груп, тому його буде видалено з групи.} few {{count,number} учасники не можуть приєднуватися до нових груп, тому їх буде видалено з групи.} many {{count,number} учасників не можуть приєднуватися до нових груп, тому їх буде видалено з групи.} other {{count,number} учасника не можуть приєднуватися до нових груп, тому їх буде видалено з групи.}}"
   },
   "icu:GroupV1--Migration--info--removed--after--many": {
     "messageformat": "Ці учасники не можуть приєднуватися до нових груп, їх буде видалено з групи:"
@@ -4865,6 +4907,9 @@
   "icu:BackupMediaDownloadProgress__title-paused": {
     "messageformat": "Синхронізацію зупинено"
   },
+  "icu:BackupMediaDownloadProgress__title-paused-for-call": {
+    "messageformat": "Синхронізацію зупинено поки триває виклик"
+  },
   "icu:BackupMediaDownloadProgress__title-idle": {
     "messageformat": "Відновлено {currentSize} з {totalSize}"
   },
@@ -4909,6 +4954,9 @@
   },
   "icu:BackupMediaDownloadProgressSettings__paused--description": {
     "messageformat": "Натисніть «{resumeButtonText}», щоб продовжити синхронізацію"
+  },
+  "icu:BackupMediaDownloadProgressSettings__paused-for-call--description": {
+    "messageformat": "Синхронізація відновиться після виклику"
   },
   "icu:BackupMediaDownloadProgressSettings__button-resume": {
     "messageformat": "Відновити"
@@ -5038,6 +5086,9 @@
   },
   "icu:CompositionArea--group-terminated": {
     "messageformat": "Ви не можете надсилати повідомлення, оскільки групу було закрито."
+  },
+  "icu:CompositionArea--group-no-longer-member": {
+    "messageformat": "Ви не можете надсилати повідомлення, тому що ви вже не учасник цієї групи."
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "Одноразове повідомлення"
@@ -5244,10 +5295,28 @@
     "messageformat": "Закрити «{groupName}»?"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-content": {
-    "messageformat": "Учасники більше не зможуть надсилати повідомлення й здійснювати виклики в цій групі. Вони отримають сповіщення, що ви закрили групу, і надалі матимуть лише доступ до історії повідомлень."
+    "messageformat": "Учасники більше не зможуть надсилати повідомлення й здійснювати виклики в цій групі. Вони отримають сповіщення, що ви закрили групу."
   },
   "icu:ConversationDetailsActions--terminate-group-modal-confirm": {
     "messageformat": "Закрити групу"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete": {
+    "messageformat": "Закрити групу і видалити повідомлення"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete-title": {
+    "messageformat": "Закрити «{groupName}» і видалити повідомлення групи для всіх?"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
+    "messageformat": "Повідомлення, записи про виклики, історії та список учасників буде видалено для всіх учасників групи. Залишиться інформація про назву групи й користувача, який закрив групу."
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
+    "messageformat": "Неможливо видалити повідомлення для деяких учасників"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-content": {
+    "messageformat": "Видалення повідомлень не підтримується для деяких учасників групи. Видалити повідомлення для інших користувачів?"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-delete": {
+    "messageformat": "Все одно видалити"
   },
   "icu:ConversationDetailsActions--confirm-terminate-group-confirm-modal-content": {
     "messageformat": "Групу буде закрито назавжди. Продовжити?"
@@ -5628,9 +5697,6 @@
   "icu:DeleteAttachmentModal__Delete": {
     "messageformat": "Видалити"
   },
-  "icu:DeleteAttachmentModal__Cancel": {
-    "messageformat": "Скасувати"
-  },
   "icu:SelectModeActions__toast--TooManyMessagesToForward": {
     "messageformat": "Пересилати можна до 30 повідомлень"
   },
@@ -5779,13 +5845,34 @@
     "messageformat": "Ім'я профілю недавно змінено з {oldName} на {newName}"
   },
   "icu:RemoveGroupMemberConfirmation__remove-button": {
-    "messageformat": "Видалити з групи"
+    "messageformat": "Вилучити"
+  },
+  "icu:RemoveGroupMemberConfirmation__remove-and-delete-data-button": {
+    "messageformat": "Видалити користувача і повідомлення"
+  },
+  "icu:RemoveGroupMemberConfirmation__super-remove-not-supported-text": {
+    "messageformat": "Видалення повідомлень не підтримується для цього користувача."
   },
   "icu:RemoveGroupMemberConfirmation__description": {
     "messageformat": "Видалити користувача {name} з групи?"
   },
   "icu:RemoveGroupMemberConfirmation__description__with-link": {
     "messageformat": "Видалити користувача {name} з групи? Цей користувач не зможе ще раз приєднатися до групи за посиланням."
+  },
+  "icu:RemoveGroupMemberConfirmation__title": {
+    "messageformat": "Вилучити користувача {name} з групи?"
+  },
+  "icu:RemoveGroupMemberConfirmation__title--super-remove": {
+    "messageformat": "Видалити користувача {name} і повідомлення групи для його пристрою?"
+  },
+  "icu:RemoveGroupMemberConfirmation__description-2": {
+    "messageformat": "Користувач отримає сповіщення, що ви видалили його з групи."
+  },
+  "icu:RemoveGroupMemberConfirmation__description--with-link": {
+    "messageformat": "Користувач отримає сповіщення, що ви видалили його з групи. Цей користувач не зможе знову приєднатися до групи за посиланням."
+  },
+  "icu:RemoveGroupMemberConfirmation__description--super-remove": {
+    "messageformat": "Усі повідомлення, записи про виклики, історії та список учасників «{groupName}» буде видалено для цього користувача. Залишиться інформація про назву групи й користувача, який його видалив."
   },
   "icu:CaptchaDialog__title": {
     "messageformat": "Пройдіть перевірку, щоб продовжити спілкування"
@@ -6274,6 +6361,9 @@
   "icu:Preferences__button--account": {
     "messageformat": "Акаунт"
   },
+  "icu:Preferences__button--linked-devices": {
+    "messageformat": "Зв'язані пристрої"
+  },
   "icu:Preferences__button--general": {
     "messageformat": "Загальні"
   },
@@ -6342,6 +6432,198 @@
   },
   "icu:Preferences--system": {
     "messageformat": "Системні налаштування"
+  },
+  "icu:LinkDevice--OSPrompt--Mac": {
+    "messageformat": "Зв'язати новий пристрій"
+  },
+  "icu:LinkDevice--OSPrompt--Windows": {
+    "messageformat": "Підтвердьте свою особу, щоб зв'язати новий пристрій."
+  },
+  "icu:LinkDevice--OSPrompt--description--Linux": {
+    "messageformat": "Зв'язати пристрій"
+  },
+  "icu:LinkDevice--OSPrompt--message--Linux": {
+    "messageformat": "Пройдіть автентифікацію, щоб зв'язати новий пристрій."
+  },
+  "icu:Preferences--LinkedDevices--title": {
+    "messageformat": "Зв'язані пристрої"
+  },
+  "icu:Preferences--LinkedDevices--description": {
+    "messageformat": "Використовуйте Signal також на іншому пристрої. Ваші повідомлення буде синхронізовано на зв'язаних пристроях. <learnMore>Докладніше</learnMore>"
+  },
+  "icu:Preferences--LinkedDevices--button": {
+    "messageformat": "Зв'язати новий пристрій"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--title": {
+    "messageformat": "Зв'язані пристрої"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--defaultName": {
+    "messageformat": "Зв'язаний пристрій"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--createdAt": {
+    "messageformat": "Зв'язано {date}"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--lastSeenAt": {
+    "messageformat": "Востаннє використано: {date}"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--openMenu": {
+    "messageformat": "Відкрити меню"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--Menu--rename": {
+    "messageformat": "Перейменувати"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--Menu--unlink": {
+    "messageformat": "Відв'язати"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--footer": {
+    "messageformat": "Повідомлення й інформацію про чати захищено наскрізним шифруванням на всіх пристроях"
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--title": {
+    "messageformat": "Signal на зв'язаному пристрої"
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet1": {
+    "messageformat": "Обмін повідомленнями на зв'язаних пристроях завжди конфіденційний"
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet2": {
+    "messageformat": "Після зв'язування повідомлення в Signal будуть синхронізуватися із застосунком Signal на вашому комп'ютері."
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet3": {
+    "messageformat": "Щоб установити Signal на іншому пристрої, зайдіть із нього на сторінку <linkToSignal>signal.org/download</linkToSignal>"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--title": {
+    "messageformat": "Зміна назви пристрою"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--title": {
+    "messageformat": "Не вдалося змінити назву пристрою"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--description": {
+    "messageformat": "Не вдалося змінити назву пристрою. Перевірте з'єднання і спробуйте ще раз."
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
+    "messageformat": "Відв'язати «{name}»"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--description": {
+    "messageformat": "Якщо відв'язати цей пристрій, він більше не зможе надсилати й отримувати повідомлення."
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--unlinkButton": {
+    "messageformat": "Відв'язати"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--title": {
+    "messageformat": "Не вдалося відв'язати пристрій"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--description": {
+    "messageformat": "Не вдається відв'язати пристрій. Перевірте з'єднання і спробуйте ще раз."
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
+    "messageformat": "Зісканувати QR-код"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--description": {
+    "messageformat": "Зіскануйте QR-код на пристрої, щоб зв'язати його"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--title": {
+    "messageformat": "Не вдалося зв’язати пристрій"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--description": {
+    "messageformat": "Переконайтеся, що Signal оновлено до останньої версії та що ви скануєте QR-код саме із Signal, а не іншого застосунку."
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--retry-button": {
+    "messageformat": "Повторити"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--title": {
+    "messageformat": "Завершіть зв'язування"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--title": {
+    "messageformat": "Перенести історію повідомлень"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--description": {
+    "messageformat": "Буде перенесено всі текстові повідомлення і медіафайли за минулі 45 днів"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--title": {
+    "messageformat": "Не переносити"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--description": {
+    "messageformat": "Старі повідомлення й медіафайли не буде перенесено на зв'язаний пристрій"
+  },
+  "icu:Preferences--LinkedDevices--TransferringMessagesDialog--title": {
+    "messageformat": "Синхронізація повідомлень…"
+  },
+  "icu:Preferences--LinkedDevices--TransferringMessagesDialog--progress": {
+    "messageformat": "Готовність: {percentage,number,percent}"
+  },
+  "icu:Preferences--LinkedDevices--TransferringMessagesDialog--do-not-close": {
+    "messageformat": "Не закривайте Signal"
+  },
+  "icu:Preferences--LinkedDevices--LinkingDeviceDialog--title": {
+    "messageformat": "Зв'язування пристрою"
+  },
+  "icu:Preferences--LinkedDevices--LinkingDeviceDialog--progress": {
+    "messageformat": "Зв'язування пристрою…"
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--title": {
+    "messageformat": "Не вдалося зв’язати пристрій"
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--description": {
+    "messageformat": "Сталася помилка! Перевірте з'єднання на обох пристроях і спробуйте ще раз."
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--contact-support": {
+    "messageformat": "Звернутися в службу підтримки"
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--learn-more": {
+    "messageformat": "Докладніше"
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--retry": {
+    "messageformat": "Повторити"
+  },
+  "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--title": {
+    "messageformat": "На пристрої недостатньо місця"
+  },
+  "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--description": {
+    "messageformat": "Для перенесення повідомлень не вистачає вільного місця на пристрої. Звільніть місце і повторіть спробу або зв'яжіть пристрій, не переносячи повідомлень."
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--title": {
+    "messageformat": "Повідомлення не синхронізовано"
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--description": {
+    "messageformat": "Новий пристрій зв'язано, але нам не вдалося перенести ваші повідомлення."
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--contact-support": {
+    "messageformat": "Звернутися в службу підтримки"
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--learn-more": {
+    "messageformat": "Докладніше"
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--continue": {
+    "messageformat": "Продовжити"
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--title": {
+    "messageformat": "Повідомлення не синхронізовано"
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--description": {
+    "messageformat": "Ваші повідомлення не вдалося перенести на зв'язаний пристрій. Ви можете ще раз спробувати зв'язати пристрій і перенести дані або продовжити без перенесення історії повідомлень."
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--continue-no-transfer": {
+    "messageformat": "Продовжити без перенесення"
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--retry": {
+    "messageformat": "Повторити"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--title": {
+    "messageformat": "Долучити журнал налагодження?"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--description": {
+    "messageformat": "Журнал налагодження допоможе нам визначити й усунути цю проблему. Він не містить особистої інформації. Це необов'язково."
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--include-log-checkbox": {
+    "messageformat": "Долучити журнал налагодження"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--view": {
+    "messageformat": "Показ"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--no-thanks": {
+    "messageformat": "Не надсилати"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--contact-support": {
+    "messageformat": "Звернутися в службу підтримки"
   },
   "icu:Preferences--signal-login": {
     "messageformat": "Signal Login"
@@ -7189,6 +7471,18 @@
   "icu:Preferences__LanguageModal__Restart__Button": {
     "messageformat": "Перезапустити"
   },
+  "icu:Preferences__TimeFormat__Label": {
+    "messageformat": "Time format"
+  },
+  "icu:Preferences__TimeFormat__System": {
+    "messageformat": "Системні налаштування"
+  },
+  "icu:Preferences__TimeFormat__12Hour": {
+    "messageformat": "12-hour"
+  },
+  "icu:Preferences__TimeFormat__24Hour": {
+    "messageformat": "24-hour"
+  },
   "icu:Preferences__Privacy__Application": {
     "messageformat": "Застосунок"
   },
@@ -7283,7 +7577,8 @@
     "messageformat": "Будьте собою в кожному повідомленні."
   },
   "icu:EntryPoint--link-button": {
-    "messageformat": "Зв'язати акаунт"
+    "messageformat": "Зв'язати акаунт",
+    "limit": 32
   },
   "icu:EntryPoint--more-options-button": {
     "messageformat": "Доступні дії"
@@ -8248,6 +8543,9 @@
   "icu:StoryDetailsModal__download-attachment": {
     "messageformat": "Завантажити вкладення"
   },
+  "icu:StoryDetailsModal__more-actions": {
+    "messageformat": "Інші дії"
+  },
   "icu:StoryViewsNRepliesModal__read-receipts-off": {
     "messageformat": "Увімкніть відмітки про перегляд, щоб знати, хто переглянув ваші історії. Для цього відкрийте застосунок Signal на своєму мобільному пристрої: Налаштування > Історії."
   },
@@ -8403,9 +8701,6 @@
   },
   "icu:Quote__story-unavailable": {
     "messageformat": "Уже недоступна"
-  },
-  "icu:ContextMenu--button": {
-    "messageformat": "Контекстне меню"
   },
   "icu:EditUsernameModalBody__username-label": {
     "messageformat": "Ім'я користувача"
@@ -8881,6 +9176,21 @@
   },
   "icu:address-v2": {
     "messageformat": "Адреса"
+  },
+  "icu:Quote__unknown-group": {
+    "messageformat": "Невідома група"
+  },
+  "icu:Quote__original-message-and-group-not-found": {
+    "messageformat": "Початкове повідомлення і групу не знайдено"
+  },
+  "icu:MessageContextMenu__reply-privately": {
+    "messageformat": "Відповісти особисто"
+  },
+  "icu:Toast--PrivateReplyNotSupported": {
+    "messageformat": "Цей користувач має версію Signal, яка не підтримує відповіді напряму"
+  },
+  "icu:MessageContextMenu__reply-directly": {
+    "messageformat": "Відповісти напряму"
   },
   "icu:WhatsNew__modal-title": {
     "messageformat": "Що нового"
@@ -9359,21 +9669,6 @@
   "icu:WhatsNew__bugfixes--6": {
     "messageformat": "Дрібні поліпшення, виправлення помилок і покращення роботи застосунку. Дякуємо, що ви з Signal!",
     "ignoreUnused": true
-  },
-  "icu:WhatsNew__8.32--0": {
-    "messageformat": "Фільтр непрочитаних повідомлень тепер також доступний у папках із повідомленнями та в пошуку, тож ви легко побачите все, що пропустили."
-  },
-  "icu:WhatsNew__8.32--1": {
-    "messageformat": "Поліпшено надійність вивантаження файлів за умов слабкого з'єднання. Дякуємо, <GH3mmmbulus></GH3mmmbulus>!"
-  },
-  "icu:WhatsNew__8.32--2": {
-    "messageformat": "Тепер «(N)» веде до правильного емоджі — пальця вниз. <lnicola></lnicola>, ставимо палець угору за виправлення цієї помилки."
-  },
-  "icu:WhatsNew__8.34--0": {
-    "messageformat": "Тепер у Signal Desktop можна ділитися контактами, тож ви можете не переривати зоровий контакт із комп'ютером, щоб подивитися на смартфон."
-  },
-  "icu:WhatsNew__8.34--1": {
-    "messageformat": "Покращили роботу з підключеними аудіопристроями та їхню продуктивність."
   },
   "icu:WhatsNew__8.36--0": {
     "messageformat": "Your top stickers now have a place to remain stuck. Add any sticker pack to your list of favorites so it's easy to stick with the ones you love."

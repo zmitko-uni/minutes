@@ -3,11 +3,11 @@
 
 import { ForwardMessagesModalType } from '../components/ForwardMessagesModal.dom.tsx';
 import { createLogger } from '../logging/log.std.ts';
-import { getMessageById } from '../messages/getMessageById.preload.ts';
+import { getMessageById } from '../messages/getMessageById.dom.ts';
 import type { ForwardMessagePropsType } from '../state/ducks/globalModals.preload.ts';
 import { getMessagePropsSelector } from '../state/selectors/message.preload.ts';
 import { applyRangesToText } from '../types/BodyRange.std.ts';
-import { ToastType } from '../types/Toast.dom.tsx';
+import { ToastType } from '../types/Toast.std.ts';
 import { sortByMessageOrder } from '../types/ForwardDraft.std.ts';
 import * as Errors from '../types/errors.std.ts';
 import {

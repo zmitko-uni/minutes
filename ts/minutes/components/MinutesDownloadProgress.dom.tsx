@@ -3,7 +3,7 @@
 
 import type { JSX } from 'react';
 
-import { tw } from '../../axo/tw.dom.tsx';
+import { tw } from '@signalapp/axo/tw';
 import { formatDownloadDetail } from '../downloadProgress.std.ts';
 
 export type MinutesDownloadProgressPhase =

@@ -11,7 +11,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdir, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
-import { assert } from './utils/assert.mjs';
+import { assert } from './utils/assert.mts';
 import { areIconOutputsUpToDate } from './utils/iconBuildUpToDate.mjs';
 import {
   renderRoundedSquarePng,

@@ -31,6 +31,11 @@ const receivedPacks = [
   createPack({ id: 'received-pack-2', status: 'downloaded' }, sticker2),
 ];
 
+const hiddenPacks = [
+  createPack({ id: 'hidden-pack-1', status: 'known' }, sticker1),
+  createPack({ id: 'hidden-pack-2', status: 'known' }, sticker2),
+];
+
 const installedPacks = [
   createPack({ id: 'installed-pack-1', status: 'installed' }, sticker1),
   createPack({ id: 'installed-pack-2', status: 'installed' }, sticker2),
@@ -67,16 +72,20 @@ const createProps = (overrideProps: Partial<Props> = {}): Props => ({
   closeStickerPackPreview: action('closeStickerPackPreview'),
   downloadStickerPack: action('downloadStickerPack'),
   favoriteStickers: overrideProps.favoriteStickers || [],
+  hideStickerPack: action('hideStickerPack'),
+  hiddenPacks: overrideProps.hiddenPacks || [],
   i18n,
   installStickerPack: action('installStickerPack'),
   installedPacks: overrideProps.installedPacks || [],
   isFavoriteStickersEnabled: true,
+  isHidingStickerPacksEnabled: true,
   knownPacks: overrideProps.knownPacks || [],
   markStickerAsFavorite: action('markStickerAsFavorite'),
   receivedPacks: overrideProps.receivedPacks || [],
   tab: overrideProps.tab || 'all',
   setTab: action('setTab'),
   showToast: action('showToast'),
+  unhideStickerPack: action('unhideStickerPack'),
   uninstallStickerPack: action('uninstallStickerPack'),
   updateStickerPacksPositions: action('updateStickerPacksPositions'),
 });
@@ -111,6 +120,17 @@ export function InstalledAndKnownPacks(args: Props): JSX.Element {
   const props = createProps({
     blessedPacks,
     knownPacks,
+    installedPacks,
+    receivedPacks: installedPacks,
+  });
+
+  return <StickerManager {...props} {...args} />;
+}
+
+export function InstalledAndHiddenPacks(args: Props): JSX.Element {
+  const props = createProps({
+    blessedPacks,
+    hiddenPacks,
     installedPacks,
     receivedPacks: installedPacks,
   });

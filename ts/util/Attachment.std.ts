@@ -3,6 +3,7 @@
 
 import moment from 'moment';
 import lodash from 'lodash';
+import { isBlurhashValid } from 'blurhash';
 
 import type {
   AttachmentType,
@@ -13,11 +14,13 @@ import type {
 } from '../types/Attachment.std.ts';
 import type { LoggerType } from '../types/Logging.std.ts';
 import { createLogger } from '../logging/log.std.ts';
+import { isValidContentType } from './getContentTypeOrOctetStream.std.ts';
 import * as MIME from '../types/MIME.std.ts';
 import { SignalService } from '../protobuf/index.std.ts';
 import {
   isImageTypeSupported,
-  isVideoTypeSupported,
+  isVideoTypePlayable,
+  isVideoTypeTranscodable,
 } from './GoogleChrome.std.ts';
 import type { LocalizerType } from '../types/Util.std.ts';
 import { ThemeType } from '../types/Util.std.ts';
@@ -48,6 +51,8 @@ const MIN_TIMELINE_IMAGE_HEIGHT = 50;
 
 const MAX_DISPLAYABLE_IMAGE_WIDTH = 8192;
 const MAX_DISPLAYABLE_IMAGE_HEIGHT = 8192;
+
+type SupportLevelType = 'playable' | 'transcodable';
 
 // // Incoming message attachment fields
 // {
@@ -123,9 +128,7 @@ export const replaceUnicodeOrderOverrides = async (
 // \u061C is ALM
 const V2_UNWANTED_UNICODE = /[\u202A-\u202E\u2066-\u2069\u200E\u200F\u061C]/g;
 
-export async function replaceUnicodeV2(
-  attachment: AttachmentType
-): Promise<AttachmentType> {
+export function replaceUnicodeV2(attachment: AttachmentType): AttachmentType {
   if (!isString(attachment.fileName)) {
     return attachment;
   }
@@ -176,16 +179,12 @@ export function getExtensionForDisplay({
     }
   }
 
-  if (!contentType) {
+  if (!isValidContentType(contentType)) {
     return undefined;
   }
 
   const slash = contentType.indexOf('/');
-  if (slash >= 0) {
-    return contentType.slice(slash + 1);
-  }
-
-  return undefined;
+  return contentType.slice(slash + 1);
 }
 
 export function isAudio(attachments?: ReadonlyArray<AttachmentType>): boolean {
@@ -267,21 +266,26 @@ export function hasImage(attachments?: ReadonlyArray<AttachmentType>): boolean {
 }
 
 export function isVideo(
-  attachments?: ReadonlyArray<Pick<AttachmentType, 'contentType'>>
+  attachments: ReadonlyArray<Pick<AttachmentType, 'contentType'>> | undefined,
+  supportLevel: SupportLevelType = 'playable'
 ): boolean {
   if (!attachments || attachments.length === 0) {
     return false;
   }
-  return isVideoAttachment(attachments[0]);
+  return isVideoAttachment(attachments[0], supportLevel);
 }
 
 export function isVideoAttachment(
-  attachment?: Pick<AttachmentType, 'contentType'>
+  attachment: Pick<AttachmentType, 'contentType'> | undefined,
+  supportLevel: SupportLevelType = 'playable'
 ): boolean {
   if (!attachment || !attachment.contentType) {
     return false;
   }
-  return isVideoTypeSupported(attachment.contentType);
+  if (supportLevel === 'playable') {
+    return isVideoTypePlayable(attachment.contentType);
+  }
+  return isVideoTypeTranscodable(attachment.contentType);
 }
 
 export function isGIF(attachment?: AttachmentType): boolean {
@@ -400,7 +404,8 @@ export function getImageDimensionsForTimeline(
 }
 
 export function areAllAttachmentsVisual(
-  attachments?: ReadonlyArray<AttachmentType>
+  attachments: ReadonlyArray<AttachmentType> | undefined,
+  supportLevel: SupportLevelType = 'playable'
 ): boolean {
   if (!attachments) {
     return false;
@@ -409,7 +414,10 @@ export function areAllAttachmentsVisual(
   const max = attachments.length;
   for (let i = 0; i < max; i += 1) {
     const attachment = attachments[i];
-    if (!isImageAttachment(attachment) && !isVideoAttachment(attachment)) {
+    if (
+      !isImageAttachment(attachment) &&
+      !isVideoAttachment(attachment, supportLevel)
+    ) {
       return false;
     }
   }
@@ -581,7 +589,7 @@ export const getSuggestedFilename = ({
 export const getFileExtension = (
   attachment: Pick<AttachmentType, 'contentType'>
 ): string | undefined => {
-  if (!attachment.contentType) {
+  if (!isValidContentType(attachment.contentType)) {
     return undefined;
   }
 
@@ -603,6 +611,19 @@ export const defaultBlurHash = (theme: ThemeType = ThemeType.light): string => {
   }
   return 'L1Q]+w-;fQ-;~qfQfQfQfQfQfQfQ';
 };
+
+/** Returns the blurHash only if it can be decoded */
+export function getValidBlurHash(
+  blurHash: string | null | undefined
+): string | undefined {
+  if (blurHash == null || blurHash === '') {
+    return undefined;
+  }
+  if (!isBlurhashValid(blurHash).result) {
+    return undefined;
+  }
+  return blurHash;
+}
 
 export const canBeDownloaded = (
   attachment: Pick<AttachmentType, 'digest' | 'key' | 'wasTooBig'>
@@ -701,7 +722,7 @@ export function wasImportedFromLocalBackup(
 export function canAttachmentHaveThumbnail({
   contentType,
 }: Pick<AttachmentType, 'contentType'>): boolean {
-  return isVideoTypeSupported(contentType) || isImageTypeSupported(contentType);
+  return isVideoTypePlayable(contentType) || isImageTypeSupported(contentType);
 }
 
 export function isDownloadableFromTransitTier(
@@ -845,3 +866,5 @@ export function shouldGenerateThumbnailForAttachmentType(
 ): boolean {
   return MESSAGE_ATTACHMENT_TYPES_NEEDING_THUMBNAILS.has(type);
 }
+
+export const CURRENT_ATTACHMENT_VERSION = 2;

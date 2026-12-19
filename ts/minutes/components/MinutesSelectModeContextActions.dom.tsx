@@ -3,7 +3,7 @@
 
 import type { JSX } from 'react';
 
-import { AxoSymbol } from '../../axo/AxoSymbol.dom.tsx';
+import { AxoSymbol } from '@signalapp/axo/AxoSymbol';
 import {
   MINUTES_MENU_COPY_WITH_CONTEXT,
   MINUTES_MENU_FORWARD_WITH_CONTEXT,

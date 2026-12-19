@@ -3,7 +3,7 @@
 
 import { ipcRenderer } from 'electron';
 
-import type { MessageModel } from '../../models/messages.preload.ts';
+import type { MessageModel } from '../../models/messages.dom.ts';
 import type { AutomationEvent } from './events.std.ts';
 
 export function emitRendererAutomationEvent(event: AutomationEvent): void {

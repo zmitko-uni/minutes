@@ -1,15 +1,15 @@
 // Copyright 2026 minutes contributors
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { DataReader } from '../sql/Client.preload.ts';
+import { DataReader } from '../sql/Client.dom.ts';
 import type { MessageType } from '../sql/Interface.std.ts';
 import { createLogger } from '../logging/log.std.ts';
-import { ToastType } from '../types/Toast.dom.tsx';
+import { ToastType } from '../types/Toast.std.ts';
 import * as Errors from '../types/errors.std.ts';
 import { getNotificationTextForMessage } from '../util/getNotificationTextForMessage.preload.ts';
 import { getMessageSentTimestamp } from '../util/getMessageSentTimestamp.std.ts';
 import { isMessageUnread } from '../util/isMessageUnread.std.ts';
-import { getAuthor } from '../messages/sources.preload.ts';
+import { getAuthor } from '../messages/sources.dom.ts';
 import { formatUnreadDigestHeader } from './branding.std.ts';
 import {
   UNREAD_SUMMARY_MAX_CONVERSATIONS,

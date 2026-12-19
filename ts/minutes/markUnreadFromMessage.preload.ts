@@ -3,11 +3,11 @@
 
 import { isStory } from '../messages/helpers.std.ts';
 import { ReadStatus } from '../messages/MessageReadStatus.std.ts';
-import { getMessageById } from '../messages/getMessageById.preload.ts';
+import { getMessageById } from '../messages/getMessageById.dom.ts';
 import { createLogger } from '../logging/log.std.ts';
-import { DataWriter } from '../sql/Client.preload.ts';
+import { DataWriter } from '../sql/Client.dom.ts';
 import { SeenStatus } from '../MessageSeenStatus.std.ts';
-import { ToastType } from '../types/Toast.dom.tsx';
+import { ToastType } from '../types/Toast.std.ts';
 import * as Errors from '../types/errors.std.ts';
 import { isGroup } from '../util/whatTypeOfConversation.dom.ts';
 

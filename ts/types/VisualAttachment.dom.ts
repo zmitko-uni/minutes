@@ -4,8 +4,8 @@
 import loadImage from 'blueimp-load-image';
 import {
   Input,
-  UrlSource,
   MP4,
+  QTFF,
   WEBM,
   OGG,
   CanvasSink,
@@ -14,6 +14,7 @@ import {
   Output,
   Mp4OutputFormat,
   Quality,
+  type InputFormat,
 } from 'mediabunny';
 import { blobToArrayBuffer } from 'blob-util';
 import { toLogFormat } from './errors.std.ts';
@@ -21,13 +22,27 @@ import type { MIMEType } from './MIME.std.ts';
 import { IMAGE_JPEG, IMAGE_PNG } from './MIME.std.ts';
 import type { LoggerType } from './Logging.std.ts';
 import { strictAssert } from '../util/assert.std.ts';
+import type { TranscodableVideoMIMEType } from '../util/GoogleChrome.std.ts';
 import { canvasToBlob } from '../util/canvasToBlob.dom.ts';
+import { createUrlSource } from '../util/urlSource.dom.ts';
 import { KIBIBYTE } from './AttachmentSize.std.ts';
 import { createLogger } from '../logging/log.std.ts';
 
 const logging = createLogger('VisualAttachment');
 
-export const TRANSCODABLE_VIDEO_FORMATS = [MP4, WEBM, OGG];
+const TRANSCODABLE_VIDEO_FORMAT_BY_MIME_TYPE: Record<
+  TranscodableVideoMIMEType,
+  InputFormat
+> = {
+  'video/mp4': MP4,
+  'video/quicktime': QTFF,
+  'video/webm': WEBM,
+  'video/ogg': OGG,
+};
+
+export const TRANSCODABLE_VIDEO_FORMATS = Object.values(
+  TRANSCODABLE_VIDEO_FORMAT_BY_MIME_TYPE
+);
 
 export { blobToArrayBuffer };
 
@@ -239,7 +254,7 @@ export async function makeVideoScreenshot({
   objectUrl,
   contentType = IMAGE_PNG,
 }: MakeVideoScreenshotOptionsType): Promise<MakeVideoScreenshotResultType> {
-  const source = new UrlSource(objectUrl);
+  const source = createUrlSource(objectUrl);
 
   const input = new Input({
     formats: TRANSCODABLE_VIDEO_FORMATS,
@@ -253,8 +268,7 @@ export async function makeVideoScreenshot({
     throw new Error('No video track');
   }
 
-  // Compute rough bitrate over a second or so
-  const { averageBitrate: videoBitrate } = await track.computePacketStats(30);
+  const { averageBitrate: videoBitrate } = await track.computePacketStats();
 
   const sink = new CanvasSink(track);
 
@@ -297,7 +311,7 @@ export async function estimateTranscodedVideoSize({
   targetResolution: number;
   targetBitrate: number;
 }): Promise<number> {
-  const source = new UrlSource(url);
+  const source = createUrlSource(url);
 
   const input = new Input({
     formats: TRANSCODABLE_VIDEO_FORMATS,

@@ -20,7 +20,7 @@ import { getHasPendingUpdate } from '../../state/selectors/updates.std.ts';
 import { getHasAnyFailedStorySends } from '../../state/selectors/stories.preload.ts';
 import { useItemsActions } from '../../state/ducks/items.preload.ts';
 import { renderToastManagerWithoutMegaphone } from '../../state/smart/ToastManager.preload.tsx';
-import { ToastType } from '../../types/Toast.dom.tsx';
+import { ToastType } from '../../types/Toast.std.ts';
 import { drop } from '../../util/drop.std.ts';
 import {
   clearMinutesConversationFilter,

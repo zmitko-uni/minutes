@@ -15,7 +15,7 @@ import { isStory } from './helpers.std.ts';
 import { drop } from '../util/drop.std.ts';
 
 import type { ConversationModel } from '../models/conversations.preload.ts';
-import type { MessageModel } from '../models/messages.preload.ts';
+import type { MessageModel } from '../models/messages.dom.ts';
 import { maybeNotify } from './maybeNotify.preload.ts';
 import { emitAutomationMessageEvent } from '../minutes/automation/automationEvents.preload.ts';
 
@@ -65,7 +65,6 @@ export async function saveAndNotify(
       conversation.incrementSentMessageCount();
     }
 
-    window.Whisper.events.emit('incrementProgress');
     confirm();
 
     if (!isStory(message.attributes)) {

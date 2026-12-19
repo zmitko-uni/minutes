@@ -5,7 +5,7 @@ import { createCanvas, GlobalFonts, loadImage } from '@napi-rs/canvas';
 import { join } from 'node:path';
 import { mkdir, rm, writeFile } from 'node:fs/promises';
 
-import { assert } from './utils/assert.mjs';
+import { assert } from './utils/assert.mts';
 import { areIconOutputsUpToDate } from './utils/iconBuildUpToDate.mjs';
 import {
   applyRoundedSquareAlphaMask,

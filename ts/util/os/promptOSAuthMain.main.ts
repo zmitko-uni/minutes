@@ -17,10 +17,12 @@ const log = createLogger('promptOSAuthMain');
 
 export type PromptOSAuthReasonType =
   | 'enable-backups'
-  | 'view-aep'
-  | 'plaintext-export';
+  | 'link-device'
+  | 'plaintext-export'
+  | 'view-aep';
 
 export type PromptOSAuthResultType =
+  | 'canceled'
   | 'error'
   | 'success'
   | 'unauthorized'
@@ -30,7 +32,8 @@ export type PromptOSAuthResultType =
  * Use an OS API to request the user to authenticate themselves as a security check
  * before viewing sensitive account credentials.
  * Return values: 'success' indicates successful authentication.
- * 'unauthorized' indicates authentication is possible, but failed or was canceled.
+ * 'canceled' indicates the user dismissed the prompt.
+ * 'unauthorized' indicates authentication is possible, but failed.
  * 'unsupported' indicates the OS is not supported. Authentication can be skipped
  * or user asked to use a fallback method (e.g. using the primary mobile device).
  */
@@ -63,7 +66,8 @@ async function promptOSAuthMacOS(
     await systemPreferences.promptTouchID(text);
     return 'success';
   } catch {
-    return 'unauthorized';
+    // Electron doesn't expose the reason, and macOS handles failed attempts itself
+    return 'canceled';
   }
 }
 
@@ -81,6 +85,9 @@ async function promptOSAuthWindows(
     const result = await requestVerificationWindowsUcv(text);
     if (result === 'verified') {
       return 'success';
+    }
+    if (result === 'canceled') {
+      return 'canceled';
     }
     return 'unauthorized';
   } catch (error) {
@@ -110,11 +117,13 @@ async function promptOSAuthLinux(
   if (reason === 'enable-backups') {
     command =
       'pkcheck -u --process $$ --action-id org.signalapp.enable-backups';
-  } else if (reason === 'view-aep') {
-    command = 'pkcheck -u --process $$ --action-id org.signalapp.view-aep';
+  } else if (reason === 'link-device') {
+    command = 'pkcheck -u --process $$ --action-id org.signalapp.link-device';
   } else if (reason === 'plaintext-export') {
     command =
       'pkcheck -u --process $$ --action-id org.signalapp.plaintext-export';
+  } else if (reason === 'view-aep') {
+    command = 'pkcheck -u --process $$ --action-id org.signalapp.view-aep';
   } else {
     throw missingCaseError(reason);
   }
@@ -124,7 +133,8 @@ async function promptOSAuthLinux(
       if (code === 0) {
         resolve('success');
       } else if (code === 3) {
-        resolve('unauthorized');
+        // pkcheck exits with 3 when the user dismisses the dialog
+        resolve('canceled');
       } else {
         log.warn(`promptOSAuthLinux: Got code ${code} from call to pkcheck`);
         resolve('error');
@@ -150,10 +160,12 @@ async function isPromptOSAuthAvailableLinux(
   let actionCommand: string;
   if (reason === 'enable-backups') {
     actionCommand = 'pkaction --action-id org.signalapp.enable-backups';
-  } else if (reason === 'view-aep') {
-    actionCommand = 'pkaction --action-id org.signalapp.view-aep';
+  } else if (reason === 'link-device') {
+    actionCommand = 'pkaction --action-id org.signalapp.link-device';
   } else if (reason === 'plaintext-export') {
     actionCommand = 'pkaction --action-id org.signalapp.plaintext-export';
+  } else if (reason === 'view-aep') {
+    actionCommand = 'pkaction --action-id org.signalapp.view-aep';
   } else {
     throw missingCaseError(reason);
   }

@@ -2,8 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import PQueue from 'p-queue';
-import { Base64 } from '@signalapp/types';
-import type { DeviceNameChangeSyncEvent } from '../textsecure/messageReceiverEvents.std.ts';
+
 import { getDevices } from '../textsecure/WebAPI.preload.ts';
 import { MINUTE } from './durations/index.std.ts';
 import { strictAssert } from './assert.std.ts';
@@ -11,10 +10,28 @@ import { parseIntOrThrow } from './parseIntOrThrow.std.ts';
 import { createLogger } from '../logging/log.std.ts';
 import { toLogFormat } from '../types/errors.std.ts';
 import { drop } from './drop.std.ts';
-import { itemStorage } from '../textsecure/Storage.preload.ts';
-import { accountManager } from '../textsecure/AccountManager.preload.ts';
+import { itemStorage } from '../textsecure/Storage.dom.ts';
+import { signalProtocolStore } from '../SignalProtocolStore.preload.ts';
+import {
+  decryptDeviceCreatedAt,
+  decryptDeviceName,
+} from './decryptDevice.preload.ts';
+
+import type { DeviceNameChangeSyncEvent } from '../textsecure/messageReceiverEvents.std.ts';
 
 const log = createLogger('onDeviceNameChangeSync');
+
+type Listener = () => void;
+type Unsubscribe = () => void;
+
+const deviceNameChangedListeners = new Set<Listener>();
+
+export function onDeviceNameChanged(listener: Listener): Unsubscribe {
+  deviceNameChangedListeners.add(listener);
+  return () => {
+    deviceNameChangedListeners.delete(listener);
+  };
+}
 
 const deviceNameFetchQueue = new PQueue({
   concurrency: 1,
@@ -78,9 +95,7 @@ async function fetchAndUpdateDeviceInfo() {
 
   let newName: string;
   try {
-    newName = await accountManager.decryptDeviceName(
-      Base64.fromBytes(ourDevice.encryptedName)
-    );
+    newName = await decryptDeviceName(ourDevice.encryptedName);
   } catch (e) {
     const deviceNameWasEncrypted = itemStorage.user.getDeviceNameEncrypted();
     log.error(
@@ -96,7 +111,9 @@ async function fetchAndUpdateDeviceInfo() {
   }
 
   await itemStorage.user.setDeviceName(newName);
-  window.Whisper.events.emit('deviceNameChanged');
+  for (const listener of deviceNameChangedListeners) {
+    listener();
+  }
   log.info(
     'fetchAndUpdateDeviceInfo: successfully updated new device name locally'
   );
@@ -113,8 +130,16 @@ async function maybeUpdateDeviceCreatedAt(
 
   let createdAt: number | undefined;
   try {
-    createdAt = await accountManager.decryptDeviceCreatedAt(
-      Base64.fromBytes(createdAtCiphertext),
+    const ourAci = itemStorage.user.getCheckedAci();
+    const registrationId =
+      await signalProtocolStore.getLocalRegistrationId(ourAci);
+    if (!registrationId) {
+      throw new Error('decryptDeviceCreatedAt: No registrationId for our Aci!');
+    }
+
+    createdAt = await decryptDeviceCreatedAt(
+      createdAtCiphertext,
+      registrationId,
       deviceId
     );
   } catch (e) {

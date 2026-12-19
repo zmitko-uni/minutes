@@ -3,7 +3,7 @@
 
 import { useEffect, useMemo, useState, type JSX } from 'react';
 
-import { tw } from '../../axo/tw.dom.tsx';
+import { tw } from '@signalapp/axo/tw';
 import { MINUTES_FORM_CONTROL_CLASS } from './minutesFormControls.dom.ts';
 import {
   AI_CUSTOM_SUMMARY_INSTRUCTIONS_MAX_CHARS,

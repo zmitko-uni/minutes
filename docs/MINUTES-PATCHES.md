@@ -7,8 +7,11 @@
 | Soubor | Co | Hook |
 |--------|-----|------|
 | `package.json` | productName, skripty, MCP SDK a Minutes RingRTC tarball + ověřený root instalátor | branding + závislosti |
-| `scripts/utils/parseVersion.mjs` | Minutes `-m` verze pro build skripty | regex větev |
-| `pnpm-workspace.yaml` | dependency install skript Minutes RingRTC je zakázaný; prebuild stahuje ověřený root instalátor | 1 řádek |
+| `scripts/utils/parseVersion.mts` | Minutes `-m` verze pro build skripty | regex větev |
+| `scripts/get-expire-time.mts` | Minutes `-m` verze se nepovažují za neaktualizovatelné | import + 1 podmínka |
+| `.oxlint/rules/enforceFileSuffix.mts` | `@minutes/mac-audio-tap` a MCP SDK jsou Node balíčky | 2 řádky |
+| `tsconfig.scripts.json` | `scripts/utils/aiSummaryPrompts_test.mjs` (tsx, importuje `ts/minutes`) mimo typecheck skriptů | 1 řádek exclude |
+| `pnpm-workspace.yaml` | dependency install skript Minutes RingRTC je zakázaný; prebuild stahuje ověřený root instalátor; povolené deprecated tranzitivní balíčky (`dts-resolver`, `@tinyhttp/content-disposition`) | 1 řádek + 2 řádky |
 | `app/user_config.main.ts` | `minutes-*` userData | 1 řádek |
 | `app/startup_config.main.ts` | minutes AUMID + název aplikace | pár řádků |
 | `app/WindowsNotifications.main.ts` | fallback toast + log AUMID | minutes |
@@ -20,7 +23,7 @@
 | `ts/services/calling.preload.ts`, `ts/calling/VideoSupport.preload.ts` | lifecycle nahrávání; most k RingRTC zdrojům, požadavkům na video a již odeslaným snímkům vlastní kamery; `enableMacCallVoiceProcessing()` po `RingRTC.setConfig` (macOS Mic Modes). Od Signal 8.32 se předává `GroupCallSvcConfig`. Nahrávací tapy zůstávají ve Minutes RingRTC `2.71.0-minutes.1`, ne ve stock `2.72.1` | volání do modulů Minutes |
 | `ts/util/callLinksRingrtc.node.ts` | `installMinutesRingrtcCompat()` - pojistka pro starší RingRTC (<= 2.71) bez `CallLinkRootKey.toUnredactedString()`; na RingRTC 2.74 je no-op | 1 volání
 | `ts/util/enqueuePollCreateForSend.dom.ts` | vrací vytvořenou zprávu (`MessageAttributesType`), aby ji automatizace mohla dohledat | návratová hodnota
-| `ts/conversations/isConversationTooBigToRing.dom.ts` | Minutes ignoruje Signal limit zvonění (≥16 členů) | import + early return |
+| `ts/conversations/isConversationTooBigToRing.std.ts` | Minutes ignoruje Signal limit zvonění (≥16 členů) | import + early return |
 | `ts/util/isFeatureEnabled.dom.ts` | semver příznaky remote configu (štítek člena, ankety 1:1, …) se porovnávají se Signal bází z verze Minutes, ne s celým `8.32.0-m…` | 1 volání na začátku `_isFeatureEnabledInner` |
 | `ts/background.preload.ts` | init Minutes služeb, automation rendereru, IPC sumarizace, build expiration a ochrana aktivního hovoru při zamknutí obrazovky | bootstrap |
 | `ts/messages/saveAndNotify.preload.ts` | publikuje `message.received` do explicitně povolených webhooků | webhook hook |

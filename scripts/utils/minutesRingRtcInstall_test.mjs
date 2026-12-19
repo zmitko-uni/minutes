@@ -7,9 +7,9 @@ import { validateMinutesRingRtcPackage } from './minutesRingRtcInstall.mjs';
 
 const validManifest = {
   name: '@minutes/ringrtc',
-  version: '2.74.0-minutes.1',
+  version: '2.77.0-minutes.1',
   config: {
-    upstreamVersion: '2.74.0',
+    upstreamVersion: '2.77.0',
     tapApiVersion: 1,
   },
   scripts: { install: 'node scripts/fetch-minutes-prebuild.js' },

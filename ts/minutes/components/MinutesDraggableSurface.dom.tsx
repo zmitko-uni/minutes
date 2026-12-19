@@ -13,7 +13,7 @@ import {
   type RefCallback,
 } from 'react';
 
-import { AxoDialog } from '../../axo/AxoDialog.dom.tsx';
+import { AxoDialog } from '@signalapp/axo/AxoDialog';
 import {
   calculateConstrainedOffset,
   calculateDraggedOffset,

@@ -4,10 +4,10 @@
 import { useCallback, useEffect, useRef, useState, type JSX } from 'react';
 import { ipcRenderer } from 'electron';
 
-import { AxoDialog } from '../../axo/AxoDialog.dom.tsx';
-import { AxoSelect } from '../../axo/menus/AxoSelect.dom.tsx';
-import { AxoSwitch } from '../../axo/AxoSwitch.dom.tsx';
-import { tw } from '../../axo/tw.dom.tsx';
+import { AxoDialog } from '@signalapp/axo/AxoDialog';
+import { AxoSelect } from '@signalapp/axo/AxoSelect';
+import { AxoSwitch } from '@signalapp/axo/AxoSwitch';
+import { tw } from '@signalapp/axo/tw';
 import { drop } from '../../util/drop.std.ts';
 import { formatAppDialogTitle } from '../branding.std.ts';
 import {

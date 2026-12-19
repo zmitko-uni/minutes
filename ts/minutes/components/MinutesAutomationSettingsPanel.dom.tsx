@@ -8,9 +8,9 @@
 // oxlint-disable-next-line signal-desktop/enforce-file-suffix
 import { useCallback, useEffect, useState, type JSX } from 'react';
 
-import { AxoButton } from '../../axo/AxoButton.dom.tsx';
-import { AxoSwitch } from '../../axo/AxoSwitch.dom.tsx';
-import { tw } from '../../axo/tw.dom.tsx';
+import { AxoButton } from '@signalapp/axo/AxoButton';
+import { AxoSwitch } from '@signalapp/axo/AxoSwitch';
+import { tw } from '@signalapp/axo/tw';
 import { drop } from '../../util/drop.std.ts';
 import {
   DEFAULT_AUTOMATION_PORT,

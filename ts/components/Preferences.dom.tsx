@@ -42,7 +42,7 @@ import { Avatar, AvatarSize } from './Avatar.dom.tsx';
 import { NavSidebar } from './NavSidebar.dom.tsx';
 import type { SettingsLocation } from '../types/Nav.std.ts';
 import { SettingsPage, ProfileEditorPage } from '../types/Nav.std.ts';
-import { tw } from '../axo/tw.dom.tsx';
+import { tw } from '@signalapp/axo/tw';
 import type {
   AudioDevicePref,
   MediaDeviceSettingsRenderProps,
@@ -62,8 +62,8 @@ import type {
 } from '../util/notifyWhileMuted.std.ts';
 import { getNotifyWhileMutedSummary } from '../util/notifyWhileMuted.std.ts';
 import type { ThemeSettingType } from '../util/theme.std.ts';
-import type { AnyToast } from '../types/Toast.dom.tsx';
-import { ToastType } from '../types/Toast.dom.tsx';
+import type { AnyToast } from '../types/Toast.std.ts';
+import { ToastType } from '../types/Toast.std.ts';
 import type { ConversationType } from '../state/ducks/conversations.preload.ts';
 import type { ChatStyle } from '../types/ChatStyle.std.ts';
 import { DEFAULT_BUBBLE_COLOR } from '../types/ChatStyle.std.ts';
@@ -99,17 +99,17 @@ import { TitlebarDragArea } from './TitlebarDragArea.dom.tsx';
 import { LinkedDevicesOnboardingDialog } from './preferences/LinkedDevicesOnboardingDialog.dom.tsx';
 import { SignalAccountKeys } from './preferences/SignalAccountKeys.dom.tsx';
 import { SignalAccountKeysButton } from './preferences/SignalAccountKeysButton.dom.tsx';
-import { Emoji } from '../axo/emoji.std.ts';
-import { AxoAlertDialog } from '../axo/AxoAlertDialog.dom.tsx';
-import { AxoConfirmDialog } from '../axo/AxoConfirmDialog.dom.tsx';
-import { AxoSymbol } from '../axo/AxoSymbol.dom.tsx';
-import { AxoItem } from '../axo/items/AxoItem.dom.tsx';
-import { AxoList } from '../axo/items/AxoList.dom.tsx';
-import { AxoSwitchItem } from '../axo/items/AxoSwitchItem.dom.tsx';
-import { AxoSelectItem } from '../axo/items/AxoSelectItem.dom.tsx';
-import { AxoClickableItem } from '../axo/items/AxoClickableItem.dom.tsx';
-import { AxoTextItem } from '../axo/items/AxoTextItem.dom.tsx';
-import { AxoPanel } from '../axo/AxoPanel.dom.tsx';
+import { Emoji } from '@signalapp/emoji';
+import { AxoAlertDialog } from '@signalapp/axo/AxoAlertDialog';
+import { AxoConfirmDialog } from '@signalapp/axo/AxoConfirmDialog';
+import { AxoSymbol } from '@signalapp/axo/AxoSymbol';
+import { AxoItem } from '@signalapp/axo/AxoItem';
+import { AxoList } from '@signalapp/axo/AxoList';
+import { AxoSwitchItem } from '@signalapp/axo/AxoSwitchItem';
+import { AxoSelectItem } from '@signalapp/axo/AxoSelectItem';
+import { AxoClickableItem } from '@signalapp/axo/AxoClickableItem';
+import { AxoTextItem } from '@signalapp/axo/AxoTextItem';
+import { AxoPanel } from '@signalapp/axo/AxoPanel';
 import { PinLearnMoreLink } from './standaloneRegistration/util/StepComponents.dom.tsx';
 import { CallingDeviceSelectionItems } from './CallingDeviceSelectionItems.dom.tsx';
 import { PreferencesList } from './preferences/PreferencesList.dom.tsx';
@@ -253,7 +253,6 @@ type PropsFunctionType = {
   renderNotificationProfilesCreateFlow: (
     props: SmartNotificationProfilesProps
   ) => JSX.Element;
-
   renderProfileEditor: () => JSX.Element;
   renderToastManager: (
     _: Readonly<{ containerWidthBreakpoint: WidthBreakpoint }>
@@ -270,6 +269,7 @@ type PropsFunctionType = {
   renderPreferencesEditChatFolderPage: (
     props: SmartPreferencesEditChatFolderPageProps
   ) => JSX.Element;
+  renderPreferencesLinkedDevicesPage: () => JSX.Element;
 
   // Other props
   addCustomColor: (
@@ -602,6 +602,7 @@ export function Preferences({
   renderPreferencesBlockedPage,
   renderPreferencesChatFoldersPage,
   renderPreferencesEditChatFolderPage,
+  renderPreferencesLinkedDevicesPage,
   openFileInFolder,
   osName,
   previouslyViewedBackupKeyHash,
@@ -866,6 +867,8 @@ export function Preferences({
         title={i18n('icu:Preferences--signal-login')}
       />
     );
+  } else if (settingsLocation.page === SettingsPage.LinkedDevices) {
+    content = renderPreferencesLinkedDevicesPage();
   } else if (settingsLocation.page === SettingsPage.General) {
     const pageContents = (
       <AxoList.Group>
@@ -1320,7 +1323,7 @@ export function Preferences({
               <AxoItem.Accessory>
                 <FunSkinTonesList
                   i18n={i18n}
-                  emoji={Emoji.HAND}
+                  emoji={Emoji.assertParent('✋')}
                   skinTone={emojiSkinToneDefault}
                   onSelectSkinTone={onEmojiSkinToneDefaultChange}
                 />
@@ -2378,35 +2381,47 @@ export function Preferences({
               }
             />
             <AxoAlertDialog.Root
-              open={signalPinAdvancedDisableError != null}
+              open={
+                signalPinAdvancedDisableError != null
+                  ? { error: signalPinAdvancedDisableError }
+                  : false
+              }
               onOpenChange={(open: boolean) => {
                 if (!open) {
                   setSignalPinAdvancedDisableError(undefined);
                 }
               }}
             >
-              <AxoAlertDialog.Content escape="cancel-is-noop">
-                <AxoAlertDialog.Title screenReaderOnly>
-                  {signalPinAdvancedDisableError === 'reg-lock'
-                    ? i18n('icu:DisableSignalPinErrorDialog--reg-lock--title')
-                    : i18n('icu:DisableSignalPinErrorDialog--backups--title')}
-                </AxoAlertDialog.Title>
-                <AxoAlertDialog.Body>
-                  <AxoAlertDialog.Description>
-                    {signalPinAdvancedDisableError === 'reg-lock'
-                      ? i18n('icu:DisableSignalPinErrorDialog--reg-lock--body')
-                      : i18n('icu:DisableSignalPinErrorDialog--backups--body')}
-                  </AxoAlertDialog.Description>
-                </AxoAlertDialog.Body>
-                <AxoAlertDialog.Footer>
-                  <AxoAlertDialog.Action
-                    variant="strong-primary"
-                    onClick={() => setSignalPinAdvancedDisableError(undefined)}
-                  >
-                    {i18n('icu:DisableSignalPinErrorDialog--reg-lock--ok')}
-                  </AxoAlertDialog.Action>
-                </AxoAlertDialog.Footer>
-              </AxoAlertDialog.Content>
+              {openProps => (
+                <AxoAlertDialog.Content escape="cancel-is-noop">
+                  <AxoAlertDialog.Title screenReaderOnly>
+                    {openProps.error === 'reg-lock'
+                      ? i18n('icu:DisableSignalPinErrorDialog--reg-lock--title')
+                      : i18n('icu:DisableSignalPinErrorDialog--backups--title')}
+                  </AxoAlertDialog.Title>
+                  <AxoAlertDialog.Body>
+                    <AxoAlertDialog.Description>
+                      {openProps.error === 'reg-lock'
+                        ? i18n(
+                            'icu:DisableSignalPinErrorDialog--reg-lock--body'
+                          )
+                        : i18n(
+                            'icu:DisableSignalPinErrorDialog--backups--body'
+                          )}
+                    </AxoAlertDialog.Description>
+                  </AxoAlertDialog.Body>
+                  <AxoAlertDialog.Footer>
+                    <AxoAlertDialog.Action
+                      variant="strong-primary"
+                      onClick={() =>
+                        setSignalPinAdvancedDisableError(undefined)
+                      }
+                    >
+                      {i18n('icu:DisableSignalPinErrorDialog--reg-lock--ok')}
+                    </AxoAlertDialog.Action>
+                  </AxoAlertDialog.Footer>
+                </AxoAlertDialog.Content>
+              )}
             </AxoAlertDialog.Root>
           </PreferencesList>
         </AxoList.Group>
@@ -2605,6 +2620,16 @@ export function Preferences({
                   }
                   onClick={() =>
                     setSettingsLocation({ page: SettingsPage.Account })
+                  }
+                />
+              )}
+              {weArePrimaryDevice && (
+                <PreferencesButton
+                  symbol="device-phone-laptop"
+                  label={i18n('icu:Preferences__button--linked-devices')}
+                  current={settingsLocation.page === SettingsPage.LinkedDevices}
+                  onClick={() =>
+                    setSettingsLocation({ page: SettingsPage.LinkedDevices })
                   }
                 />
               )}

@@ -46,7 +46,7 @@ import { SECOND } from '../util/durations/index.std.ts';
 import { Toast } from './Toast.dom.tsx';
 import { isAbortError } from '../util/isAbortError.std.ts';
 import { strictAssert } from '../util/assert.std.ts';
-import { AxoTheme } from '../axo/AxoTheme.dom.tsx';
+import { AxoTheme } from '@signalapp/axo/AxoTheme';
 
 const { noop } = lodash;
 
@@ -605,11 +605,10 @@ export function Lightbox({
     content = <>{children}</>;
   } else {
     const isImageTypeSupported = GoogleChrome.isImageTypeSupported(contentType);
-    const isVideoTypeSupported = GoogleChrome.isVideoTypeSupported(contentType);
+    const isVideoTypePlayable = GoogleChrome.isVideoTypePlayable(contentType);
     const isUnsupportedImageType =
       !isImageTypeSupported && isImage(contentType);
-    const isUnsupportedVideoType =
-      !isVideoTypeSupported && isVideo(contentType);
+    const isUnsupportedVideoType = !isVideoTypePlayable && isVideo(contentType);
 
     if (isImageTypeSupported) {
       if (url) {
@@ -625,6 +624,7 @@ export function Lightbox({
                 alt={i18n('icu:lightboxImageAlt')}
                 className="Lightbox__object"
                 data-testid={attachment.cdnKey}
+                draggable={isViewOnce ? false : undefined}
                 onContextMenu={(ev: ReactMouseEvent<HTMLImageElement>) => {
                   // These are the only image types supported by Electron's NativeImage
                   if (
@@ -655,7 +655,7 @@ export function Lightbox({
           />
         );
       }
-    } else if (isVideoTypeSupported) {
+    } else if (isVideoTypePlayable) {
       const shouldLoop = isAttachmentGIF || isViewOnce;
 
       content = (

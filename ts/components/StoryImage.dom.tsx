@@ -13,13 +13,14 @@ import { TextAttachment } from './TextAttachment.dom.tsx';
 import { ThemeType } from '../types/Util.std.ts';
 import {
   defaultBlurHash,
+  getValidBlurHash,
   hasFailed,
   hasNotResolved,
   isDownloaded,
   isDownloading,
   isGIF,
 } from '../util/Attachment.std.ts';
-import { isVideoTypeSupported } from '../util/GoogleChrome.std.ts';
+import { isVideoTypePlayable } from '../util/GoogleChrome.std.ts';
 import { createLogger } from '../logging/log.std.ts';
 import * as Errors from '../types/errors.std.ts';
 import { isAbortError } from '../util/isAbortError.std.ts';
@@ -106,7 +107,10 @@ export function StoryImage({
   const isPending =
     Boolean(attachment.pending) && !attachment.textAttachment && !hasError;
   const isNotReadyToShow = hasNotResolved(attachment) || isPending || hasError;
-  const isSupportedVideo = isVideoTypeSupported(attachment.contentType);
+  const isPlayableVideo = isVideoTypePlayable(attachment.contentType);
+
+  const blurHash =
+    getValidBlurHash(attachment.blurHash) ?? defaultBlurHash(ThemeType.dark);
 
   let storyElement: JSX.Element;
   if (attachment.textAttachment) {
@@ -120,12 +124,12 @@ export function StoryImage({
   } else if (isNotReadyToShow) {
     storyElement = (
       <Blurhash
-        hash={attachment.blurHash || defaultBlurHash(ThemeType.dark)}
+        hash={blurHash}
         height={attachment.height}
         width={attachment.width}
       />
     );
-  } else if (!isThumbnail && isSupportedVideo) {
+  } else if (!isThumbnail && isPlayableVideo) {
     const shouldLoop = isGIF(attachment);
 
     storyElement = (

@@ -7,7 +7,7 @@ import { mkdir, stat } from 'node:fs/promises';
 import { basename, join } from 'node:path';
 
 import type { MessageType } from '../../sql/Interface.std.ts';
-import { DataReader } from '../../sql/Client.preload.ts';
+import { DataReader } from '../../sql/Client.dom.ts';
 import { CallMode } from '../../types/CallDisposition.std.ts';
 import {
   buildAddMembersChange,
@@ -15,21 +15,21 @@ import {
   createGroupV2,
 } from '../../groups.preload.ts';
 import { SignalService as Proto } from '../../protobuf/index.std.ts';
-import { itemStorage } from '../../textsecure/Storage.preload.ts';
+import { itemStorage } from '../../textsecure/Storage.dom.ts';
 import { DurationInSeconds } from '../../util/durations/index.std.ts';
 import { filterAndSortConversations } from '../../util/filterAndSortConversations.std.ts';
 import { isGroupV2 } from '../../util/whatTypeOfConversation.dom.ts';
-import { areWeAdmin } from '../../util/areWeAdmin.preload.ts';
-import { canAddNewMembers } from '../../util/canAddNewMembers.preload.ts';
-import { canChangeTimer } from '../../util/canChangeTimer.preload.ts';
-import { canEditGroupInfo } from '../../util/canEditGroupInfo.preload.ts';
-import { Emoji } from '../../axo/emoji.std.ts';
-import { getMessageById } from '../../messages/getMessageById.preload.ts';
+import { areWeAdmin } from '../../util/areWeAdmin.dom.ts';
+import { canAddNewMembers } from '../../util/canAddNewMembers.dom.ts';
+import { canChangeTimer } from '../../util/canChangeTimer.dom.ts';
+import { canEditGroupInfo } from '../../util/canEditGroupInfo.dom.ts';
+import { Emoji } from '@signalapp/emoji';
+import { getMessageById } from '../../messages/getMessageById.dom.ts';
 import { sendEditedMessage } from '../../util/sendEditedMessage.preload.ts';
 import { sendDeleteForEveryoneMessage } from '../../util/sendDeleteForEveryoneMessage.preload.ts';
-import { canSendDeleteForEveryone } from '../../util/canDeleteForEveryone.preload.ts';
+import { canSendDeleteForEveryone } from '../../util/canDeleteForEveryone.dom.ts';
 import { getMessageSentTimestamp } from '../../util/getMessageSentTimestamp.std.ts';
-import { isSignalConversation } from '../../util/isSignalConversation.dom.ts';
+import { isSignalConversation } from '../../util/isReservedConversation.dom.ts';
 import { enqueueReactionForSend } from '../../reactions/enqueueReactionForSend.preload.ts';
 import type {
   AttachmentDraftType,
@@ -38,7 +38,7 @@ import type {
 import { AttachmentDownloadUrgency } from '../../types/AttachmentDownload.std.ts';
 import { getAttachmentSizeLimit } from '../../types/AttachmentSize.std.ts';
 import { stringToMIMEType } from '../../types/MIME.std.ts';
-import * as RemoteConfig from '../../RemoteConfig.dom.ts';
+import * as RemoteConfig from '../../RemoteConfig.std.ts';
 import * as Attachment from '../../util/Attachment.std.ts';
 import { isFileDangerous } from '../../util/isFileDangerous.std.ts';
 import { hasAtMostGraphemes } from '../../util/grapheme.std.ts';
@@ -1969,12 +1969,8 @@ export function initializeAutomationRenderer(): void {
         Object.assign(error, { code: 'INVALID_STATE' });
         throw error;
       }
-      window.reduxActions.calling.startCall({
-        callMode: active.callMode,
-        conversationId,
-        hasLocalAudio: true,
-        hasLocalVideo: withVideo,
-      });
+      // Signal 8.39 takes audio/video from the lobby state (set above).
+      window.reduxActions.calling.startCall({ conversationId });
       return activeCallResult();
     },
     hangUpCall: async () => {

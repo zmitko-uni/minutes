@@ -8,11 +8,10 @@ import {
   writeFileSync,
   mkdtempSync,
 } from 'node:fs';
-import { tmpdir } from 'node:os';
 import { v4 as generateGuid } from 'uuid';
 import { join } from 'node:path';
 import { pipeline } from 'node:stream/promises';
-import { Transform } from 'node:stream';
+import { Readable, Transform } from 'node:stream';
 import fse from 'fs-extra';
 
 import { createLogger } from '../logging/log.std.ts';
@@ -24,13 +23,12 @@ import {
   readAttachmentData,
 } from '../util/migrations.preload.ts';
 import { APPLICATION_OCTET_STREAM } from '../types/MIME.std.ts';
-import type { AciString } from '../types/ServiceId.std.ts';
 import { SignalService as Proto } from '../protobuf/index.std.ts';
 import {
+  encodeContactsV2,
   ParseContactsTransform,
   parseContactsV2,
 } from '../textsecure/ContactsParser.preload.ts';
-import type { ContactDetailsWithAvatar } from '../textsecure/ContactsParser.preload.ts';
 import { strictAssert } from '../util/assert.std.ts';
 import { encodeDelimited } from '../util/encodeDelimited.std.ts';
 import { toAciObject } from '../util/ServiceId.node.ts';
@@ -39,6 +37,14 @@ import {
   encryptAttachmentV2ToDisk,
 } from '../AttachmentCrypto.node.ts';
 import { generateAci } from '../test-helpers/serviceIdUtils.std.ts';
+import { getDefaultConversation } from '../test-helpers/getDefaultConversation.std.ts';
+import { ConversationModel } from '../models/conversations.preload.ts';
+import { INITIAL_EXPIRE_TIMER_VERSION } from '../util/expirationTimer.std.ts';
+
+import type { AciString } from '../types/ServiceId.std.ts';
+import type { ContactDetailsWithAvatar } from '../textsecure/ContactsParser.preload.ts';
+import type { ConversationType } from '../state/ducks/conversations.preload.ts';
+import type { AttachmentType } from '../types/Attachment.std.ts';
 
 const log = createLogger('ContactsParser_test');
 
@@ -48,7 +54,7 @@ describe('ContactsParser', () => {
   let tempDir: string;
 
   beforeEach(async () => {
-    tempDir = mkdtempSync(join(tmpdir(), 'Signal'));
+    tempDir = mkdtempSync(join(window.SignalContext.config.tempPath, 'Signal'));
   });
   afterEach(async () => {
     await fse.remove(tempDir);
@@ -66,12 +72,12 @@ describe('ContactsParser', () => {
           keys,
           getAbsoluteAttachmentPath,
           needIncrementalMac: false,
-          plaintext: { data },
+          plaintext: { stream: Readable.from([data]) },
         }));
 
         const contacts = await parseContactsV2({
           version: 2,
-          localKey: Buffer.from(keys).toString('base64'),
+          localKey: Bytes.toBase64(keys),
           path,
           size: data.byteLength,
           contentType: APPLICATION_OCTET_STREAM,
@@ -140,6 +146,57 @@ describe('ContactsParser', () => {
       }
     });
   });
+
+  describe('encodeContactsV2', () => {
+    function conversationTypeToModel(
+      conversation: ConversationType
+    ): ConversationModel {
+      return new ConversationModel({
+        ...conversation,
+        version: 1,
+        expireTimerVersion: INITIAL_EXPIRE_TIMER_VERSION,
+        badges: [],
+        lastMessage: undefined,
+        type: 'private',
+        membersV2: undefined,
+      });
+    }
+
+    it('roundtrips with parseContactsV2', async () => {
+      let attachment: AttachmentType | undefined;
+
+      try {
+        const contacts = [
+          conversationTypeToModel(getDefaultConversation()),
+          conversationTypeToModel(getDefaultConversation()),
+          conversationTypeToModel(getDefaultConversation()),
+        ];
+
+        attachment = await encodeContactsV2(contacts);
+        const result = await parseContactsV2(attachment);
+
+        assert.strictEqual(
+          result[0]?.aci,
+          contacts[0]?.getAci(),
+          'First contact ACI'
+        );
+        assert.strictEqual(
+          result[1]?.aci,
+          contacts[1]?.getAci(),
+          'Second contact ACI'
+        );
+        assert.strictEqual(
+          result[2]?.aci,
+          contacts[2]?.getAci(),
+          'Third contact ACI'
+        );
+      } finally {
+        if (attachment?.path) {
+          await maybeDeleteAttachmentFile(attachment.path);
+        }
+      }
+    });
+  });
 });
 
 class SmallChunksTransform extends Transform {
@@ -151,7 +208,7 @@ class SmallChunksTransform extends Transform {
   }
 
   override _transform(
-    incomingChunk: Buffer<ArrayBuffer> | undefined,
+    incomingChunk: Uint8Array<ArrayBuffer> | undefined,
     _encoding: string,
     done: (error?: Error) => void
   ) {

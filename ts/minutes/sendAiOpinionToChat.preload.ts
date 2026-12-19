@@ -3,7 +3,7 @@
 
 import { formatChatMessageHeader } from './branding.std.ts';
 import { createLogger } from '../logging/log.std.ts';
-import { ToastType } from '../types/Toast.dom.tsx';
+import { ToastType } from '../types/Toast.std.ts';
 import type { AiOpinionResult } from './types.std.ts';
 import {
   sendSignalChatMessage,

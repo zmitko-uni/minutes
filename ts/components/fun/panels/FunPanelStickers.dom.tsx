@@ -70,8 +70,10 @@ import {
 import { FunSticker } from '../FunSticker.dom.tsx';
 import { getAnalogTime } from '../../../util/getAnalogTime.std.ts';
 import { getDateTimeFormatter } from '../../../util/formatTimestamp.dom.ts';
-import { Emoji } from '../../../axo/emoji.std.ts';
-import { AxoContextMenu } from '../../../axo/menus/AxoContextMenu.dom.tsx';
+import { Emoji } from '@signalapp/emoji';
+import { EmojiSearch } from '@signalapp/emoji/search';
+import { AxoContextMenu } from '@signalapp/axo/AxoContextMenu';
+import { ToastType } from '../../../types/Toast.std.ts';
 
 const STICKER_GRID_COLUMNS = 4;
 const STICKER_GRID_CELL_WIDTH = 80;
@@ -211,6 +213,7 @@ export function FunPanelStickers({
     recentStickers,
     installedStickerPacks,
     onSelectSticker: onFunSelectSticker,
+    showToast,
   } = fun;
 
   const scrollerRef = useRef<HTMLDivElement>(null);
@@ -277,17 +280,18 @@ export function FunPanelStickers({
 
   const sections = useMemo(() => {
     if (searchQuery !== '') {
-      const emojis = new Set<Emoji.Parent>(Emoji.search(searchQuery));
+      const emojis = new Set<Emoji.Parent>(EmojiSearch.search(searchQuery));
 
       const allStickers = installedStickerPacks.flatMap(pack => pack.stickers);
       const matchingStickers = allStickers.filter(sticker => {
         if (sticker.emoji == null) {
           return false;
         }
-        if (!Emoji.isParent(sticker.emoji)) {
+        const emoji = Emoji.matchIgnoringSelectors(sticker.emoji);
+        if (emoji == null || !Emoji.isParent(emoji)) {
           return false;
         }
-        return emojis.has(sticker.emoji);
+        return emojis.has(emoji);
       });
 
       return [
@@ -388,6 +392,14 @@ export function FunPanelStickers({
 
   const handleSelectSection = useCallback(
     (section: FunStickersSection) => {
+      if (
+        section === FunStickersSectionBase.Favorites &&
+        favoriteStickers.length === 0
+      ) {
+        showToast({ toastType: ToastType.StickerFavoritesHint });
+        return;
+      }
+
       const layoutSection = layout.sections.find(s => s.id === section);
       strictAssert(layoutSection != null, `Missing section to for ${section}`);
       setSelectedSection(section);
@@ -396,7 +408,7 @@ export function FunPanelStickers({
         align: 'start',
       });
     },
-    [virtualizer, layout]
+    [favoriteStickers.length, virtualizer, layout, showToast]
   );
 
   const handleScrollSectionChange = useCallback((sectionId: string) => {
@@ -474,7 +486,7 @@ export function FunPanelStickers({
                   selected={selectedSection}
                   onSelect={handleSelectSection}
                 >
-                  {isFavoriteStickersEnabled && favoriteStickers.length > 0 && (
+                  {isFavoriteStickersEnabled && (
                     <FunSubNavListBoxItem
                       id={FunStickersSectionBase.Favorites}
                       label={i18n(
@@ -538,7 +550,7 @@ export function FunPanelStickers({
                 <FunStaticEmoji
                   size={16}
                   role="presentation"
-                  emoji={Emoji.SLIGHTLY_FROWNING_FACE}
+                  emoji={Emoji.assertVariant('🙁')}
                 />
               </FunResultsHeader>
             </FunResults>

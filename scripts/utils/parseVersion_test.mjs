@@ -1,7 +1,7 @@
 // @ts-check
 import { assert } from 'chai';
 
-import { parseVersion } from './parseVersion.mjs';
+import { parseVersion } from './parseVersion.mts';
 
 describe('parseVersion', () => {
   it('parses Minutes Signal-mMeetup versions as prod', () => {

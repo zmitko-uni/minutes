@@ -13,12 +13,24 @@ import { getSelectedConversationId as getSelectedConversationIdSelector } from '
 import { strictAssert } from '../util/assert.std.ts';
 import type { ConversationModel } from '../models/conversations.preload.ts';
 import { isShowingAnyModal } from '../state/selectors/globalModals.std.ts';
+import { shouldShowLightbox } from '../state/selectors/lightbox.std.ts';
+import { hasSelectedStoryData } from '../state/selectors/stories.preload.ts';
 
 const log = createLogger('addGlobalKeyboardShortcuts');
 
 function hasAnyOpenDialogs(): boolean {
   const state = window.reduxStore.getState();
   return isShowingAnyModal(state);
+}
+
+function isShowingLightbox(): boolean {
+  const state = window.reduxStore.getState();
+  return shouldShowLightbox(state);
+}
+
+function isShowingStoryViewer(): boolean {
+  const state = window.reduxStore.getState();
+  return hasSelectedStoryData(state);
 }
 
 function getSelectedConversationId(): string | null {
@@ -248,6 +260,11 @@ function onEscape(event: KeyboardEvent): void {
     return;
   }
 
+  // The story viewer closes itself on Escape
+  if (isShowingStoryViewer()) {
+    return;
+  }
+
   const lightBox = document.querySelector('#lightbox');
   if (lightBox) {
     return;
@@ -448,7 +465,7 @@ function onToggleReplyToMessage(event: KeyboardEvent) {
 }
 
 function onSaveAttachment(event: KeyboardEvent): void {
-  if (!hasSelectedConversation()) {
+  if (!hasSelectedConversation() || isShowingLightbox()) {
     return;
   }
 

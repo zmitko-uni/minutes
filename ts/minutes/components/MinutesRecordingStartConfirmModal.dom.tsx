@@ -3,7 +3,7 @@
 
 import type { JSX } from 'react';
 
-import { AxoAlertDialog } from '../../axo/AxoAlertDialog.dom.tsx';
+import { AxoAlertDialog } from '@signalapp/axo/AxoAlertDialog';
 
 type Props = Readonly<{
   open: boolean;

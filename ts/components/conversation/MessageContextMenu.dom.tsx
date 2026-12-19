@@ -3,7 +3,8 @@
 
 import { useRef, type ReactNode, type JSX } from 'react';
 import type { LocalizerType } from '../../types/I18N.std.ts';
-import { AxoMenuBuilder } from '../../axo/menus/AxoMenuBuilder.dom.tsx';
+import { AxoMenuBuilder } from '@signalapp/axo/AxoMenuBuilder';
+import { isInternalFeaturesEnabled } from '../../util/isInternalFeaturesEnabled.std.ts';
 import {
   MINUTES_MENU_ADD_BOOKMARK,
   MINUTES_MENU_ASK_AI_OPINION,
@@ -12,7 +13,6 @@ import {
   MINUTES_MENU_MARK_UNREAD_FROM_HERE,
   MINUTES_MENU_SUMMARIZE_FROM_HERE,
 } from '../../minutes/menuLabels.std.ts';
-import { isInternalFeaturesEnabled } from '../../util/isInternalFeaturesEnabled.dom.ts';
 
 type MessageContextMenuProps = Readonly<{
   i18n: LocalizerType;
@@ -24,6 +24,7 @@ type MessageContextMenuProps = Readonly<{
   onDownload: (() => void) | null;
   onEdit: (() => void) | null;
   onReplyToMessage: (() => void) | null;
+  onReplyPrivately: (() => void) | null;
   onReact: (() => void) | null;
   onEndPoll: (() => void) | null;
   onRetryMessageSend: (() => void) | null;
@@ -58,6 +59,7 @@ export function MessageContextMenu({
   onFavoriteSticker,
   onUnfavoriteSticker,
   onReplyToMessage,
+  onReplyPrivately,
   onReact,
   onEndPoll,
   onMoreInfo,
@@ -129,6 +131,17 @@ export function MessageContextMenu({
               </AxoMenuBuilder.Item>
             )}
           </>
+        )}
+        {onReplyPrivately && (
+          <AxoMenuBuilder.Item
+            symbol="person-reply"
+            onSelect={() => {
+              shouldReturnFocusToTrigger.current = false;
+              onReplyPrivately();
+            }}
+          >
+            {i18n('icu:MessageContextMenu__reply-directly')}
+          </AxoMenuBuilder.Item>
         )}
         {onEndPoll && (
           <AxoMenuBuilder.Item symbol="stop-circle" onSelect={onEndPoll}>

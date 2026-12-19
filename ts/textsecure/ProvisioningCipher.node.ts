@@ -2,19 +2,13 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // oxlint-disable max-classes-per-file
 
-import { PublicKey, Aci, Pni } from '@signalapp/libsignal-client';
+import { Aci, Pni } from '@signalapp/libsignal-client';
+import {
+  type ProvisioningPublicKey,
+  RecvProvisionCiphertextState,
+} from '@signalapp/libsignal-client/dist/Provisioning.js';
 import type { KeyPairType } from './Types.d.ts';
-import * as Bytes from '../Bytes.std.ts';
-import {
-  decryptAes256CbcPkcsPadding,
-  deriveSecrets,
-  verifyHmacSha256,
-} from '../Crypto.node.ts';
-import {
-  calculateAgreement,
-  createKeyPair,
-  generateKeyPair,
-} from '../Curve.node.ts';
+import { createKeyPair } from '../Curve.node.ts';
 import { SignalService as Proto } from '../protobuf/index.std.ts';
 import { strictAssert } from '../util/assert.std.ts';
 import { dropNull } from '../util/dropNull.std.ts';
@@ -28,6 +22,7 @@ import {
   fromAciObject,
   fromPniObject,
 } from '../types/ServiceId.std.ts';
+import { isNotEmpty } from '../Bytes.std.ts';
 
 export type ProvisionDecryptResult = Readonly<{
   aciKeyPair: KeyPairType;
@@ -47,41 +42,14 @@ export type ProvisionDecryptResult = Readonly<{
 }>;
 
 class ProvisioningCipherInner {
-  keyPair?: KeyPairType;
+  readonly #state = RecvProvisionCiphertextState.generate();
+  readonly #publicKey = this.#state.publicKey;
 
-  decrypt(provisionEnvelope: Proto.ProvisionEnvelope): ProvisionDecryptResult {
-    strictAssert(
-      provisionEnvelope.publicKey,
-      'Missing publicKey in ProvisionEnvelope'
-    );
-    strictAssert(provisionEnvelope.body, 'Missing body in ProvisionEnvelope');
-    const masterEphemeral = provisionEnvelope.publicKey;
-    const message = provisionEnvelope.body;
-    if (new Uint8Array(message)[0] !== 1) {
-      throw new Error('Bad version number on ProvisioningMessage');
-    }
-
-    const iv = message.subarray(1, 16 + 1);
-    const mac = message.subarray(message.byteLength - 32, message.byteLength);
-    const ivAndCiphertext = message.subarray(0, message.byteLength - 32);
-    const ciphertext = message.subarray(16 + 1, message.byteLength - 32);
-
-    if (!this.keyPair) {
-      throw new Error('ProvisioningCipher.decrypt: No keypair!');
-    }
-
-    const ecRes = calculateAgreement(
-      PublicKey.deserialize(masterEphemeral),
-      this.keyPair.privateKey
-    );
-    const keys = deriveSecrets(
-      ecRes,
-      new Uint8Array(32),
-      Bytes.fromString('TextSecure Provisioning Message')
-    );
-    verifyHmacSha256(ivAndCiphertext, keys[1], mac, 32);
-
-    const plaintext = decryptAes256CbcPkcsPadding(keys[0], ciphertext, iv);
+  /**
+   * Decrypts a serialized `ProvisionEnvelope` and parses the `ProvisionMessage` inside it.
+   */
+  decryptEnvelope(envelope: Uint8Array<ArrayBuffer>): ProvisionDecryptResult {
+    const plaintext = this.#state.decryptEnvelope(envelope);
     const provisionMessage = Proto.ProvisionMessage.decode(plaintext);
     const aciPrivKey = provisionMessage.aciIdentityKeyPrivate;
     const pniPrivKey = provisionMessage.pniIdentityKeyPrivate;
@@ -100,7 +68,7 @@ class ProvisioningCipherInner {
     } = provisionMessage;
 
     let aci: AciString;
-    if (Bytes.isNotEmpty(aciBinary)) {
+    if (isNotEmpty(aciBinary)) {
       aci = fromAciObject(Aci.fromUuidBytes(aciBinary));
     } else if (rawAci) {
       aci = normalizeAci(rawAci, 'provisionMessage.aci');
@@ -109,7 +77,7 @@ class ProvisioningCipherInner {
     }
 
     let pni: PniString | undefined;
-    if (Bytes.isNotEmpty(pniBinary)) {
+    if (isNotEmpty(pniBinary)) {
       pni = fromPniObject(Pni.fromUuidBytes(pniBinary));
     } else if (rawUntaggedPni) {
       strictAssert(
@@ -135,35 +103,30 @@ class ProvisioningCipherInner {
       provisioningCode: dropNull(provisionMessage.provisioningCode),
       userAgent: dropNull(provisionMessage.userAgent),
       readReceipts: provisionMessage.readReceipts ?? false,
-      profileKey: Bytes.isNotEmpty(provisionMessage.profileKey)
+      profileKey: isNotEmpty(provisionMessage.profileKey)
         ? provisionMessage.profileKey
         : undefined,
-      masterKey: Bytes.isNotEmpty(provisionMessage.masterKey)
+      masterKey: isNotEmpty(provisionMessage.masterKey)
         ? provisionMessage.masterKey
         : undefined,
-      ephemeralBackupKey: Bytes.isNotEmpty(provisionMessage.ephemeralBackupKey)
+      ephemeralBackupKey: isNotEmpty(provisionMessage.ephemeralBackupKey)
         ? provisionMessage.ephemeralBackupKey
         : undefined,
-      authCredentialSalt: Bytes.isNotEmpty(provisionMessage.authCredentialSalt)
+      authCredentialSalt: isNotEmpty(provisionMessage.authCredentialSalt)
         ? provisionMessage.authCredentialSalt
         : undefined,
-      mediaRootBackupKey: Bytes.isNotEmpty(provisionMessage.mediaRootBackupKey)
+      mediaRootBackupKey: isNotEmpty(provisionMessage.mediaRootBackupKey)
         ? provisionMessage.mediaRootBackupKey
         : undefined,
       accountEntropyPool: provisionMessage.accountEntropyPool || undefined,
     };
   }
 
-  getPublicKey(): PublicKey {
-    if (!this.keyPair) {
-      this.keyPair = generateKeyPair();
-    }
-
-    if (!this.keyPair) {
-      throw new Error('ProvisioningCipher.decrypt: No keypair!');
-    }
-
-    return this.keyPair.publicKey;
+  /**
+   * The public key that goes in the provisioning QR code.
+   */
+  getPublicKey(): ProvisioningPublicKey {
+    return this.#publicKey;
   }
 }
 
@@ -171,13 +134,13 @@ export default class ProvisioningCipher {
   constructor() {
     const inner = new ProvisioningCipherInner();
 
-    this.decrypt = inner.decrypt.bind(inner);
+    this.decryptEnvelope = inner.decryptEnvelope.bind(inner);
     this.getPublicKey = inner.getPublicKey.bind(inner);
   }
 
-  decrypt: (
-    provisionEnvelope: Proto.ProvisionEnvelope
+  decryptEnvelope: (
+    envelope: Uint8Array<ArrayBuffer>
   ) => ProvisionDecryptResult;
 
-  getPublicKey: () => PublicKey;
+  getPublicKey: () => ProvisioningPublicKey;
 }

@@ -3,7 +3,7 @@
 
 import { useEffect, useRef, useState, type JSX } from 'react';
 
-import { AxoButton } from '../../axo/AxoButton.dom.tsx';
+import { AxoButton } from '@signalapp/axo/AxoButton';
 import {
   editorHtmlToMarkdown,
   markdownToEditorHtml,

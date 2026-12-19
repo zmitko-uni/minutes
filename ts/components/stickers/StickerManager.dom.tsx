@@ -11,6 +11,7 @@ import {
   type JSX,
 } from 'react';
 import { isEqual, partition } from 'lodash';
+import { Collapsible } from 'radix-ui';
 
 import {
   StickerManagerPackRow,
@@ -22,14 +23,16 @@ import type {
   StickerPackType,
   StickerType,
 } from '../../state/ducks/stickers.preload.ts';
-import type { ShowToastAction } from '../../state/ducks/toast.preload.ts';
+import type { ShowToastAction } from '../../state/ducks/toast.dom.ts';
 import type {
   StickerManagerTabType,
   StickerReferenceType,
 } from '../../types/Stickers.preload.ts';
-import { tw } from '../../axo/tw.dom.tsx';
-import { AxoButton } from '../../axo/AxoButton.dom.tsx';
+import { tw } from '@signalapp/axo/tw';
+import { AxoButton } from '@signalapp/axo/AxoButton';
 import { ListBox, useDragAndDrop } from 'react-aria-components';
+import { AxoConfirmDialog } from '@signalapp/axo/AxoConfirmDialog';
+import { AxoSymbol } from '@signalapp/axo/AxoSymbol';
 
 export type OwnProps = {
   readonly blessedPacks: ReadonlyArray<StickerPackType>;
@@ -40,6 +43,8 @@ export type OwnProps = {
     options: { actionSource: 'ui' }
   ) => unknown;
   readonly favoriteStickers: ReadonlyArray<StickerType>;
+  readonly hideStickerPack: (packId: string) => void;
+  readonly hiddenPacks: ReadonlyArray<StickerPackType>;
   readonly i18n: LocalizerType;
   readonly installStickerPack: (
     packId: string,
@@ -48,6 +53,7 @@ export type OwnProps = {
   ) => unknown;
   readonly installedPacks: ReadonlyArray<StickerPackType>;
   readonly isFavoriteStickersEnabled: boolean;
+  readonly isHidingStickerPacksEnabled: boolean;
   readonly markStickerAsFavorite: (
     stickerRef: StickerReferenceType,
     markAsFavorite: boolean
@@ -57,6 +63,7 @@ export type OwnProps = {
   readonly tab: StickerManagerTabType;
   readonly setTab: (value: StickerManagerTabType) => void;
   readonly showToast: ShowToastAction;
+  readonly unhideStickerPack: (packId: string) => void;
   readonly uninstallStickerPack: (
     packId: string,
     packKey: string,
@@ -74,20 +81,27 @@ export const StickerManager = memo(function StickerManagerInner({
   closeStickerPackPreview,
   downloadStickerPack,
   favoriteStickers,
+  hideStickerPack,
+  hiddenPacks,
   i18n,
   installStickerPack,
   installedPacks,
   isFavoriteStickersEnabled,
+  isHidingStickerPacksEnabled,
   knownPacks,
   markStickerAsFavorite,
   receivedPacks,
   tab,
   setTab,
   showToast,
+  unhideStickerPack,
   uninstallStickerPack,
   updateStickerPacksPositions,
 }: Props) {
   const focusRef = createRef<HTMLDivElement>();
+  const [isHiddenPacksListOpen, setIsHiddenPacksListOpen] =
+    useState<boolean>(false);
+  const [packIdToHide, setPackIdToHide] = useState<string | null>(null);
   const [packIdToPreview, setPackIdToPreview] = useState<string | null>(null);
 
   useEffect(() => {
@@ -109,6 +123,24 @@ export const StickerManager = memo(function StickerManagerInner({
     // oxlint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  const promptHidePack = useCallback(
+    (packId: string) => {
+      setPackIdToHide(packId);
+    },
+    [setPackIdToHide]
+  );
+
+  const clearPackIdToHide = useCallback(() => {
+    setPackIdToHide(null);
+  }, [setPackIdToHide]);
+
+  const confirmHidePack = useCallback(() => {
+    if (packIdToHide) {
+      hideStickerPack(packIdToHide);
+    }
+    clearPackIdToHide();
+  }, [clearPackIdToHide, hideStickerPack, packIdToHide]);
+
   const clearPackToPreview = useCallback(() => {
     setPackIdToPreview(null);
   }, [setPackIdToPreview]);
@@ -118,21 +150,49 @@ export const StickerManager = memo(function StickerManagerInner({
   }, []);
 
   const renderStickerPackRow = useCallback(
-    (
-      pack: StickerPackType,
-      controlType: StickerManagerPackRowControlType
-    ): JSX.Element => (
+    ({
+      pack,
+      controlType,
+      isInstallEnabled = true,
+      isHideEnabled,
+      isUnhideEnabled,
+    }: {
+      pack: StickerPackType;
+      controlType: StickerManagerPackRowControlType;
+      isInstallEnabled?: boolean;
+      isHideEnabled?: boolean;
+      isUnhideEnabled?: boolean;
+    }): JSX.Element => (
       <StickerManagerPackRow
         controlType={controlType}
         key={pack.id}
         i18n={i18n}
+        isInstallEnabled={isInstallEnabled}
         pack={pack}
         onClickPreview={previewPack}
+        hideStickerPack={
+          isHideEnabled && isHidingStickerPacksEnabled
+            ? promptHidePack
+            : undefined
+        }
+        unhideStickerPack={
+          isUnhideEnabled && isHidingStickerPacksEnabled
+            ? unhideStickerPack
+            : undefined
+        }
         installStickerPack={installStickerPack}
         uninstallStickerPack={uninstallStickerPack}
       />
     ),
-    [i18n, installStickerPack, previewPack, uninstallStickerPack]
+    [
+      i18n,
+      installStickerPack,
+      isHidingStickerPacksEnabled,
+      previewPack,
+      promptHidePack,
+      unhideStickerPack,
+      uninstallStickerPack,
+    ]
   );
 
   const setTabAll = useCallback(() => setTab('all'), [setTab]);
@@ -141,6 +201,7 @@ export const StickerManager = memo(function StickerManagerInner({
     const packsMap = new Map<string, StickerPackType>();
     const packsList = [
       ...blessedPacks,
+      ...hiddenPacks,
       ...installedPacks,
       ...(knownPacks ?? []),
       ...receivedPacks,
@@ -153,7 +214,7 @@ export const StickerManager = memo(function StickerManagerInner({
       packsMap.set(pack.id, pack);
     });
     return packsMap;
-  }, [blessedPacks, installedPacks, knownPacks, receivedPacks]);
+  }, [blessedPacks, hiddenPacks, installedPacks, knownPacks, receivedPacks]);
 
   const [installedPacksReordered, setInstalledPacksReordered] =
     useState(installedPacks);
@@ -209,6 +270,13 @@ export const StickerManager = memo(function StickerManagerInner({
       tabIndex={-1}
       ref={focusRef}
     >
+      {packIdToHide ? (
+        <HidePackDialog
+          i18n={i18n}
+          onCancel={clearPackIdToHide}
+          onConfirm={confirmHidePack}
+        />
+      ) : null}
       {packIdToPreview ? (
         <StickerPreviewModal
           closeStickerPackPreview={closeStickerPackPreview}
@@ -241,7 +309,9 @@ export const StickerManager = memo(function StickerManagerInner({
               data-testid="StickerManagerBlessedPacks"
               items={blessedPacks}
             >
-              {pack => renderStickerPackRow(pack, 'install-button')}
+              {pack =>
+                renderStickerPackRow({ pack, controlType: 'install-button' })
+              }
             </ListBox>
           ) : (
             <p className={tw('mx-2 mb-1 type-body-small text-secondary')}>
@@ -269,9 +339,69 @@ export const StickerManager = memo(function StickerManagerInner({
                 data-testid="StickerManagerReceivedPacks"
                 items={receivedPacks}
               >
-                {pack => renderStickerPackRow(pack, 'install-button')}
+                {pack =>
+                  renderStickerPackRow({
+                    pack,
+                    controlType: 'install-button',
+                    isHideEnabled: true,
+                  })
+                }
               </ListBox>
             </>
+          )}
+
+          {isHidingStickerPacksEnabled && hiddenPacks.length > 0 && (
+            <Collapsible.Root
+              className={tw('mb-4')}
+              open={isHiddenPacksListOpen}
+              onOpenChange={setIsHiddenPacksListOpen}
+            >
+              <Collapsible.Trigger className={tw('flex w-full items-center')}>
+                <h2
+                  className={tw(
+                    'mx-2 mt-2 mb-0.5',
+                    'grow text-start type-body-medium font-semibold text-primary'
+                  )}
+                >
+                  {i18n('icu:stickers--StickerManager--HiddenPacks')}
+                </h2>
+                <div className={tw('pe-4')}>
+                  {isHiddenPacksListOpen ? (
+                    <AxoSymbol.Icon
+                      size={20}
+                      symbol="chevron-up"
+                      label={i18n(
+                        'icu:stickers--StickerManager--HideHiddenPacks'
+                      )}
+                    />
+                  ) : (
+                    <AxoSymbol.Icon
+                      size={20}
+                      symbol="chevron-down"
+                      label={i18n(
+                        'icu:stickers--StickerManager--ShowHiddenPacks'
+                      )}
+                    />
+                  )}
+                </div>
+              </Collapsible.Trigger>
+              <Collapsible.Content>
+                <ListBox
+                  aria-label={i18n('icu:stickers--StickerManager--HiddenPacks')}
+                  data-testid="StickerManagerHiddenPacks"
+                  items={hiddenPacks}
+                >
+                  {pack =>
+                    renderStickerPackRow({
+                      pack,
+                      controlType: 'none',
+                      isInstallEnabled: false,
+                      isUnhideEnabled: true,
+                    })
+                  }
+                </ListBox>
+              </Collapsible.Content>
+            </Collapsible.Root>
           )}
         </>
       )}
@@ -289,7 +419,7 @@ export const StickerManager = memo(function StickerManagerInner({
             selectionBehavior="replace"
             disallowEmptySelection
           >
-            {pack => renderStickerPackRow(pack, 'drag-handle')}
+            {pack => renderStickerPackRow({ pack, controlType: 'drag-handle' })}
           </ListBox>
         ) : (
           <MyStickersEmpty i18n={i18n} setTabAll={setTabAll} />
@@ -297,6 +427,34 @@ export const StickerManager = memo(function StickerManagerInner({
     </div>
   );
 });
+
+function HidePackDialog({
+  i18n,
+  onCancel: handleCancel,
+  onConfirm: handleHide,
+}: {
+  i18n: LocalizerType;
+  onCancel: VoidFunction;
+  onConfirm: VoidFunction;
+}): JSX.Element | null {
+  return (
+    <AxoConfirmDialog.Root
+      open
+      onOpenChange={handleCancel}
+      title={i18n('icu:stickers--StickerManagerHidePackDialog--Title')}
+      description={i18n('icu:stickers--StickerManagerHidePackDialog--Body-2')}
+      escape="cancel-is-noop"
+    >
+      <AxoConfirmDialog.Cancel />
+      <AxoConfirmDialog.Action
+        variant="subtle-destructive"
+        onClick={handleHide}
+      >
+        {i18n('icu:stickers--StickerManagerHidePackDialog--Hide')}
+      </AxoConfirmDialog.Action>
+    </AxoConfirmDialog.Root>
+  );
+}
 
 function MyStickersEmpty(props: {
   i18n: LocalizerType;

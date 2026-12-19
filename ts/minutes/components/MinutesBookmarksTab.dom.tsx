@@ -8,7 +8,7 @@ import {
   NavSidebar,
   NavSidebarSearchHeader,
 } from '../../components/NavSidebar.dom.tsx';
-import { AxoButton } from '../../axo/AxoButton.dom.tsx';
+import { AxoButton } from '@signalapp/axo/AxoButton';
 import { SearchInput } from '../../components/SearchInput.dom.tsx';
 import { getIntl } from '../../state/selectors/user.std.ts';
 import {
@@ -20,8 +20,8 @@ import { getHasPendingUpdate } from '../../state/selectors/updates.std.ts';
 import { getHasAnyFailedStorySends } from '../../state/selectors/stories.preload.ts';
 import { useItemsActions } from '../../state/ducks/items.preload.ts';
 import { renderToastManagerWithoutMegaphone } from '../../state/smart/ToastManager.preload.tsx';
-import { getMessageById } from '../../messages/getMessageById.preload.ts';
-import { getAuthor } from '../../messages/sources.preload.ts';
+import { getMessageById } from '../../messages/getMessageById.dom.ts';
+import { getAuthor } from '../../messages/sources.dom.ts';
 import { drop } from '../../util/drop.std.ts';
 import type { MinutesBookmark } from '../bookmarks.std.ts';
 import {

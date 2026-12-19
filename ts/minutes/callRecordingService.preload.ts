@@ -1,7 +1,7 @@
 // Copyright 2026 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { ToastType } from '../types/Toast.dom.tsx';
+import { ToastType } from '../types/Toast.std.ts';
 import { createLogger } from '../logging/log.std.ts';
 import type { SpeakerActivityLog } from './speakerActivity.std.ts';
 import { clampSpeakerActivityLogToPcmDuration } from './speakerActivity.std.ts';

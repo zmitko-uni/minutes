@@ -91,6 +91,7 @@ const backupMediaDownloadProgress = {
   downloadBannerDismissed: false,
   isIdle: false,
   isPaused: false,
+  isPausedForCall: false,
 };
 const defaultArchivedConversations: Array<ConversationType> = [
   getDefaultConversation({
@@ -152,6 +153,7 @@ const useProps = (overrideProps: OverridePropsType = {}): PropsType => {
       downloadBannerDismissed: false,
       isIdle: false,
       isPaused: false,
+      isPausedForCall: false,
       totalBytes: 0,
       downloadedBytes: 0,
     },
@@ -318,6 +320,7 @@ const useProps = (overrideProps: OverridePropsType = {}): PropsType => {
         i18n={i18n}
         onShowDebugLog={action('onShowDebugLog')}
         onUndoArchive={action('onUndoArchive')}
+        onUndoHideStickerPack={action('onUndoHideStickerPack')}
         retryCallQualitySurvey={action('retryCallQualitySurvey')}
         openFileInFolder={action('openFileInFolder')}
         saveHeapSnapshot={action('saveHeapSnapshot')}

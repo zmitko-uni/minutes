@@ -4,8 +4,8 @@
 import { useCallback, useEffect, useState, type JSX } from 'react';
 import { ipcRenderer } from 'electron';
 
-import { AxoDialog } from '../../axo/AxoDialog.dom.tsx';
-import { tw } from '../../axo/tw.dom.tsx';
+import { AxoDialog } from '@signalapp/axo/AxoDialog';
+import { tw } from '@signalapp/axo/tw';
 import { drop } from '../../util/drop.std.ts';
 import { APP_DISPLAY_NAME, formatAppDialogTitle } from '../branding.std.ts';
 import {

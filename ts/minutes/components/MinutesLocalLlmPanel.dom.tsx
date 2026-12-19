@@ -3,8 +3,8 @@
 
 import { useCallback, useEffect, useState, type JSX } from 'react';
 
-import { AxoSelect } from '../../axo/menus/AxoSelect.dom.tsx';
-import { tw } from '../../axo/tw.dom.tsx';
+import { AxoSelect } from '@signalapp/axo/AxoSelect';
+import { tw } from '@signalapp/axo/tw';
 import { MinutesDownloadProgress } from './MinutesDownloadProgress.dom.tsx';
 import { MINUTES_FORM_FIELDSET_BORDER_CLASS } from './minutesFormControls.dom.ts';
 import { drop } from '../../util/drop.std.ts';

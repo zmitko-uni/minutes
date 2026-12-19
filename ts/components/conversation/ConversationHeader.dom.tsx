@@ -1,14 +1,13 @@
 // Copyright 2018 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import type { RefObject, JSX, ReactNode } from 'react';
+import type { JSX, ReactNode } from 'react';
 import {
   memo,
   useCallback,
   useEffect,
   useEffectEvent,
   useMemo,
-  useRef,
   useState,
 } from 'react';
 import type { ReadonlyDeep } from 'type-fest';
@@ -27,7 +26,7 @@ import { isInSystemContacts } from '../../util/isInSystemContacts.std.ts';
 import { missingCaseError } from '../../util/missingCaseError.std.ts';
 import { Avatar, AvatarSize } from '../Avatar.dom.tsx';
 import { DisappearingTimeDialog } from '../DisappearingTimeDialog.dom.tsx';
-import { InContactsIcon } from '../InContactsIcon.dom.tsx';
+import { AxoContactName } from '@signalapp/axo/AxoContactName';
 import { UserText } from '../UserText.dom.tsx';
 import type { ContactNameData } from './ContactName.dom.tsx';
 import {
@@ -41,7 +40,7 @@ import {
 } from './InAnotherCallTooltip.dom.tsx';
 import { DeleteMessagesConfirmationDialog } from '../DeleteMessagesConfirmationDialog.dom.tsx';
 import { MuteNotificationsSubMenu } from '../MuteNotificationsMenu.dom.tsx';
-import { AxoDropdownMenu } from '../../axo/menus/AxoDropdownMenu.dom.tsx';
+import { AxoDropdownMenu } from '@signalapp/axo/AxoDropdownMenu';
 import { strictAssert } from '../../util/assert.std.ts';
 import {
   TimelineWarning,
@@ -58,12 +57,12 @@ import type {
   ContactSpoofingWarning,
   MultipleGroupMembersWithSameTitleContactSpoofingWarning,
 } from '../../state/selectors/timeline.preload.ts';
-import { tw } from '../../axo/tw.dom.tsx';
-import { AxoDragRegion } from '../../axo/AxoDragRegion.dom.tsx';
+import { tw } from '@signalapp/axo/tw';
+import { AxoDragRegion } from '@signalapp/axo/AxoDragRegion';
 import { OfficialChatInlineBadge } from './OfficialChatInlineBadge.dom.tsx';
-import { AxoIconButton } from '../../axo/AxoIconButton.dom.tsx';
-import { AxoButton } from '../../axo/AxoButton.dom.tsx';
-import { AxoConfirmDialog } from '../../axo/AxoConfirmDialog.dom.tsx';
+import { AxoIconButton } from '@signalapp/axo/AxoIconButton';
+import { AxoButton } from '@signalapp/axo/AxoButton';
+import { AxoConfirmDialog } from '@signalapp/axo/AxoConfirmDialog';
 import { MinutesDropdownMenuItems } from '../../minutes/components/MinutesConversationMenuItems.dom.tsx';
 import { MinutesConversationHeaderButton } from '../../minutes/components/MinutesConversationHeaderButton.dom.tsx';
 import { getControlOrAltKey } from '../../hooks/useKeyboardShortcuts.dom.tsx';
@@ -75,7 +74,6 @@ function HeaderInfoTitle({
   i18n,
   isMe,
   isSignalConversation,
-  headerRef,
 }: {
   name: string | null;
   title: string;
@@ -83,7 +81,6 @@ function HeaderInfoTitle({
   i18n: LocalizerType;
   isMe: boolean;
   isSignalConversation: boolean;
-  headerRef: RefObject<HTMLDivElement | null>;
 }) {
   if (isSignalConversation) {
     return (
@@ -109,11 +106,10 @@ function HeaderInfoTitle({
     <div className="module-ConversationHeader__header__info__title">
       <UserText text={title} />
       {isInSystemContacts({ name: name ?? undefined, type }) ? (
-        <InContactsIcon
-          className="module-ConversationHeader__header__info__title__in-contacts-icon"
-          i18n={i18n}
-          tooltipContainerRef={headerRef}
-        />
+        <>
+          &nbsp;
+          <AxoContactName.SystemContactEmblemStatic />
+        </>
       ) : null}
     </div>
   );
@@ -153,6 +149,7 @@ export type PropsDataType = {
   hasActiveCall?: boolean;
   isMissingMandatoryProfileSharing?: boolean;
   isSelectMode: boolean;
+  isReservedConversation?: boolean;
   isSignalConversation?: boolean;
   isSmsOnlyOrUnregistered?: boolean;
   outgoingCallButtonStyle: OutgoingCallButtonStyle;
@@ -216,6 +213,7 @@ export const ConversationHeader = memo(function ConversationHeader({
   hasStories,
   i18n,
   isMissingMandatoryProfileSharing,
+  isReservedConversation,
   isSelectMode,
   isSignalConversation,
   isSmsOnlyOrUnregistered,
@@ -254,9 +252,6 @@ export const ConversationHeader = memo(function ConversationHeader({
 
   renderPinnedMessagesBar,
 }: PropsType): JSX.Element | null {
-  // Comes from a third-party dependency
-  const headerRef = useRef<HTMLDivElement>(null);
-
   const [
     hasCustomDisappearingTimeoutModal,
     setHasCustomDisappearingTimeoutModal,
@@ -366,7 +361,6 @@ export const ConversationHeader = memo(function ConversationHeader({
               conversation={conversation}
               badge={badge ?? null}
               hasStories={hasStories ?? null}
-              headerRef={headerRef}
               i18n={i18n}
               theme={theme}
               onViewUserStories={onViewUserStories}
@@ -378,7 +372,7 @@ export const ConversationHeader = memo(function ConversationHeader({
                 conversationId={conversation.id}
               />
               {!isSmsOnlyOrUnregistered &&
-                !isSignalConversation &&
+                !isReservedConversation &&
                 !isTerminated && (
                   <OutgoingCallButtons
                     conversation={conversation}
@@ -516,7 +510,6 @@ function HeaderContent({
   conversation,
   badge,
   hasStories,
-  headerRef,
   i18n,
   theme,
   isSignalConversation,
@@ -526,7 +519,6 @@ function HeaderContent({
   conversation: MinimalConversation;
   badge: BadgeType | null;
   hasStories: HasStories | null;
-  headerRef: RefObject<HTMLDivElement | null>;
   i18n: LocalizerType;
   theme: ThemeType;
   isSignalConversation: boolean;
@@ -586,7 +578,6 @@ function HeaderContent({
         i18n={i18n}
         isMe={conversation.isMe}
         isSignalConversation={isSignalConversation}
-        headerRef={headerRef}
       />
       {(isOfficialChat ||
         conversation.expireTimer != null ||
@@ -633,7 +624,7 @@ function HeaderContent({
   }
 
   return (
-    <div className="module-ConversationHeader__header" ref={headerRef}>
+    <div className="module-ConversationHeader__header">
       {avatar}
       {contents}
     </div>
@@ -965,7 +956,7 @@ function HeaderDropdownMenuContent({
           >
             {i18n('icu:deleteConversation')}
           </AxoDropdownMenu.Item>
-          {isGroup && !isTerminated && (
+          {isGroup && !isTerminated && !conversation.left && (
             <AxoDropdownMenu.Item
               symbol="leave"
               onSelect={onConversationLeaveGroup}

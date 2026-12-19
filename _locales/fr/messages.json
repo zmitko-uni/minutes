@@ -692,9 +692,6 @@
   "icu:SafetyNumberViewer__KeyTransparency__popup--unavailable__body": {
     "messageformat": "Signal ne peut vérifier automatiquement le chiffrement que lorsque vous avez initié la conversation via un numéro de téléphone. Si vous l'avez fait via un nom d'utilisateur ou un groupe en commun, vous devez vérifier le chiffrement de bout en bout manuellement. Il vous suffit de scanner le code QR qui s'affiche sur l'appareil de votre contact ou de comparer les chiffres de l'écran précédent avec ceux qui s'affichent sur le sien."
   },
-  "icu:SafetyNumberViewer__KeyTransparency__popup__okay": {
-    "messageformat": "OK"
-  },
   "icu:SafetyNumberNotReady__body": {
     "messageformat": "Un numéro de sécurité sera associé à cet utilisateur une fois que vous aurez échangé des messages."
   },
@@ -721,9 +718,6 @@
   },
   "icu:KeyTransparencyOnboardingDialog__Title": {
     "messageformat": "Vérification automatique du chiffrement"
-  },
-  "icu:KeyTransparencyOnboardingDialog__Description": {
-    "messageformat": "Lorsque vous avez pris contact avec quelqu'un via un numéro de téléphone, Signal peut vérifier automatiquement si la connexion est sécurisée grâce à un processus appelé transparence des clés. Pour une sécurité renforcée, vous pouvez aussi le vérifier manuellement en scannant un code QR ou en comparant des numéros de sécurité."
   },
   "icu:KeyTransparencyOnboardingDialog__Description-v2": {
     "messageformat": "<paragraph>Lorsque vous prenez contact avec quelqu'un via un numéro de téléphone, Signal peut vérifier automatiquement si la connexion est sécurisée grâce à un processus appelé transparence des clés. </paragraph><paragraph>Pour une sécurité renforcée, vous pouvez aussi procéder à une vérification manuelle en scannant le code QR de votre contact ou en comparant vos numéros de sécurité.</paragraph>"
@@ -808,6 +802,18 @@
   },
   "icu:Toast--ChatFolderCreated": {
     "messageformat": "Dossier {chatFolderName} créé."
+  },
+  "icu:Toast--LinkedDeviceAdded": {
+    "messageformat": "Nouvel appareil \"{name}\" associé"
+  },
+  "icu:Toast--LinkedDeviceRemoved": {
+    "messageformat": "\"{name}\" dissocié."
+  },
+  "icu:Toast--LinkedDeviceNameUpdated": {
+    "messageformat": "Appareil renommé."
+  },
+  "icu:Toast--LinkedDeviceSyncComplete": {
+    "messageformat": "Synchronisation des messages terminée"
   },
   "icu:cannotSelectPhotosAndVideosAlongWithFiles": {
     "messageformat": "Impossible de joindre des photos et vidéos en même temps que des documents."
@@ -977,24 +983,6 @@
   "icu:sendMessageToContact": {
     "messageformat": "Envoyer un message"
   },
-  "icu:home": {
-    "messageformat": "domicile"
-  },
-  "icu:work": {
-    "messageformat": "pro"
-  },
-  "icu:mobile": {
-    "messageformat": "mobile"
-  },
-  "icu:email": {
-    "messageformat": "e-mail"
-  },
-  "icu:phone": {
-    "messageformat": "téléphone"
-  },
-  "icu:address": {
-    "messageformat": "adresse"
-  },
   "icu:poBox": {
     "messageformat": "Boîte postale"
   },
@@ -1051,6 +1039,9 @@
   },
   "icu:videoCallingPermissionNeeded": {
     "messageformat": "Pour passer des appels vidéo, autorisez Signal Desktop à accéder à votre caméra."
+  },
+  "icu:cameraPermissionNeeded": {
+    "messageformat": "Autorisez Signal Desktop à accéder à votre caméra."
   },
   "icu:allowAccess": {
     "messageformat": "Accorder l'accès"
@@ -1405,9 +1396,6 @@
   },
   "icu:PinMessageDisappearingMessagesWarningDialog__Description": {
     "messageformat": "Les messages éphémères sont détachés dès que le compte à rebours est terminé et qu'ils sont supprimés de la conversation."
-  },
-  "icu:PinMessageDisappearingMessagesWarningDialog__Okay": {
-    "messageformat": "OK"
   },
   "icu:PinnedMessagesBar__AccessibilityLabel": {
     "messageformat": "{pinsCount, plural, one {Message épinglé} other {Messages épinglés}}"
@@ -2351,6 +2339,24 @@
   "icu:notificationPollVoteMessage": {
     "messageformat": "{sender} a répondu au sondage \"{pollQuestion}\""
   },
+  "icu:notification--YouLinkedDevice--title": {
+    "messageformat": "Vous avez associé un nouvel appareil"
+  },
+  "icu:notification--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}. Click to view."
+  },
+  "icu:megaphone--YouLinkedDevice--body": {
+    "messageformat": "A new device was linked to your account at {time}"
+  },
+  "icu:notification--YouLinkedDevice--view-button": {
+    "messageformat": "Afficher l'appareil"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--title": {
+    "messageformat": "Appareil dissocié"
+  },
+  "icu:notification--YouLinkedDevice--DeviceMissingDialog--description": {
+    "messageformat": "The device that was linked on {day} at {time} is no longer linked."
+  },
   "icu:sendFailed": {
     "messageformat": "Non envoyé."
   },
@@ -2509,6 +2515,9 @@
   },
   "icu:ConversationDetails__GroupTerminatedBanner": {
     "messageformat": "Ce groupe est désactivé"
+  },
+  "icu:ConversationDetails__NoLongerMemberBanner": {
+    "messageformat": "Vous n'êtes plus membre de ce groupe"
   },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "Afficher le numéro de sécurité"
@@ -2903,6 +2912,15 @@
   "icu:stickers--StickerManager--ReceivedPacksDescription": {
     "messageformat": "Lorsque quelqu'un vous envoie un sticker, le pack de stickers s'affiche ici."
   },
+  "icu:stickers--StickerManager--HiddenPacks": {
+    "messageformat": "Packs de stickers masqués"
+  },
+  "icu:stickers--StickerManager--ShowHiddenPacks": {
+    "messageformat": "Afficher les packs de stickers masqués"
+  },
+  "icu:stickers--StickerManager--HideHiddenPacks": {
+    "messageformat": "Ne pas afficher les packs de stickers masqués"
+  },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "Installer"
   },
@@ -2915,17 +2933,44 @@
   "icu:stickers--StickerManager--UninstallWarning": {
     "messageformat": "Vous ne pourrez peut-être pas réinstaller ce pack de stickers si vous ne disposez plus du message source."
   },
+  "icu:stickers--StickerManager--UninstallWarning--Title": {
+    "messageformat": "Supprimer le pack de stickers ?"
+  },
+  "icu:stickers--StickerManager--UninstallWarning--Body": {
+    "messageformat": "Ce pack de stickers sera supprimé. Vous ne pourrez le rajouter que via un lien ou un message."
+  },
+  "icu:stickers--StickerManager--UninstallWarning--Remove": {
+    "messageformat": "Retirer"
+  },
   "icu:stickers--StickerManagerHeader--All": {
     "messageformat": "Toutes"
   },
   "icu:stickers--StickerManagerHeader--MyStickers": {
     "messageformat": "Mes stickers"
   },
+  "icu:stickers--StickerManagerHidePackDialog--Title": {
+    "messageformat": "Masquer le pack de stickers ?"
+  },
+  "icu:stickers--StickerManagerHidePackDialog--Body": {
+    "messageformat": "Ce pack de stickers sera supprimé. Vous ne pourrez le rajouter que via un lien ou un message."
+  },
+  "icu:stickers--StickerManagerHidePackDialog--Body-2": {
+    "messageformat": "Ce pack de stickers ne sera plus visible dans les packs disponibles."
+  },
+  "icu:stickers--StickerManagerHidePackDialog--Hide": {
+    "messageformat": "Masquer"
+  },
   "icu:stickers--StickerManagerPackContextMenu--Add": {
     "messageformat": "Ajouter"
   },
   "icu:stickers--StickerManagerPackContextMenu--Remove": {
     "messageformat": "Retirer"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Hide": {
+    "messageformat": "Masquer"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Unhide": {
+    "messageformat": "Afficher"
   },
   "icu:stickers--StickerManagerPackDragHandle--Label": {
     "messageformat": "Faites glisser les packs de stickers pour les réorganiser"
@@ -2984,8 +3029,20 @@
   "icu:stickers--Toast--StickerFavoriteRemoved": {
     "messageformat": "Sticker retiré des favoris"
   },
+  "icu:stickers--Toast--StickerFavoritesHint": {
+    "messageformat": "Effectuez un clic droit sur un sticker pour l'ajouter aux favoris"
+  },
   "icu:stickers--Toast--StickerFavoritesTooMany": {
     "messageformat": "{count, plural, one {Vous ne pouvez ajouter que {count,number} sticker aux favoris} other {Vous ne pouvez ajouter que {count,number} stickers aux favoris}}"
+  },
+  "icu:stickers--Toast--StickerPackHidden": {
+    "messageformat": "Pack de stickers masqué"
+  },
+  "icu:stickers--Toast--StickerPackHidden--Undo": {
+    "messageformat": "Annuler"
+  },
+  "icu:stickers--Toast--StickerPackUnhidden": {
+    "messageformat": "Pack de stickers affiché"
   },
   "icu:stickers--ViewPack": {
     "messageformat": "Afficher le pack"
@@ -3211,18 +3268,6 @@
   },
   "icu:FunButton__Label--StickerPicker": {
     "messageformat": "Ajouter un sticker"
-  },
-  "icu:FunPicker__Label--StickerReply": {
-    "messageformat": "Répondre"
-  },
-  "icu:FunPicker__Label--SendStickerReply": {
-    "messageformat": "Envoyer"
-  },
-  "icu:FunPicker__Label--CancelStickerReply": {
-    "messageformat": "Annuler"
-  },
-  "icu:FunPicker__Label--Sticker": {
-    "messageformat": "Sticker"
   },
   "icu:confirmation-dialog--Cancel": {
     "messageformat": "Annuler"
@@ -3458,6 +3503,9 @@
   "icu:FormatMenu--guide--spoiler": {
     "messageformat": "Floutage"
   },
+  "icu:FormatMenu__ToolbarLabel": {
+    "messageformat": "Formatage de texte"
+  },
   "icu:Keyboard--scroll-to-top": {
     "messageformat": "Faire défiler vers le haut de la liste"
   },
@@ -3538,6 +3586,9 @@
   },
   "icu:ReactionsViewer--all": {
     "messageformat": "Toutes"
+  },
+  "icu:ReactionViewer__Label": {
+    "messageformat": "Réactions"
   },
   "icu:SafetyTipsModal__Title-v2": {
     "messageformat": "Conseils de sécurité"
@@ -3663,7 +3714,7 @@
     "messageformat": "Signal sera informé que la personne qui vous a invité à rejoindre ce groupe envoie peut-être des spams. Nous n'avons cependant jamais accès au contenu des conversations."
   },
   "icu:MessageRequests--ReportAndMaybeBlockModal-body--group": {
-    "messageformat": "Signal sera informé que la personne qui vous a invité à rejoindre ce groupe, à savoir {name}, envoie peut-être des spams. Nous n’avons cependant jamais accès au contenu des conversations."
+    "messageformat": "Signal sera informé que la personne qui vous a invité à rejoindre ce groupe, à savoir {name}, envoie peut-être des spams. Nous n'avons cependant jamais accès au contenu des conversations."
   },
   "icu:MessageRequests--ReportAndMaybeBlockModal-report": {
     "messageformat": "Signaler comme spam"
@@ -3974,9 +4025,6 @@
   "icu:CallControls__MenuItemRaiseHand--lower": {
     "messageformat": "Baisser la main"
   },
-  "icu:callingDeviceSelection__settings": {
-    "messageformat": "Paramètres"
-  },
   "icu:callingDeviceSelection__settings-v2": {
     "messageformat": "Paramètres des appels"
   },
@@ -4006,6 +4054,9 @@
   },
   "icu:calling__pip--off": {
     "messageformat": "Appel plein écran"
+  },
+  "icu:CallingPip__RegionLabel": {
+    "messageformat": "Appel avec {conversationTitle}"
   },
   "icu:calling__preview--maximize": {
     "messageformat": "Agrandir l'aperçu"
@@ -4081,9 +4132,6 @@
   },
   "icu:callingDeviceSelection__select--no-device": {
     "messageformat": "Aucun appareil disponible"
-  },
-  "icu:callingDeviceSelection__select--default": {
-    "messageformat": "Par défaut"
   },
   "icu:callingDeviceSelection__select--default-nonwin": {
     "messageformat": "Appareil par défaut : {deviceName}"
@@ -4162,9 +4210,6 @@
   },
   "icu:DebugLogErrorModal__SubmitDebugLog__Cancel": {
     "messageformat": "Non merci"
-  },
-  "icu:Confirmation--confirm": {
-    "messageformat": "OK"
   },
   "icu:MessageMaxEditsModal__Title": {
     "messageformat": "Impossible de modifier le message"
@@ -4454,17 +4499,26 @@
   "icu:GroupV2--member-remove--other--other": {
     "messageformat": "{adminName} a retiré {memberName} du groupe."
   },
+  "icu:GroupV2--member-super-remove--other--other": {
+    "messageformat": "{adminName} a retiré {memberName} et supprimé les messages du groupe de son appareil."
+  },
   "icu:GroupV2--member-remove--other--self": {
     "messageformat": "{memberName} a quitté le groupe."
   },
   "icu:GroupV2--member-remove--other--you": {
     "messageformat": "Vous avez retiré {memberName} du groupe."
   },
+  "icu:GroupV2--member-remove-super--other--you": {
+    "messageformat": "Vous avez retiré {memberName} et supprimé les messages du groupe de son appareil."
+  },
   "icu:GroupV2--member-remove--other--unknown": {
     "messageformat": "Un membre a retiré {memberName} du groupe."
   },
   "icu:GroupV2--member-remove--you--other": {
     "messageformat": "{adminName} vous a retiré du groupe."
+  },
+  "icu:GroupV2--member-remove-super--you--other": {
+    "messageformat": "{adminName} vous a retiré du groupe et a supprimé de votre appareil les messages du groupe."
   },
   "icu:GroupV2--member-remove--you--you": {
     "messageformat": "Vous avez quitté ce groupe."
@@ -4703,8 +4757,14 @@
   "icu:GroupV2--terminated--you": {
     "messageformat": "Vous avez désactivé ce groupe"
   },
+  "icu:GroupV2--terminated-super--you": {
+    "messageformat": "Vous avez désactivé le groupe et supprimé les messages."
+  },
   "icu:GroupV2--terminated--other": {
     "messageformat": "{memberName} a désactivé le groupe"
+  },
+  "icu:GroupV2--terminated-super--other": {
+    "messageformat": "{memberName} a désactivé le groupe et supprimé les messages."
   },
   "icu:GroupV2--terminated--unknown": {
     "messageformat": "Ce groupe est désactivé"
@@ -4718,22 +4778,13 @@
   "icu:GroupV1--Migration--learn-more": {
     "messageformat": "En savoir plus"
   },
-  "icu:GroupV1--Migration--migrate": {
-    "messageformat": "Convertir"
-  },
   "icu:GroupV1--Migration--info--title": {
     "messageformat": "Les \"nouveaux groupes\", qu'est-ce que c'est ?"
-  },
-  "icu:GroupV1--Migration--migrate--title": {
-    "messageformat": "Passer aux nouveaux groupes"
   },
   "icu:GroupV1--Migration--info--summary": {
     "messageformat": "Les nouveaux groupes proposent des fonctionnalités comme les @mentions et les admins – et en compteront d'autres bientôt."
   },
   "icu:GroupV1--Migration--info--keep-history": {
-    "messageformat": "Tous les messages et médias échangés avant la conversion sont conservés."
-  },
-  "icu:GroupV1--Migration--migrate--keep-history": {
     "messageformat": "Tous les messages et médias échangés avant la conversion sont conservés."
   },
   "icu:GroupV1--Migration--info--invited--you": {
@@ -4747,15 +4798,6 @@
   },
   "icu:GroupV1--Migration--info--invited--count": {
     "messageformat": "{count, plural, one {{count,number} membre doit accepter l’invitation pour réintégrer le groupe et recevoir ses messages.} other {{count,number} membres doivent accepter l’invitation pour réintégrer le groupe et recevoir ses messages.}}"
-  },
-  "icu:GroupV1--Migration--info--removed--before--many": {
-    "messageformat": "Les membres suivants vont être retirés du groupe, car ils ne parviennent pas à rejoindre les nouveaux groupes :"
-  },
-  "icu:GroupV1--Migration--info--removed--before--one": {
-    "messageformat": "Ce membre va être retiré du groupe, car ils ne parvient pas à rejoindre les nouveaux groupes :"
-  },
-  "icu:GroupV1--Migration--info--removed--before--count": {
-    "messageformat": "{count, plural, one {{count,number} membre va être supprimé du groupe, car il ne parvient pas à rejoindre les nouveaux groupes.} other {{count,number} membres vont être supprimés du groupe, car il ne parviennent pas à rejoindre les nouveaux groupes.}}"
   },
   "icu:GroupV1--Migration--info--removed--after--many": {
     "messageformat": "Les membres suivants ont été retirés du groupe, car ils ne parvenaient pas à rejoindre les nouveaux groupes :"
@@ -4865,6 +4907,9 @@
   "icu:BackupMediaDownloadProgress__title-paused": {
     "messageformat": "Synchronisation mise en pause"
   },
+  "icu:BackupMediaDownloadProgress__title-paused-for-call": {
+    "messageformat": "Synchronisation mise en pause pendant l'appel"
+  },
   "icu:BackupMediaDownloadProgress__title-idle": {
     "messageformat": "{currentSize} restaurés sur {totalSize} "
   },
@@ -4909,6 +4954,9 @@
   },
   "icu:BackupMediaDownloadProgressSettings__paused--description": {
     "messageformat": "Cliquez sur \"{resumeButtonText}\" pour continuer la synchronisation"
+  },
+  "icu:BackupMediaDownloadProgressSettings__paused-for-call--description": {
+    "messageformat": "La synchronisation reprendra après l'appel"
   },
   "icu:BackupMediaDownloadProgressSettings__button-resume": {
     "messageformat": "Reprendre"
@@ -5038,6 +5086,9 @@
   },
   "icu:CompositionArea--group-terminated": {
     "messageformat": "Vous ne pouvez pas envoyer de messages, car le groupe est désactivé."
+  },
+  "icu:CompositionArea--group-no-longer-member": {
+    "messageformat": "Vous ne pouvez pas envoyer de message, car vous n'êtes plus membre de ce groupe."
   },
   "icu:CompositionArea--viewOnceToggle": {
     "messageformat": "Vue unique"
@@ -5244,10 +5295,28 @@
     "messageformat": "Désactiver le groupe \"{groupName}\" ?"
   },
   "icu:ConversationDetailsActions--prompt-terminate-group-modal-content": {
-    "messageformat": "Personne ne pourra plus envoyer de messages ni passer d'appels dans ce groupe.  Ses membres seront informés que vous avez désactivé le groupe et pourront toujours accéder à l'historique des messages."
+    "messageformat": "Personne ne pourra plus envoyer de messages ni passer d'appels dans ce groupe. Nous indiquerons aux membres que vous l'avez désactivé."
   },
   "icu:ConversationDetailsActions--terminate-group-modal-confirm": {
     "messageformat": "Désactiver le groupe"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete": {
+    "messageformat": "Désactiver le groupe et supprimer les messages"
+  },
+  "icu:ConversationDetailsActions--terminate-group-modal-end-and-delete-title": {
+    "messageformat": "Désactiver \"{groupName}\" et supprimer les messages du groupe pour tout le monde ?"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-confirm-modal-content": {
+    "messageformat": "Cette action supprimera les messages, les journaux d'appels, les stories et la liste des membres du groupe pour tous les membres. Seuls resteront visibles le nom du groupe et le nom de profil de la personne qui l'a désactivé."
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-title": {
+    "messageformat": "Impossible de supprimer les messages pour certains membres"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-content": {
+    "messageformat": "Impossible de supprimer les messages pour certains membres. Voulez-vous continuer pour les autres membres du groupe ?"
+  },
+  "icu:ConversationDetailsActions--super-remove-group-no-capability-confirm-modal-delete": {
+    "messageformat": "Supprimer les messages"
   },
   "icu:ConversationDetailsActions--confirm-terminate-group-confirm-modal-content": {
     "messageformat": "Vous êtes sur le point de désactiver ce groupe définitivement. Voulez-vous vraiment continuer ?"
@@ -5628,9 +5697,6 @@
   "icu:DeleteAttachmentModal__Delete": {
     "messageformat": "Supprimer"
   },
-  "icu:DeleteAttachmentModal__Cancel": {
-    "messageformat": "Annuler"
-  },
   "icu:SelectModeActions__toast--TooManyMessagesToForward": {
     "messageformat": "Vous ne pouvez pas transférer plus de 30 messages"
   },
@@ -5779,13 +5845,34 @@
     "messageformat": "a récemment remplacé son nom de profil \"{oldName}\" par un nouveau nom de profil : \"{newName}\"."
   },
   "icu:RemoveGroupMemberConfirmation__remove-button": {
-    "messageformat": "Retirer du groupe"
+    "messageformat": "Retirer"
+  },
+  "icu:RemoveGroupMemberConfirmation__remove-and-delete-data-button": {
+    "messageformat": "Retirer cette personne et supprimer les messages"
+  },
+  "icu:RemoveGroupMemberConfirmation__super-remove-not-supported-text": {
+    "messageformat": "Impossible de supprimer les messages pour ce membre."
   },
   "icu:RemoveGroupMemberConfirmation__description": {
     "messageformat": "Retirer {name} du groupe ?"
   },
   "icu:RemoveGroupMemberConfirmation__description__with-link": {
     "messageformat": "Retirer {name} du groupe ? Cette personne ne pourra plus rejoindre le groupe via le lien."
+  },
+  "icu:RemoveGroupMemberConfirmation__title": {
+    "messageformat": "Retirer \"{name}\" du groupe ?"
+  },
+  "icu:RemoveGroupMemberConfirmation__title--super-remove": {
+    "messageformat": "Retirer \"{name}\" et supprimer les messages du groupe de son appareil ?"
+  },
+  "icu:RemoveGroupMemberConfirmation__description-2": {
+    "messageformat": "Cette personne sera informée que vous l'avez retirée du groupe."
+  },
+  "icu:RemoveGroupMemberConfirmation__description--with-link": {
+    "messageformat": "Cette personne sera informée que vous l'avez retirée du groupe. Elle ne pourra plus le rejoindre via le lien."
+  },
+  "icu:RemoveGroupMemberConfirmation__description--super-remove": {
+    "messageformat": "Cette action supprimera de son appareil tous les messages, les journaux d'appels, les stories et la liste des membres de \"{groupName}\". Seuls le nom du groupe et la personne à l'origine de l'action resteront visibles."
   },
   "icu:CaptchaDialog__title": {
     "messageformat": "Confirmer le reCAPTCHA pour continuer d'échanger des messages"
@@ -6274,6 +6361,9 @@
   "icu:Preferences__button--account": {
     "messageformat": "Compte"
   },
+  "icu:Preferences__button--linked-devices": {
+    "messageformat": "Appareils associés"
+  },
   "icu:Preferences__button--general": {
     "messageformat": "Général"
   },
@@ -6342,6 +6432,198 @@
   },
   "icu:Preferences--system": {
     "messageformat": "Système"
+  },
+  "icu:LinkDevice--OSPrompt--Mac": {
+    "messageformat": "Associer un nouvel appareil"
+  },
+  "icu:LinkDevice--OSPrompt--Windows": {
+    "messageformat": "Vérifiez votre identité pour associer un nouvel appareil."
+  },
+  "icu:LinkDevice--OSPrompt--description--Linux": {
+    "messageformat": "Associer un appareil"
+  },
+  "icu:LinkDevice--OSPrompt--message--Linux": {
+    "messageformat": "Pour associer un appareil, veuillez vous authentifier."
+  },
+  "icu:Preferences--LinkedDevices--title": {
+    "messageformat": "Appareils associés"
+  },
+  "icu:Preferences--LinkedDevices--description": {
+    "messageformat": "Utilisez Signal sur un autre appareil. Vos messages seront synchronisés sur vos appareils associés. <learnMore>En savoir plus</learnMore>"
+  },
+  "icu:Preferences--LinkedDevices--button": {
+    "messageformat": "Associer un nouvel appareil"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--title": {
+    "messageformat": "Appareils associés"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--defaultName": {
+    "messageformat": "Appareil associé"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--createdAt": {
+    "messageformat": "Associé le {date}"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--lastSeenAt": {
+    "messageformat": "Dernière activité : {date}"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--openMenu": {
+    "messageformat": "Ouvrir le menu"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--Menu--rename": {
+    "messageformat": "Renommer"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--Menu--unlink": {
+    "messageformat": "Dissocier"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--footer": {
+    "messageformat": "Avec son protocole de chiffrement de bout en bout, Signal protège vos messages et vos conversations sur tous vos appareils."
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--title": {
+    "messageformat": "Signal sur un appareil associé"
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet1": {
+    "messageformat": "Même sur les appareils associés, toutes les communications Signal restent privées."
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet2": {
+    "messageformat": "Une fois votre ordinateur associé, les messages Signal sont synchronisés avec ceux de votre téléphone mobile."
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet3": {
+    "messageformat": "Avec votre autre appareil, rendez-vous sur <linkToSignal>signal.org/fr/download</linkToSignal> pour installer Signal."
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--title": {
+    "messageformat": "Renommer l'appareil"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--title": {
+    "messageformat": "Impossible de modifier le nom de l'appareil"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--ErrorDialog--description": {
+    "messageformat": "Impossible de renommer l'appareil. Veuillez vérifier votre connexion et réessayer."
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
+    "messageformat": "Dissocier \"{name}\" ?"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--description": {
+    "messageformat": "Si vous dissociez cet appareil, il ne pourra plus envoyer ni recevoir de messages."
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--unlinkButton": {
+    "messageformat": "Dissocier"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--title": {
+    "messageformat": "Impossible de dissocier l'appareil"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--ErrorDialog--description": {
+    "messageformat": "Impossible de dissocier l'appareil. Veuillez vérifier votre connexion et réessayer."
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
+    "messageformat": "Scanner le code QR"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--description": {
+    "messageformat": "Scannez le code QR affiché sur l'appareil pour l'associer"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--title": {
+    "messageformat": "Impossible d'associer l'appareil"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--description": {
+    "messageformat": "Assurez-vous d'utiliser la dernière version de Signal, puis scannez le code QR depuis l'appli Signal (et non depuis une autre application)."
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--retry-button": {
+    "messageformat": "Réessayer"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--title": {
+    "messageformat": "Finaliser l'association"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--title": {
+    "messageformat": "Transférer tous les messages"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--description": {
+    "messageformat": "Transférez tous vos messages texte, ainsi que vos médias des 45 derniers jours."
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--title": {
+    "messageformat": "Ne pas les transférer"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--description": {
+    "messageformat": "Aucun de vos messages et médias existants ne sera transféré vers votre appareil associé."
+  },
+  "icu:Preferences--LinkedDevices--TransferringMessagesDialog--title": {
+    "messageformat": "Synchronisation des messages…"
+  },
+  "icu:Preferences--LinkedDevices--TransferringMessagesDialog--progress": {
+    "messageformat": "{percentage,number,percent} effectués"
+  },
+  "icu:Preferences--LinkedDevices--TransferringMessagesDialog--do-not-close": {
+    "messageformat": "Ne fermez pas Signal."
+  },
+  "icu:Preferences--LinkedDevices--LinkingDeviceDialog--title": {
+    "messageformat": "Association de l'appareil"
+  },
+  "icu:Preferences--LinkedDevices--LinkingDeviceDialog--progress": {
+    "messageformat": "Votre appareil est en cours d'association…"
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--title": {
+    "messageformat": "Impossible d'associer l’appareil"
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--description": {
+    "messageformat": "Une erreur s'est produite. Vérifiez la connexion Internet de vos deux appareils, puis réessayez."
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--contact-support": {
+    "messageformat": "Contacter l'assistance"
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--learn-more": {
+    "messageformat": "En savoir plus"
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--retry": {
+    "messageformat": "Réessayer"
+  },
+  "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--title": {
+    "messageformat": "Espace de stockage insuffisant"
+  },
+  "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--description": {
+    "messageformat": "L'espace de stockage disponible sur cet appareil est insuffisant pour transférer vos messages. Libérez de l'espace et réessayez. Vous pouvez aussi associer votre appareil sans les transférer."
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--title": {
+    "messageformat": "Impossible de synchroniser les messages"
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--description": {
+    "messageformat": "Association de l'appareil bien effectuée, mais impossible de transférer vos messages."
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--contact-support": {
+    "messageformat": "Contacter l'assistance"
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--learn-more": {
+    "messageformat": "En savoir plus"
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--continue": {
+    "messageformat": "Continuer"
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--title": {
+    "messageformat": "Impossible de synchroniser les messages"
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--description": {
+    "messageformat": "Vos messages n'ont pas été transférés vers l'appareil associé. Tentez de réassocier votre appareil et de retransférer vos messages. Vous pouvez aussi choisir de continuer sans les transférer."
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--continue-no-transfer": {
+    "messageformat": "Continuer sans transférer"
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--retry": {
+    "messageformat": "Réessayer"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--title": {
+    "messageformat": "Joindre le journal de débogage ?"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--description": {
+    "messageformat": "Le journal de débogage nous permet de diagnostiquer et de résoudre les problèmes. Il ne contient aucune donnée d'identification. Cette étape est facultative."
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--include-log-checkbox": {
+    "messageformat": "Joindre le journal de débogage"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--view": {
+    "messageformat": "Afficher"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--no-thanks": {
+    "messageformat": "Non merci"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--contact-support": {
+    "messageformat": "Contacter l'assistance"
   },
   "icu:Preferences--signal-login": {
     "messageformat": "Login Signal"
@@ -6437,7 +6719,7 @@
     "messageformat": "Désactiver"
   },
   "icu:Preferences--disable-signal-pin--footer": {
-    "messageformat": "La désactivation du code PIN entraînera la perte de toutes vos données lors de votre réinscription sur Signal, à moins de procéder à une sauvegarde et une restauration manuelles. Vous ne pouvez pas activer le blocage d’inscription si le code PIN est désactivé."
+    "messageformat": "La désactivation du code PIN entraînera la perte de toutes vos données lors de votre réinscription sur Signal, à moins de procéder à une sauvegarde et une restauration manuelles. Vous ne pouvez pas activer le blocage d'inscription si le code PIN est désactivé."
   },
   "icu:DisableSignalPinErrorDialog--reg-lock--title": {
     "messageformat": "Impossible de désactiver le code PIN, car le blocage d'inscription est activé"
@@ -7189,6 +7471,18 @@
   "icu:Preferences__LanguageModal__Restart__Button": {
     "messageformat": "Redémarrer"
   },
+  "icu:Preferences__TimeFormat__Label": {
+    "messageformat": "Time format"
+  },
+  "icu:Preferences__TimeFormat__System": {
+    "messageformat": "Système"
+  },
+  "icu:Preferences__TimeFormat__12Hour": {
+    "messageformat": "12-hour"
+  },
+  "icu:Preferences__TimeFormat__24Hour": {
+    "messageformat": "24-hour"
+  },
   "icu:Preferences__Privacy__Application": {
     "messageformat": "Application"
   },
@@ -7283,7 +7577,8 @@
     "messageformat": "Pour que chaque message reflète qui vous êtes."
   },
   "icu:EntryPoint--link-button": {
-    "messageformat": "Associer mon compte"
+    "messageformat": "Associer mon compte",
+    "limit": 32
   },
   "icu:EntryPoint--more-options-button": {
     "messageformat": "Plus d'options"
@@ -8248,6 +8543,9 @@
   "icu:StoryDetailsModal__download-attachment": {
     "messageformat": "Télécharger la pièce jointe"
   },
+  "icu:StoryDetailsModal__more-actions": {
+    "messageformat": "Autres actions"
+  },
   "icu:StoryViewsNRepliesModal__read-receipts-off": {
     "messageformat": "Pour savoir qui a consulté vos stories, activez les confirmations de vue. Ouvrez Signal sur votre appareil mobile et touchez Paramètres > Stories."
   },
@@ -8403,9 +8701,6 @@
   },
   "icu:Quote__story-unavailable": {
     "messageformat": "Cette story n’est plus disponible"
-  },
-  "icu:ContextMenu--button": {
-    "messageformat": "Menu contextuel"
   },
   "icu:EditUsernameModalBody__username-label": {
     "messageformat": "Nom d'utilisateur"
@@ -8881,6 +9176,21 @@
   },
   "icu:address-v2": {
     "messageformat": "Adresse"
+  },
+  "icu:Quote__unknown-group": {
+    "messageformat": "Groupe inconnu"
+  },
+  "icu:Quote__original-message-and-group-not-found": {
+    "messageformat": "Groupe et message d'origine introuvables"
+  },
+  "icu:MessageContextMenu__reply-privately": {
+    "messageformat": "Répondre en privé"
+  },
+  "icu:Toast--PrivateReplyNotSupported": {
+    "messageformat": "La version de Signal qu'utilise cette personne ne prend pas en charge les réponses en privé."
+  },
+  "icu:MessageContextMenu__reply-directly": {
+    "messageformat": "Répondre en privé"
   },
   "icu:WhatsNew__modal-title": {
     "messageformat": "Les nouveautés"
@@ -9359,21 +9669,6 @@
   "icu:WhatsNew__bugfixes--6": {
     "messageformat": "Au menu de cette version : quelques ajustements de plus, quelques petits bugs en moins et des gains de performance. Merci d'utiliser Signal !",
     "ignoreUnused": true
-  },
-  "icu:WhatsNew__8.32--0": {
-    "messageformat": "Avec l'arrivée du filtre \"Conversations non lues\" dans les dossiers de messages et l'interface de recherche, plus rien ne vous échappe."
-  },
-  "icu:WhatsNew__8.32--1": {
-    "messageformat": "Et pour affronter l'automne, on a aussi boosté la fiabilité des importations pour les jours où la connexion réseau n'est pas optimale. Un grand merci à <GH3mmmbulus></GH3mmmbulus> !"
-  },
-  "icu:WhatsNew__8.32--2": {
-    "messageformat": "Quant au raccourci &quot;(N)&quot;, il correspond bien à l'émoji pouce en bas. Un pouce en l'air <lnicola></lnicola> bien mérité pour ce correctif !"
-  },
-  "icu:WhatsNew__8.34--0": {
-    "messageformat": "Signal Desktop vous permet maintenant de partager des contacts. Vous pouvez donc garder l'œil sur votre PC sans mettre la main sur votre smartphone."
-  },
-  "icu:WhatsNew__8.34--1": {
-    "messageformat": "Nous avons aussi boosté les performances des appareils audio connectés, qui deviennent plus simples à gérer."
   },
   "icu:WhatsNew__8.36--0": {
     "messageformat": "Your top stickers now have a place to remain stuck. Add any sticker pack to your list of favorites so it's easy to stick with the ones you love."

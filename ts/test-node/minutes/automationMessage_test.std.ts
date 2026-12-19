@@ -3,7 +3,7 @@
 
 import { assert } from 'chai';
 
-import { Emoji } from '../../axo/emoji.std.ts';
+import { Emoji } from '@signalapp/emoji';
 import {
   selectAutomationMessageContext,
   toAutomationMessage,
@@ -37,7 +37,7 @@ describe('automation message mapping', () => {
         attachments: [],
         reactions: [
           {
-            emoji: Emoji.getDefaultVariant(Emoji.THUMBS_UP),
+            emoji: Emoji.getDefaultVariant(Emoji.assertParent('👍')),
             fromId: 'alice-id',
             targetTimestamp: 100,
             timestamp: 120,

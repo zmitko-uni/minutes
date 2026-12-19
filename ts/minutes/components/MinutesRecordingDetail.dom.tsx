@@ -11,10 +11,10 @@ import {
 } from 'react';
 import { ipcRenderer } from 'electron';
 
-import { AxoButton } from '../../axo/AxoButton.dom.tsx';
-import { AxoDialog } from '../../axo/AxoDialog.dom.tsx';
-import { AxoDropdownMenu } from '../../axo/menus/AxoDropdownMenu.dom.tsx';
-import { tw } from '../../axo/tw.dom.tsx';
+import { AxoButton } from '@signalapp/axo/AxoButton';
+import { AxoDialog } from '@signalapp/axo/AxoDialog';
+import { AxoDropdownMenu } from '@signalapp/axo/AxoDropdownMenu';
+import { tw } from '@signalapp/axo/tw';
 import { drop } from '../../util/drop.std.ts';
 import {
   AI_SUMMARY_STYLE_OPTIONS,
