@@ -16,6 +16,9 @@ GitHub Actions pak automaticky sestaví instalátor a vytvoří Release s patch 
 ### Added
 - (doplňte před příštím release)
 
+### Fixed
+- **MCP / automatizace**: zpráva s přílohou odeslaná přes `send_message` se teď opravdu odešle a už nezablokuje odesílání dalších zpráv v konverzaci. Pokud přílohu nejde připravit, nástroj vrátí chybu a nic se do fronty nezařadí (#84).
+
 ## [8.36.0-m1.6.5] - 2026-11-27
 
 ### Added

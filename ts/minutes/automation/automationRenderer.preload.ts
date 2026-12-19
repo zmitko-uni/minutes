@@ -3,7 +3,7 @@
 
 import { ipcRenderer } from 'electron';
 import { createLogger } from '../../logging/log.std.ts';
-import { mkdir } from 'node:fs/promises';
+import { mkdir, stat } from 'node:fs/promises';
 import { basename, join } from 'node:path';
 
 import type { MessageType } from '../../sql/Interface.std.ts';
@@ -31,7 +31,10 @@ import { canSendDeleteForEveryone } from '../../util/canDeleteForEveryone.preloa
 import { getMessageSentTimestamp } from '../../util/getMessageSentTimestamp.std.ts';
 import { isSignalConversation } from '../../util/isSignalConversation.dom.ts';
 import { enqueueReactionForSend } from '../../reactions/enqueueReactionForSend.preload.ts';
-import type { AttachmentType } from '../../types/Attachment.std.ts';
+import type {
+  AttachmentDraftType,
+  AttachmentType,
+} from '../../types/Attachment.std.ts';
 import { AttachmentDownloadUrgency } from '../../types/AttachmentDownload.std.ts';
 import { getAttachmentSizeLimit } from '../../types/AttachmentSize.std.ts';
 import { stringToMIMEType } from '../../types/MIME.std.ts';
@@ -43,7 +46,12 @@ import { isValidE164 } from '../../util/isValidE164.std.ts';
 import { lookupConversationWithoutServiceId } from '../../util/lookupConversationWithoutServiceId.preload.ts';
 import { processAttachment } from '../../util/processAttachment.preload.ts';
 import { queueAttachmentDownloadsAndMaybeSaveMessage } from '../../util/queueAttachmentDownloads.preload.ts';
-import { readAttachmentData } from '../../util/migrations.preload.ts';
+import {
+  deleteDraftFile,
+  getAbsoluteAttachmentPath,
+  readAttachmentData,
+} from '../../util/migrations.preload.ts';
+import { promoteDraftAttachment } from '../../util/promoteDraftAttachment.preload.ts';
 import { enqueuePollCreateForSend } from '../../util/enqueuePollCreateForSend.dom.ts';
 import { enqueuePollVoteForSend } from '../../polls/enqueuePollVoteForSend.preload.ts';
 import {
@@ -99,6 +107,11 @@ import {
   toAutomationMessage,
 } from './automationMessage.std.ts';
 import { readConfinedGroupAvatar } from './groupAvatarFile.node.ts';
+import {
+  deleteAutomationDraftFiles,
+  OutgoingAttachmentPromotionError,
+  promoteOutgoingAutomationAttachments,
+} from './outgoingAttachmentPromotion.std.ts';
 import {
   inferAttachmentContentType,
   readConfinedAttachmentFile,
@@ -790,7 +803,42 @@ async function prepareOutgoingAttachments(
   specs: ReadonlyArray<AutomationAttachmentSpec>,
   outgoingDirectory: string
 ): Promise<Array<AttachmentType>> {
-  const attachments = new Array<AttachmentType>();
+  const drafts = new Array<AttachmentDraftType>();
+  try {
+    await processOutgoingAttachmentDrafts(specs, outgoingDirectory, drafts);
+  } catch (error) {
+    await deleteAutomationDraftFiles(drafts, deleteDraftFile);
+    throw error;
+  }
+  // processAttachment() writes drafts; the send job reads the attachments
+  // directory, so promote exactly like the composer does (#84).
+  try {
+    return await promoteOutgoingAutomationAttachments(drafts, {
+      promoteDraftAttachment,
+      deleteDraftFile,
+      attachmentFileExists: async relativePath => {
+        try {
+          await stat(getAbsoluteAttachmentPath(relativePath));
+          return true;
+        } catch {
+          return false;
+        }
+      },
+    });
+  } catch (error) {
+    if (error instanceof OutgoingAttachmentPromotionError) {
+      log.error(`prepareOutgoingAttachments: ${error.message}`);
+      return automationError('INVALID_STATE', error.message);
+    }
+    throw error;
+  }
+}
+
+async function processOutgoingAttachmentDrafts(
+  specs: ReadonlyArray<AutomationAttachmentSpec>,
+  outgoingDirectory: string,
+  attachments: Array<AttachmentDraftType>
+): Promise<void> {
   for (const spec of specs) {
     const fileName = basename(spec.path);
     if (isFileDangerous(fileName)) {
@@ -851,7 +899,6 @@ async function prepareOutgoingAttachments(
     }
     attachments.push(attachment);
   }
-  return attachments;
 }
 
 async function downloadAutomationAttachment(
