@@ -3,6 +3,7 @@
 
 import { createLogger } from '../logging/log.std.ts';
 import { loadNodeLlamaCpp } from './loadNodeLlamaCpp.main.ts';
+import { getLocalLlmGpuOption } from './localLlmRuntime.main.ts';
 import {
   canReuseLocalLlmContext,
   DEFAULT_LOCAL_LLM_CONTEXT_SIZE,
@@ -117,9 +118,12 @@ async function loadLocalModel(
   contextSize: LocalLlmContextSize,
   reasoningEnabled: boolean
 ): Promise<LoadedLocalModel> {
+  // Only the gpu option the utility-process probe proved safe; a crashing
+  // GPU binding must never be loaded in the main process.
+  const gpu = await getLocalLlmGpuOption();
   const { getLlama, LlamaChatSession, resolveChatWrapper } =
     await loadNodeLlamaCpp();
-  const llama = await getLlama();
+  const llama = await getLlama({ gpu });
   const model = await llama.loadModel({ modelPath });
   const chatWrapper = resolveChatWrapper(
     model,

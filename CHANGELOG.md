@@ -13,8 +13,8 @@ GitHub Actions pak automaticky sestaví instalátor a vytvoří Release s patch 
 
 ## [Unreleased]
 
-### Added
-- (doplňte před příštím release)
+### Fixed
+- **Start aplikace (lokální LLM)**: Minutes už nepadá hned po spuštění, když se na počítači nedá načíst knihovna lokálního modelu (node-llama-cpp) — např. kvůli vadnému ovladači grafické karty nebo zastaralému Microsoft Visual C++ Redistributable. Ověření běží v odděleném procesu: když GPU selže, lokální model poběží na CPU; když selže i CPU, je v Nastavení AI označený jako nedostupný s radou, co nainstalovat. Aplikace i ostatní AI poskytovatelé fungují dál.
 
 ## [8.39.3-m1.6.5-beta.2] - 2026-12-19
 

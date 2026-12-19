@@ -152,6 +152,8 @@ export async function getLocalLlmExtensionPublic(): Promise<LocalLlmExtensionPub
     return {
       ...DEFAULT_LOCAL_LLM_EXTENSION,
       runtimeReady: runtime.ready,
+      runtimeMode: runtime.mode,
+      runtimeMessage: runtime.message,
       recommendedModelFileName: DEFAULT_LOCAL_LLM_MODEL.fileName,
       availableModels,
     };
@@ -163,6 +165,8 @@ export async function getLocalLlmExtensionPublic(): Promise<LocalLlmExtensionPub
     activated: stored.activated && modelStatus.ready && runtime.ready,
     modelReady: modelStatus.ready,
     runtimeReady: runtime.ready,
+    runtimeMode: runtime.mode,
+    runtimeMessage: runtime.message,
     modelFileName: stored.modelFileName,
     modelSizeBytes: modelStatus.sizeBytes,
     installedAt: stored.installedAt ?? null,
@@ -216,7 +220,7 @@ export async function installLocalLlmExtension(
     throwIfCancelled();
     if (!runtime.ready) {
       const message =
-        runtime.error ??
+        runtime.message ??
         'Nelze načíst node-llama-cpp. Zkuste znovu spustit instalaci závislostí.';
       sendProgress({ phase: 'error', message });
       throw new Error(message);

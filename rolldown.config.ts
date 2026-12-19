@@ -196,6 +196,8 @@ export default defineConfig([
       'workers/heic': 'ts/workers/heicConverterWorker.node.ts',
       // Minutes: whisper in a killable utility process (see whisperWorkerProcess.main.ts)
       'workers/minutesWhisper': 'ts/minutes/whisperWorker.node.ts',
+      // Minutes: node-llama-cpp binding probe (see localLlmProbe.std.ts)
+      'workers/minutesLocalLlmProbe': 'ts/minutes/localLlmProbeWorker.node.ts',
     },
   },
 

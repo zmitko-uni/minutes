@@ -114,6 +114,7 @@
 | `ts/minutes/localLlmSettings.std.ts` | katalog GGUF modelů Gemma |
 | `ts/minutes/localLlmExtension.*` | stažení + inference lokálního LLM |
 | `ts/minutes/localLlmInference.main.ts` | node-llama-cpp chat session |
+| `ts/minutes/localLlmProbe.std.ts`, `localLlmProbeProcess.main.ts`, `localLlmProbeWorker.node.ts` | sonda node-llama-cpp v utility procesu (GPU → CPU → nedostupné), aby pád nativní knihovny neshodil main proces; worker `bundles/workers/minutesLocalLlmProbe.js` v `rolldown.config.ts` |
 | `ts/minutes/localLlmContextSize.std.ts`, `localLlmReasoning.std.ts`, `callSummaryCredentials.std.ts` | kontext/reasoning lokálního LLM a shrnutí bez cloudového API klíče |
 | `ts/minutes/components/MinutesLocalLlmPanel.dom.tsx` | panel instalace v Nastavení AI |
 | `ts/minutes/components/MinutesDraggableSurface.dom.tsx`, `draggableSurface.std.ts` | přesouvání Minutes dialogů myší i klávesnicí |

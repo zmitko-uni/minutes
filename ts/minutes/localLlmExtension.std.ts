@@ -30,6 +30,10 @@ export type LocalLlmExtensionPublic = Readonly<{
   activated: boolean;
   modelReady: boolean;
   runtimeReady: boolean;
+  /** `cpu` when the GPU binding could not be verified (or no GPU). */
+  runtimeMode?: 'gpu' | 'cpu';
+  /** Czech note about CPU fallback or why the runtime is unavailable. */
+  runtimeMessage?: string;
   modelFileName: string | null;
   modelSizeBytes: number | null;
   installedAt: number | null;

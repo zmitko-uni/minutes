@@ -211,8 +211,15 @@ export function MinutesLocalLlmPanel({
       <div className={tw('text-label-small flex flex-col gap-1')}>
         <span>
           Runtime:{' '}
-          <strong>{state.runtimeReady ? 'OK' : 'Chybí node-llama-cpp'}</strong>
+          <strong>
+            {state.runtimeReady
+              ? state.runtimeMode === 'cpu'
+                ? 'OK (CPU)'
+                : 'OK'
+              : 'Nedostupný'}
+          </strong>
         </span>
+        {state.runtimeMessage && <span>{state.runtimeMessage}</span>}
         <span>
           Aktivní model:{' '}
           <strong>
