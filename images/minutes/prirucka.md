@@ -410,6 +410,7 @@ V tabu **Přepisy** je u nahrávky v seznamu jen krátké **Přepis selhal** / *
 - Otevřete **Nastavení AI** → **Otestovat summarizaci** (tlačítko je v sekci *Aktivní poskytovatel pro sumarizaci*)
 - U cloudu: zkontrolujte API klíč, kredit u poskytovatele a internet
 - U Gemini: pokud model hlásí deprecaci, klikněte **Obnovit seznam modelů** a zvolte novější Flash (např. `gemini-3.5-flash-lite`)
+- U Gemini: hláška **Gemini odpověď byla useknuta limitem výstupních tokenů** znamená, že model nestihl dopsat odpověď. Shrnutí se v takovém případě neodešle useknuté; zkuste ho vygenerovat znovu, nebo zvolte jiný model
 - U lokálního Gemma: stáhněte a aktivujte model (**Stáhnout a aktivovat**)
 - Ujistěte se, že je zapnuté **Povolit AI shrnutí**
 
@@ -519,4 +520,4 @@ Minutes je fork Signal Desktop (AGPL-3.0-only).
 
 **Skupina:** [Připojit se do skupiny](https://signal.group/#CjQKIBP9zkSQgKhZKU8a8CmyyetVnaN2JVJtiFXWLtNOF_WlEhDj2Yr4HQMlB-P5tAEy2sQn) — veřejná Signal skupina pro uživatele Minutes
 
-*Poslední aktualizace příručky: 2026-11-26*
+*Poslední aktualizace příručky: 2026-12-19*

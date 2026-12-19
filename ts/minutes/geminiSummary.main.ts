@@ -3,13 +3,17 @@
 
 import { createLogger } from '../logging/log.std.ts';
 import { getAiProviderDefinition } from './aiSettings.std.ts';
+import {
+  GeminiTruncatedResponseError,
+  getGeminiMaxOutputTokens,
+  requireCompleteGeminiText,
+  type GeminiCandidate,
+} from './geminiResponse.std.ts';
 
 const log = createLogger('minutes/gemini');
 
 type GeminiGenerateResponse = {
-  candidates?: ReadonlyArray<{
-    content?: { parts?: ReadonlyArray<{ text?: string }> };
-  }>;
+  candidates?: ReadonlyArray<GeminiCandidate>;
   error?: { message?: string };
 };
 
@@ -144,7 +148,7 @@ async function callGemini(options: {
       ],
       generationConfig: {
         temperature: options.temperature ?? 0.2,
-        maxOutputTokens: options.maxOutputTokens,
+        maxOutputTokens: getGeminiMaxOutputTokens(options.maxOutputTokens),
       },
     }),
   });
@@ -157,12 +161,16 @@ async function callGemini(options: {
     throw new Error(message);
   }
 
-  const content = body.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
-  if (!content) {
-    throw new Error('Gemini returned an empty summary');
+  try {
+    return requireCompleteGeminiText(body.candidates?.[0]);
+  } catch (error) {
+    if (error instanceof GeminiTruncatedResponseError) {
+      log.warn(
+        `callGemini: ${options.model} hit MAX_TOKENS (maxOutputTokens=${options.maxOutputTokens})`
+      );
+    }
+    throw error;
   }
-
-  return content;
 }
 
 export async function generateGeminiSummary(options: {

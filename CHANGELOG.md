@@ -18,6 +18,7 @@ GitHub Actions pak automaticky sestaví instalátor a vytvoří Release s patch 
 
 ### Fixed
 - **MCP / automatizace**: zpráva s přílohou odeslaná přes `send_message` se teď opravdu odešle a už nezablokuje odesílání dalších zpráv v konverzaci. Pokud přílohu nejde připravit, nástroj vrátí chybu a nic se do fronty nezařadí (#84).
+- **AI shrnutí chatu (Google Gemini)**: shrnutí už se neusekne uprostřed textu. Novější modely Gemini (např. `gemini-3.5-flash-lite`) mají dost místa na přemýšlení i na celou odpověď; když model odpověď přesto nedopíše, Minutes ohlásí chybu místo odeslání useknutého textu (#85).
 
 ## [8.36.0-m1.6.5] - 2026-11-27
 
