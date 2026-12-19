@@ -7,6 +7,18 @@
 // utility process can be killed.
 
 import type { WhisperDecodeParams } from './whisperTranscribeSettings.std.ts';
+import type { WhisperRawGpuDevice } from './whisperGpuProbe.std.ts';
+
+/** GPU enumeration can segfault on broken drivers, so it runs here too. */
+export type WhisperWorkerProbeRequest = Readonly<{ type: 'probe-gpu' }>;
+
+export type WhisperWorkerProbeMessage =
+  | Readonly<{
+      type: 'gpu-devices';
+      devices: ReadonlyArray<WhisperRawGpuDevice>;
+    }>
+  | Readonly<{ type: 'gpu-unsupported' }>
+  | Readonly<{ type: 'error'; message: string }>;
 
 export type WhisperWorkerRequest = Readonly<{
   type: 'transcribe';
@@ -47,8 +59,24 @@ function loadWhisperCppNode(): WhisperCppNodeModule {
     : mod;
 }
 
-function post(message: WhisperWorkerMessage): void {
+function post(message: WhisperWorkerMessage | WhisperWorkerProbeMessage): void {
   process.parentPort.postMessage(message);
+}
+
+function probeGpuDevices(): void {
+  const mod = loadWhisperCppNode();
+  if (typeof mod.getGpuDevices !== 'function') {
+    post({ type: 'gpu-unsupported' });
+    return;
+  }
+  const devices = mod.getGpuDevices().map(device => ({
+    index: device.index,
+    name: device.name,
+    description: device.description,
+    type: device.type,
+    memory_total: device.memory_total,
+  }));
+  post({ type: 'gpu-devices', devices });
 }
 
 async function transcribe(request: WhisperWorkerRequest): Promise<void> {
@@ -101,7 +129,20 @@ async function transcribe(request: WhisperWorkerRequest): Promise<void> {
 }
 
 process.parentPort.on('message', event => {
-  const request = event.data as WhisperWorkerRequest;
+  const request = event.data as
+    | WhisperWorkerRequest
+    | WhisperWorkerProbeRequest;
+  if (request?.type === 'probe-gpu') {
+    try {
+      probeGpuDevices();
+    } catch (error) {
+      post({
+        type: 'error',
+        message: error instanceof Error ? error.message : 'GPU sonda selhala.',
+      });
+    }
+    return;
+  }
   if (request?.type !== 'transcribe') {
     return;
   }

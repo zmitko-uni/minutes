@@ -46,6 +46,11 @@ export type WhisperGpuAccelerationPublic = Readonly<{
   selectedGpuDescription: string | null;
   devices: ReadonlyArray<WhisperGpuDevicePublic>;
   statusLabel: string;
+  /**
+   * GPU enumeration crashed or timed out (e.g. a broken GPU driver).
+   * Transcription then runs on CPU so the whisper worker does not crash too.
+   */
+  gpuProbeFailed?: boolean;
 }>;
 
 export type CallSummaryExtensionPublic = Readonly<{

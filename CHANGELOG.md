@@ -17,6 +17,7 @@ GitHub Actions pak automaticky sestaví instalátor a vytvoří Release s patch 
 - **AI shrnutí přes předplatné Claude**: v Nastavení AI je nový poskytovatel **Claude (předplatné, Claude Code CLI)**. Místo API klíče použije přihlášený Claude Code a vaše předplatné Claude Pro/Max. Claude Code běží bez přístupu k souborům, příkazům i MCP, takže podstrčené pokyny v chatu nemají jak škodit (#79).
 
 ### Fixed
+- **Start aplikace**: Minutes už nepadá hned po spuštění na počítačích s vadným ovladačem grafické karty. Zjišťování GPU pro přepis běží v odděleném procesu; když selže, aplikace normálně nastartuje, v Nastavení Přepisů je stav „stav GPU nelze ověřit“ a přepis poběží na CPU.
 - **MCP / automatizace**: zpráva s přílohou odeslaná přes `send_message` se teď opravdu odešle a už nezablokuje odesílání dalších zpráv v konverzaci. Pokud přílohu nejde připravit, nástroj vrátí chybu a nic se do fronty nezařadí (#84).
 - **AI shrnutí chatu (Google Gemini)**: shrnutí už se neusekne uprostřed textu. Novější modely Gemini (např. `gemini-3.5-flash-lite`) mají dost místa na přemýšlení i na celou odpověď; když model odpověď přesto nedopíše, Minutes ohlásí chybu místo odeslání useknutého textu (#85).
 

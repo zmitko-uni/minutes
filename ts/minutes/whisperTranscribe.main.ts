@@ -9,10 +9,11 @@ import { app } from 'electron';
 
 import { createLogger } from '../logging/log.std.ts';
 import { MODELS_DIR_NAME } from './constants.std.ts';
-import type {
-  WhisperGpuAccelerationPublic,
-  WhisperGpuDevicePublic,
-} from './callSummaryExtension.std.ts';
+import type { WhisperGpuAccelerationPublic } from './callSummaryExtension.std.ts';
+import {
+  buildWhisperGpuAcceleration,
+  createWhisperGpuProbeCache,
+} from './whisperGpuProbe.std.ts';
 import { normalizePcmForWhisper } from './whisperAudioPrep.std.ts';
 import {
   DEFAULT_WHISPER_LANGUAGE,
@@ -25,7 +26,10 @@ import {
   type WhisperDecodeParams,
 } from './whisperTranscribeSettings.std.ts';
 import { throwIfTranscriptionCancelled } from './transcriptionCancel.main.ts';
-import { runWhisperTranscribeInProcess } from './whisperWorkerProcess.main.ts';
+import {
+  probeWhisperGpuDevicesInProcess,
+  runWhisperTranscribeInProcess,
+} from './whisperWorkerProcess.main.ts';
 import { runWhisperCliTranscribe } from './whisperCliProcess.main.ts';
 
 const log = createLogger('minutes/whisper');
@@ -122,120 +126,34 @@ export async function checkWhisperRuntime(): Promise<WhisperRuntimeStatus> {
   }
 }
 
-function formatGpuMemoryGb(bytes: number): string | null {
-  if (!Number.isFinite(bytes) || bytes <= 0) {
-    return null;
+// Never call whisper-cpp-node's getGpuDevices() in the main process: a broken
+// GPU driver segfaults inside it and takes the whole app down at start. The
+// probe runs once per app run in a utility process (whisperWorker.node.ts).
+const getWhisperGpuProbeOutcome = createWhisperGpuProbeCache(
+  probeWhisperGpuDevicesInProcess,
+  reason => {
+    log.warn(
+      `whisper GPU probe failed, transcription falls back to CPU: ${reason}`
+    );
   }
-  return `${(bytes / 1e9).toFixed(1)} GB`;
-}
+);
 
-function toGpuDevicePublic(device: {
-  index: number;
-  name?: string;
-  description?: string;
-  type?: string;
-  memory_total?: number;
-}): WhisperGpuDevicePublic {
-  const description =
-    device.description?.trim() || device.name?.trim() || 'Grafická karta';
-  const type =
-    device.type === 'gpu' || device.type === 'igpu' ? device.type : 'unknown';
-  const memoryTotalBytes =
-    typeof device.memory_total === 'number' &&
-    Number.isFinite(device.memory_total)
-      ? device.memory_total
-      : 0;
-  const typeLabel =
-    type === 'igpu' ? 'iGPU' : type === 'gpu' ? 'GPU' : 'adapter';
-  const memoryLabel = formatGpuMemoryGb(memoryTotalBytes);
-  const label = memoryLabel
-    ? `${description} (${typeLabel}, ${memoryLabel})`
-    : `${description} (${typeLabel})`;
-
-  return {
-    index: device.index,
-    name: device.name?.trim() || `GPU${device.index}`,
-    description,
-    type,
-    memoryTotalBytes,
-    label,
-  };
-}
-
-function emptyGpuAcceleration(
-  useGpuRequested: boolean,
-  statusLabel: string,
-  selectedGpuDeviceIndex = 0
-): WhisperGpuAccelerationPublic {
-  return {
-    useGpuRequested,
-    gpuDeviceCount: 0,
-    primaryGpuDescription: null,
-    selectedGpuDeviceIndex,
-    selectedGpuDescription: null,
-    devices: [],
-    statusLabel,
-  };
-}
-
-export function getWhisperGpuAccelerationPublic(
+export async function getWhisperGpuAccelerationPublic(
   useGpuRequested: boolean,
   selectedGpuDeviceIndex = 0
-): WhisperGpuAccelerationPublic {
-  const requestedIndex = Math.max(0, Math.round(selectedGpuDeviceIndex));
-
+): Promise<WhisperGpuAccelerationPublic> {
   if (!useGpuRequested) {
-    return emptyGpuAcceleration(
+    return buildWhisperGpuAcceleration(
       false,
-      'CPU (GPU vypnuto v nastavení)',
-      requestedIndex
+      selectedGpuDeviceIndex,
+      undefined
     );
   }
-
-  try {
-    const mod = loadWhisperCppNode();
-    if (typeof mod.getGpuDevices !== 'function') {
-      return emptyGpuAcceleration(
-        true,
-        'GPU (stav nelze ověřit)',
-        requestedIndex
-      );
-    }
-
-    const devices = mod.getGpuDevices().map(toGpuDevicePublic);
-    if (devices.length === 0) {
-      return emptyGpuAcceleration(
-        true,
-        'CPU (GPU nenalezena — zkontrolujte ovladač)',
-        requestedIndex
-      );
-    }
-
-    const selected =
-      devices.find(device => device.index === requestedIndex) ?? devices[0]!;
-    const primary = devices[0]!;
-    const statusLabel =
-      devices.length > 1
-        ? `GPU — ${selected.description} (${devices.indexOf(selected) + 1}/${devices.length})`
-        : `GPU — ${selected.description}`;
-
-    return {
-      useGpuRequested: true,
-      gpuDeviceCount: devices.length,
-      primaryGpuDescription: primary.description,
-      selectedGpuDeviceIndex: selected.index,
-      selectedGpuDescription: selected.description,
-      devices,
-      statusLabel,
-    };
-  } catch (error) {
-    log.warn('getGpuDevices failed', error);
-    return emptyGpuAcceleration(
-      true,
-      'GPU (stav nelze ověřit)',
-      requestedIndex
-    );
-  }
+  return buildWhisperGpuAcceleration(
+    true,
+    selectedGpuDeviceIndex,
+    await getWhisperGpuProbeOutcome()
+  );
 }
 
 export function getVadModelPath(): string {

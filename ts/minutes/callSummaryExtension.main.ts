@@ -18,8 +18,10 @@ import {
   WHISPER_MODEL_CATALOG,
   type CallSummaryExtensionProgress,
   type CallSummaryExtensionPublic,
+  type WhisperGpuAccelerationPublic,
   type WhisperModelPublic,
 } from './callSummaryExtension.std.ts';
+import { shouldUseGpuForTranscription } from './whisperGpuProbe.std.ts';
 import {
   DEFAULT_WHISPER_MODEL,
   getWhisperModelLabel,
@@ -192,7 +194,8 @@ async function getWhisperBackendPublic(
 function buildWhisperRuntimeOptions(
   settings: WhisperTranscribeSettingsPublic,
   pcmDurationMs: number,
-  whisperBackend: WhisperBackendPublic
+  whisperBackend: WhisperBackendPublic,
+  gpuAcceleration: WhisperGpuAccelerationPublic
 ): WhisperTranscribeRuntimeOptions {
   return {
     backend:
@@ -200,7 +203,8 @@ function buildWhisperRuntimeOptions(
         ? { kind: 'cli', executable: whisperBackend.cli.executable }
         : { kind: 'node' },
     threadCount: settings.threadCount,
-    useGpu: settings.useGpu,
+    // A crashed GPU probe means a broken driver: decode on CPU instead.
+    useGpu: shouldUseGpuForTranscription(settings.useGpu, gpuAcceleration),
     gpuDeviceIndex: settings.gpuDeviceIndex,
     decodeProfiles: resolveWhisperDecodeProfiles({
       decodeMode: settings.decodeMode,
@@ -279,7 +283,7 @@ export async function getCallSummaryExtensionPublic(): Promise<CallSummaryExtens
           transcribeSettings.useGpu,
           transcribeSettings.gpuDeviceIndex
         )
-      : getWhisperGpuAccelerationPublic(
+      : await getWhisperGpuAccelerationPublic(
           transcribeSettings.useGpu,
           transcribeSettings.gpuDeviceIndex
         );
@@ -705,7 +709,8 @@ export async function transcribeCallRecording(options: {
     const whisperRuntime = buildWhisperRuntimeOptions(
       transcribeSettings,
       pcmDurationMs,
-      extension.whisperBackend
+      extension.whisperBackend,
+      extension.gpuAcceleration
     );
     const speakerActivityCoversRecording =
       activityLog != null &&

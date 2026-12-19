@@ -455,6 +455,14 @@ Hláška **Runtime: Chybí node-llama-cpp** a text `Cannot find package …/slee
 - **Nastavení Přepisů (Minutes)** → **Výkon přepisu** → **Grafická karta pro akceleraci** — vyberte diskrétní GPU
 - Ověřte indikátor **Akcelerace přepisu** (mělo by ukazovat zvolenou kartu)
 
+### Akcelerace přepisu ukazuje „stav GPU nelze ověřit — přepis poběží na CPU“
+
+Minutes při prvním zobrazení stavu zkusí v odděleném procesu zjistit grafické karty. Pokud ovladač grafiky při tom spadne nebo neodpoví do 10 sekund, Minutes normálně běží dál a přepis do restartu aplikace použije procesor (CPU).
+
+- Aktualizujte ovladač grafické karty přímo od výrobce (NVIDIA, AMD, Intel), ne jen přes Windows Update
+- Po aktualizaci Minutes restartujte. Když karta projde kontrolou, přepis zase poběží na GPU
+- Případně vypněte GPU v **Nastavení Přepisů (Minutes)** → **Výkon přepisu**
+
 ### Chyba „available-locales.json not found“ při startu
 
 - Jde o vadný instalátor — nainstalujte novější verzi z GitHub Releases (nebo přejděte zpět na předchozí funkční verzi)
