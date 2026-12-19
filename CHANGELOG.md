@@ -14,6 +14,11 @@ GitHub Actions pak automaticky sestaví instalátor a vytvoří Release s patch 
 ## [Unreleased]
 
 ### Added
+- (doplňte před příštím release)
+
+## [8.36.0-m1.6.5-beta.1] - 2026-12-19
+
+### Added
 - **AI shrnutí přes předplatné Claude**: v Nastavení AI je nový poskytovatel **Claude (předplatné, Claude Code CLI)**. Místo API klíče použije přihlášený Claude Code a vaše předplatné Claude Pro/Max. Claude Code běží bez přístupu k souborům, příkazům i MCP, takže podstrčené pokyny v chatu nemají jak škodit (#79).
 
 ### Fixed
