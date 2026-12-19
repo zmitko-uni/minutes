@@ -9,8 +9,7 @@ import * as Errors from '../types/errors.std.ts';
 import { trimAiOpinionResponse } from './aiOpinionPrompts.std.ts';
 import {
   AI_DISABLED_MESSAGE_CS,
-  AI_LOCAL_MODEL_NOT_READY_MESSAGE_CS,
-  AI_MISSING_API_KEY_MESSAGE_CS,
+  getAiProviderNotReadyMessage,
   formatAiFeatureError,
 } from './aiUserMessages.std.ts';
 import {
@@ -18,6 +17,7 @@ import {
   getAiSettings,
 } from './aiSettingsService.preload.ts';
 import { formatMenuActionLabel } from './branding.std.ts';
+import { isKeylessAiProvider } from './aiSettings.std.ts';
 import { summaryUi } from './summaryUiEvents.std.ts';
 
 const log = createLogger('minutes/askAiOpinion');
@@ -92,18 +92,13 @@ export async function askAiOpinionFromMessage(
   }
 
   if (!settings.hasApiKey) {
-    summaryUi.showError(
-      settings.provider === 'local'
-        ? AI_LOCAL_MODEL_NOT_READY_MESSAGE_CS
-        : AI_MISSING_API_KEY_MESSAGE_CS
-    );
+    summaryUi.showError(getAiProviderNotReadyMessage(settings.provider));
     return;
   }
 
-  const timeoutMs =
-    settings.provider === 'local'
-      ? AI_OPINION_LOCAL_TIMEOUT_MS
-      : AI_OPINION_TIMEOUT_MS;
+  const timeoutMs = isKeylessAiProvider(settings.provider)
+    ? AI_OPINION_LOCAL_TIMEOUT_MS
+    : AI_OPINION_TIMEOUT_MS;
 
   try {
     const rawOpinion = await Promise.race([

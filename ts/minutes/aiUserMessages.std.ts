@@ -11,6 +11,19 @@ export const AI_LOCAL_MODEL_NOT_READY_MESSAGE_CS = `Lokální model není staže
 
 export const AI_LOCAL_MODEL_SAVE_BLOCKED_MESSAGE_CS = `Nejdřív stáhněte a aktivujte lokální model tlačítkem „Stáhnout a aktivovat" níže.`;
 
+export const AI_CLAUDE_CLI_NOT_FOUND_MESSAGE_CS = `Claude Code není nainstalovaný nebo ho ${APP_DISPLAY_NAME} nenašel. Nainstalujte ho, přihlaste se příkazem „claude" v terminálu a zkuste to znovu.`;
+
+/** Hláška pro uživatele, když zvolený poskytovatel není připravený. */
+export function getAiProviderNotReadyMessage(provider: string): string {
+  if (provider === 'local') {
+    return AI_LOCAL_MODEL_NOT_READY_MESSAGE_CS;
+  }
+  if (provider === 'claude-cli') {
+    return AI_CLAUDE_CLI_NOT_FOUND_MESSAGE_CS;
+  }
+  return AI_MISSING_API_KEY_MESSAGE_CS;
+}
+
 /** @deprecated stará hláška z IPC — mapujeme na lidskou verzi v UI */
 export const AI_LEGACY_NOT_READY_MESSAGE_CS =
   'AI sumarizace je vypnutá nebo chybí API klíč / lokální model';
@@ -39,7 +52,8 @@ export function formatAiFeatureError(
     message === AI_DISABLED_MESSAGE_CS ||
     message === AI_MISSING_API_KEY_MESSAGE_CS ||
     message === AI_LOCAL_MODEL_NOT_READY_MESSAGE_CS ||
-    message === AI_LOCAL_MODEL_SAVE_BLOCKED_MESSAGE_CS
+    message === AI_LOCAL_MODEL_SAVE_BLOCKED_MESSAGE_CS ||
+    message === AI_CLAUDE_CLI_NOT_FOUND_MESSAGE_CS
   ) {
     return message;
   }

@@ -22,15 +22,19 @@ import {
   DEFAULT_AI_SETTINGS,
   clampCustomSummaryInstructions,
   getAiProviderDefinition,
+  isKeylessAiProvider,
+  normalizeAiProvider,
   normalizeAiSummaryStyle,
 } from './aiSettings.std.ts';
 import {
+  AI_CLAUDE_CLI_NOT_FOUND_MESSAGE_CS,
   AI_DISABLED_MESSAGE_CS,
-  AI_LOCAL_MODEL_NOT_READY_MESSAGE_CS,
   AI_LOCAL_MODEL_SAVE_BLOCKED_MESSAGE_CS,
   AI_MISSING_API_KEY_MESSAGE_CS,
+  getAiProviderNotReadyMessage,
 } from './aiUserMessages.std.ts';
 import { isLocalLlmExtensionActive } from './localLlmExtension.main.ts';
+import { resolveClaudeCliExecutable } from './claudeCliSummary.main.ts';
 
 const log = createLogger('minutes/aiSettings');
 
@@ -105,16 +109,21 @@ function decryptApiKey(encrypted: string): string {
 }
 
 function normalizeProvider(value: unknown): AiProvider {
-  if (
-    value === 'google' ||
-    value === 'anthropic' ||
-    value === 'perplexity' ||
-    value === 'openai' ||
-    value === 'local'
-  ) {
-    return value;
+  return normalizeAiProvider(value, DEFAULT_AI_SETTINGS.provider);
+}
+
+/** Připravenost poskytovatelů bez API klíče (lokální model, Claude Code CLI). */
+async function isKeylessProviderReady(
+  provider: AiProvider,
+  model: string
+): Promise<boolean> {
+  if (provider === 'local') {
+    return isLocalLlmExtensionActive(model);
   }
-  return DEFAULT_AI_SETTINGS.provider;
+  if (provider === 'claude-cli') {
+    return (await resolveClaudeCliExecutable()) != null;
+  }
+  return true;
 }
 
 function migrateStoredKeys(
@@ -194,8 +203,8 @@ async function toPublicSettings(
   const activeKeyStatus = keyStatusByProvider[provider];
 
   let hasApiKey = activeKeyStatus?.hasApiKey ?? false;
-  if (provider === 'local') {
-    hasApiKey = await isLocalLlmExtensionActive(model);
+  if (isKeylessAiProvider(provider)) {
+    hasApiKey = await isKeylessProviderReady(provider, model);
   }
 
   return {
@@ -341,6 +350,11 @@ export async function saveAiSettings(
       throw new Error(AI_LOCAL_MODEL_SAVE_BLOCKED_MESSAGE_CS);
     }
   }
+  if (input.aiEnabled && provider === 'claude-cli') {
+    if ((await resolveClaudeCliExecutable()) == null) {
+      throw new Error(AI_CLAUDE_CLI_NOT_FOUND_MESSAGE_CS);
+    }
+  }
 
   const keys = migrateStoredKeys(stored);
   applyApiKeyUpdates(keys, input.apiKeys, input.apiKey, provider);
@@ -383,9 +397,9 @@ export async function isAiSummaryEnabled(): Promise<boolean> {
     return false;
   }
   const provider = normalizeProvider(stored.provider);
-  if (provider === 'local') {
+  if (isKeylessAiProvider(provider)) {
     const model = resolveModelForProvider(stored, provider);
-    return isLocalLlmExtensionActive(model);
+    return isKeylessProviderReady(provider, model);
   }
   if (getStoredKeyForProvider(stored, provider)) {
     return true;
@@ -401,10 +415,10 @@ export async function assertAiSummaryReady(): Promise<void> {
   }
 
   const provider = normalizeProvider(stored.provider);
-  if (provider === 'local') {
+  if (isKeylessAiProvider(provider)) {
     const model = resolveModelForProvider(stored, provider);
-    if (!(await isLocalLlmExtensionActive(model))) {
-      throw new Error(AI_LOCAL_MODEL_NOT_READY_MESSAGE_CS);
+    if (!(await isKeylessProviderReady(provider, model))) {
+      throw new Error(getAiProviderNotReadyMessage(provider));
     }
     return;
   }
@@ -424,9 +438,9 @@ export async function isTranscriptCorrectionEnabled(): Promise<boolean> {
     return false;
   }
   const provider = normalizeProvider(stored.provider);
-  if (provider === 'local') {
+  if (isKeylessAiProvider(provider)) {
     const model = resolveModelForProvider(stored, provider);
-    return isLocalLlmExtensionActive(model);
+    return isKeylessProviderReady(provider, model);
   }
   return Boolean(await readPipelineApiKeyFallback());
 }

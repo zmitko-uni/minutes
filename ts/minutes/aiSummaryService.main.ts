@@ -17,6 +17,10 @@ import {
   testGeminiConnection,
 } from './geminiSummary.main.ts';
 import {
+  generateClaudeCliText,
+  testClaudeCliConnection,
+} from './claudeCliSummary.main.ts';
+import {
   generateLocalLlmSummary,
   testLocalLlmConnection,
 } from './localLlmExtension.main.ts';
@@ -175,6 +179,12 @@ export async function generateAiTextForProvider(options: {
         maxTokens,
         temperature,
       });
+    case 'claude-cli':
+      return generateClaudeCliText({
+        model: options.model,
+        systemPrompt: options.systemPrompt,
+        userPrompt: options.userPrompt,
+      });
     case 'local':
       return generateLocalLlmSummary({
         modelFileName: options.model,
@@ -210,6 +220,8 @@ export async function testAiConnectionForProvider(options: {
       return testPerplexityConnection(options);
     case 'local':
       return testLocalLlmConnection({ modelFileName: options.model });
+    case 'claude-cli':
+      return testClaudeCliConnection({ model: options.model });
     case 'openai':
     default:
       return testOpenAiConnection(options);

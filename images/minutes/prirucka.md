@@ -89,7 +89,20 @@ Klíče u ostatních poskytovatelů zůstávají uložené. Chcete-li později p
 | Anthropic (Claude) | [console.anthropic.com](https://console.anthropic.com/settings/keys) | `claude-haiku-4-5` |
 | Perplexity | [perplexity.ai → API](https://www.perplexity.ai/settings/api) | `sonar` |
 
-> **Poznámka:** Předplatné ChatGPT Plus, Claude Pro nebo Cursor **není** totéž co API klíč. Minutes potřebuje pay-as-you-go API účet u poskytovatele.
+> **Poznámka:** Předplatné ChatGPT Plus, Claude Pro nebo Cursor **není** totéž co API klíč. U cloud poskytovatelů výše potřebuje Minutes pay-as-you-go API účet. Předplatné Claude Pro/Max jde využít přes **Claude Code CLI** (viz níže).
+
+### Claude přes předplatné (Claude Code CLI) — bez API klíče
+
+Máte-li předplatné **Claude Pro / Max**, může Minutes shrnovat přes nainstalovaný **Claude Code**.
+
+1. Nainstalujte Claude Code **nativním instalátorem** z [claude.com/product/claude-code](https://claude.com/product/claude-code). Minutes ho hledá ve standardních umístěních (Windows `%USERPROFILE%\.local\bin\claude.exe`, macOS `~/.local/bin/claude` nebo Homebrew) a v `PATH`. Instalace přes npm (`claude.cmd`) na Windows podporovaná není.
+2. Jednou v terminálu spusťte `claude` a přihlaste se účtem s předplatným.
+3. V **Nastavení AI** zvolte poskytovatele **Claude (předplatné, Claude Code CLI)** a model `haiku`, `sonnet` (výchozí) nebo `opus`.
+4. **Otestovat summarizaci** → **Uložit**
+
+**Bezpečnost:** zprávy v chatu píšou i jiní lidé, takže mohou obsahovat pokyny podstrčené AI. Minutes proto spouští Claude Code **bez jakýchkoli nástrojů** (žádné čtení souborů, příkazy ani MCP servery), v prázdné dočasné složce a bez ukládání relace. Přepis dostane jen jako text a vrací jen text shrnutí. Proměnné `ANTHROPIC_API_KEY` apod. se Claude Code nepředávají, aby se vždy čerpalo předplatné.
+
+Shrnutí čerpá limity vašeho předplatného. Odpověď trvá o pár sekund déle než přes API, protože se pokaždé spouští Claude Code.
 
 ### Lokální LLM (Gemma) — bez API klíče
 
@@ -412,6 +425,7 @@ V tabu **Přepisy** je u nahrávky v seznamu jen krátké **Přepis selhal** / *
 - U Gemini: pokud model hlásí deprecaci, klikněte **Obnovit seznam modelů** a zvolte novější Flash (např. `gemini-3.5-flash-lite`)
 - U Gemini: hláška **Gemini odpověď byla useknuta limitem výstupních tokenů** znamená, že model nestihl dopsat odpověď. Shrnutí se v takovém případě neodešle useknuté; zkuste ho vygenerovat znovu, nebo zvolte jiný model
 - U lokálního Gemma: stáhněte a aktivujte model (**Stáhnout a aktivovat**)
+- U Claude Code CLI: hláška, že Claude Code není nainstalovaný, znamená, že Minutes nenašel `claude.exe` (Windows) / `claude` (macOS) — použijte nativní instalátor. Při hlášce „není přihlášený“ spusťte v terminálu `claude` a přihlaste se. Při vyčerpaném limitu počkejte na obnovení limitu předplatného
 - Ujistěte se, že je zapnuté **Povolit AI shrnutí**
 
 ### Shrnutí je v angličtině místo češtiny

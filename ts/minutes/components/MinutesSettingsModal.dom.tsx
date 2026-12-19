@@ -17,6 +17,7 @@ import {
   AI_OUTPUT_LANGUAGE_OPTIONS,
   DEFAULT_AI_SETTINGS,
   getAiProviderDefinition,
+  isKeylessAiProvider,
   normalizeAiOutputLanguage,
   normalizeAiSummaryStyle,
   type AiProvider,
@@ -97,6 +98,9 @@ function providerOptionSuffix(
   if (def.id === 'local') {
     return getLocalLlmExtensionState().activated ? ' ✓' : '';
   }
+  if (def.id === 'claude-cli') {
+    return loaded.provider === 'claude-cli' && loaded.hasApiKey ? ' ✓' : '';
+  }
   return loaded.keyStatusByProvider[def.id]?.hasApiKey ? ' ✓' : '';
 }
 
@@ -137,7 +141,7 @@ function ProviderApiKeyField({
         autoComplete="off"
         className={tw(
           MINUTES_FORM_CONTROL_CLASS,
-          'w-full focus:border-tertiary not-forced-colors:outline-none'
+          'w-full not-forced-colors:outline-none focus:border-tertiary'
         )}
         placeholder={placeholder}
         value={draft}
@@ -237,9 +241,14 @@ export function MinutesSettingsModal({
         preferSavedModel = true,
         loadedSettings,
       } = options;
-      if (nextProvider === 'local') {
+      if (isKeylessAiProvider(nextProvider)) {
         const models = getAiProviderDefinition(nextProvider).models;
         setAvailableModels(models);
+        if (nextProvider !== 'local') {
+          setModel(
+            resolveModelForProvider(loadedSettings, nextProvider, models)
+          );
+        }
         return models;
       }
 
@@ -464,7 +473,7 @@ export function MinutesSettingsModal({
             <p className={tw('text-label-medium mb-4 opacity-90')}>
               Nastavte, jak Minutes vytváří AI shrnutí chatů a hovorů. Cloud
               poskytovatelé vyžadují API klíč; lokální Gemma běží jen na vašem
-              počítači.
+              počítači; Claude Code CLI použije vaše předplatné Claude.
             </p>
           </AxoDialog.Description>
 
@@ -637,37 +646,51 @@ export function MinutesSettingsModal({
                     </span>
                   </label>
 
-                  <ProviderApiKeyField
-                    def={providerDef}
-                    loaded={loaded}
-                    draft={providerDraft}
-                    markedForRemoval={providerMarkedForRemoval}
-                    onDraftChange={value => {
-                      setApiKeyDrafts(prev => ({ ...prev, [provider]: value }));
-                      if (value.length > 0) {
+                  {provider === 'claude-cli' ? (
+                    <p className={tw('text-label-small opacity-70')}>
+                      Nainstalujte Claude Code (nativní instalátor z{' '}
+                      {providerDef.keyHelpLabel}) a jednou spusťte v terminálu
+                      příkaz <code>claude</code> pro přihlášení účtem s
+                      předplatným. Minutes pak Claude Code volá bez přístupu k
+                      souborům, příkazům i MCP; přepis chatu dostane jen jako
+                      text. Funkci ověříte tlačítkem Otestovat summarizaci.
+                    </p>
+                  ) : (
+                    <ProviderApiKeyField
+                      def={providerDef}
+                      loaded={loaded}
+                      draft={providerDraft}
+                      markedForRemoval={providerMarkedForRemoval}
+                      onDraftChange={value => {
+                        setApiKeyDrafts(prev => ({
+                          ...prev,
+                          [provider]: value,
+                        }));
+                        if (value.length > 0) {
+                          setRemoveKeyFlags(prev => ({
+                            ...prev,
+                            [provider]: false,
+                          }));
+                        }
+                      }}
+                      onMarkRemove={() => {
+                        setRemoveKeyFlags(prev => ({
+                          ...prev,
+                          [provider]: true,
+                        }));
+                        setApiKeyDrafts(prev => ({
+                          ...prev,
+                          [provider]: '',
+                        }));
+                      }}
+                      onUnmarkRemove={() => {
                         setRemoveKeyFlags(prev => ({
                           ...prev,
                           [provider]: false,
                         }));
-                      }
-                    }}
-                    onMarkRemove={() => {
-                      setRemoveKeyFlags(prev => ({
-                        ...prev,
-                        [provider]: true,
-                      }));
-                      setApiKeyDrafts(prev => ({
-                        ...prev,
-                        [provider]: '',
-                      }));
-                    }}
-                    onUnmarkRemove={() => {
-                      setRemoveKeyFlags(prev => ({
-                        ...prev,
-                        [provider]: false,
-                      }));
-                    }}
-                  />
+                      }}
+                    />
+                  )}
                 </div>
               )}
 
@@ -688,7 +711,6 @@ export function MinutesSettingsModal({
               poskytovatele výše a doplňte klíč, pokud ho chcete používat
               později. Uložení probíhá šifrovaně přes safeStorage OS.
             </p>
-
           </div>
         </AxoDialog.Body>
         <AxoDialog.Footer>

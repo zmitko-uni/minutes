@@ -25,10 +25,11 @@ import {
   assertAiSummaryReady,
   saveAiSettings,
 } from '../ts/minutes/aiSettings.main.ts';
-import type {
-  AiSettingsSaveInput,
-  AiProvider,
-  AiSummaryStyle,
+import {
+  isKeylessAiProvider,
+  type AiSettingsSaveInput,
+  type AiProvider,
+  type AiSummaryStyle,
 } from '../ts/minutes/aiSettings.std.ts';
 import {
   addBookmark,
@@ -593,9 +594,9 @@ export async function initializeMinutesChannel(automationOptions?: {
       const settings = await getAiSettingsPublic();
       const provider = options.provider ?? settings.provider;
       const model = options.model ?? settings.model;
-      if (provider === 'local') {
+      if (isKeylessAiProvider(provider)) {
         const message = await testAiConnectionForProvider({
-          provider: 'local',
+          provider,
           apiKey: '',
           model,
         });
@@ -622,7 +623,7 @@ export async function initializeMinutesChannel(automationOptions?: {
       options: { provider: AiProvider; apiKey?: string }
     ): Promise<ReadonlyArray<string>> => {
       const provider = options.provider;
-      if (provider === 'local') {
+      if (isKeylessAiProvider(provider)) {
         return listAiModelsForProvider({ provider });
       }
       const apiKey =
@@ -644,11 +645,10 @@ export async function initializeMinutesChannel(automationOptions?: {
       await assertAiSummaryReady();
 
       const settings = await getAiSettingsPublic();
-      const apiKey =
-        settings.provider === 'local'
-          ? ''
-          : ((await getAiApiKey(settings.provider)) ?? undefined);
-      if (settings.provider !== 'local' && !apiKey) {
+      const apiKey = isKeylessAiProvider(settings.provider)
+        ? ''
+        : ((await getAiApiKey(settings.provider)) ?? undefined);
+      if (!isKeylessAiProvider(settings.provider) && !apiKey) {
         throw new Error('API klíč není nastaven');
       }
 
@@ -680,11 +680,10 @@ export async function initializeMinutesChannel(automationOptions?: {
       await assertAiSummaryReady();
 
       const settings = await getAiSettingsPublic();
-      const apiKey =
-        settings.provider === 'local'
-          ? ''
-          : ((await getAiApiKey(settings.provider)) ?? undefined);
-      if (settings.provider !== 'local' && !apiKey) {
+      const apiKey = isKeylessAiProvider(settings.provider)
+        ? ''
+        : ((await getAiApiKey(settings.provider)) ?? undefined);
+      if (!isKeylessAiProvider(settings.provider) && !apiKey) {
         throw new Error('API klíč není nastaven');
       }
 
@@ -714,11 +713,10 @@ export async function initializeMinutesChannel(automationOptions?: {
       await assertAiSummaryReady();
 
       const settings = await getAiSettingsPublic();
-      const apiKey =
-        settings.provider === 'local'
-          ? ''
-          : ((await getAiApiKey(settings.provider)) ?? undefined);
-      if (settings.provider !== 'local' && !apiKey) {
+      const apiKey = isKeylessAiProvider(settings.provider)
+        ? ''
+        : ((await getAiApiKey(settings.provider)) ?? undefined);
+      if (!isKeylessAiProvider(settings.provider) && !apiKey) {
         throw new Error('API klíč není nastaven');
       }
 

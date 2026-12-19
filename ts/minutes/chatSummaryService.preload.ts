@@ -24,7 +24,10 @@ import {
   generateAiSummary,
   getAiSettings,
 } from './aiSettingsService.preload.ts';
-import { formatAiSummaryProgressMessage } from './aiSettings.std.ts';
+import {
+  formatAiSummaryProgressMessage,
+  isKeylessAiProvider,
+} from './aiSettings.std.ts';
 import { summaryUi } from './summaryUiEvents.std.ts';
 
 const log = createLogger('minutes/chatSummary');
@@ -117,10 +120,9 @@ async function maybeGenerateAiSummary(
     summaryUi.showWorking(
       formatAiSummaryProgressMessage(settings.provider, settings.model)
     );
-    const timeoutMs =
-      settings.provider === 'local'
-        ? AI_SUMMARY_LOCAL_TIMEOUT_MS
-        : AI_SUMMARY_TIMEOUT_MS;
+    const timeoutMs = isKeylessAiProvider(settings.provider)
+      ? AI_SUMMARY_LOCAL_TIMEOUT_MS
+      : AI_SUMMARY_TIMEOUT_MS;
     const aiSummary = await Promise.race([
       generateAiSummary({
         conversationTitle,

@@ -14,7 +14,7 @@ GitHub Actions pak automaticky sestaví instalátor a vytvoří Release s patch 
 ## [Unreleased]
 
 ### Added
-- (doplňte před příštím release)
+- **AI shrnutí přes předplatné Claude**: v Nastavení AI je nový poskytovatel **Claude (předplatné, Claude Code CLI)**. Místo API klíče použije přihlášený Claude Code a vaše předplatné Claude Pro/Max. Claude Code běží bez přístupu k souborům, příkazům i MCP, takže podstrčené pokyny v chatu nemají jak škodit (#79).
 
 ### Fixed
 - **MCP / automatizace**: zpráva s přílohou odeslaná přes `send_message` se teď opravdu odešle a už nezablokuje odesílání dalších zpráv v konverzaci. Pokud přílohu nejde připravit, nástroj vrátí chybu a nic se do fronty nezařadí (#84).

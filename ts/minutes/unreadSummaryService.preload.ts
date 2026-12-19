@@ -21,10 +21,12 @@ import {
 } from './aiSettingsService.preload.ts';
 import {
   AI_DISABLED_MESSAGE_CS,
-  AI_LOCAL_MODEL_NOT_READY_MESSAGE_CS,
-  AI_MISSING_API_KEY_MESSAGE_CS,
+  getAiProviderNotReadyMessage,
 } from './aiUserMessages.std.ts';
-import { formatAiSummaryProgressMessage } from './aiSettings.std.ts';
+import {
+  formatAiSummaryProgressMessage,
+  isKeylessAiProvider,
+} from './aiSettings.std.ts';
 import { sendSignalChatMessage } from './sendSignalChatMessage.preload.ts';
 import { summaryUi } from './summaryUiEvents.std.ts';
 
@@ -396,11 +398,7 @@ export async function summarizeUnreadConversations(): Promise<void> {
       return;
     }
     if (!settings.hasApiKey) {
-      summaryUi.showError(
-        settings.provider === 'local'
-          ? AI_LOCAL_MODEL_NOT_READY_MESSAGE_CS
-          : AI_MISSING_API_KEY_MESSAGE_CS
-      );
+      summaryUi.showError(getAiProviderNotReadyMessage(settings.provider));
       return;
     }
 
@@ -415,10 +413,9 @@ export async function summarizeUnreadConversations(): Promise<void> {
     let errorCount = 0;
     let totalUnreadMessages = 0;
 
-    const timeoutMs =
-      settings.provider === 'local'
-        ? AI_SUMMARY_LOCAL_TIMEOUT_MS
-        : AI_SUMMARY_TIMEOUT_MS;
+    const timeoutMs = isKeylessAiProvider(settings.provider)
+      ? AI_SUMMARY_LOCAL_TIMEOUT_MS
+      : AI_SUMMARY_TIMEOUT_MS;
 
     for (let index = 0; index < targets.length; index += 1) {
       const target = targets[index];

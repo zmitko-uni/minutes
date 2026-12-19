@@ -12,7 +12,8 @@ export type AiProvider =
   | 'google'
   | 'anthropic'
   | 'perplexity'
-  | 'local';
+  | 'local'
+  | 'claude-cli';
 
 export type AiProviderDefinition = Readonly<{
   id: AiProvider;
@@ -105,7 +106,34 @@ export const AI_PROVIDER_DEFINITIONS: ReadonlyArray<AiProviderDefinition> = [
       'Model běží lokálně na vašem počítači. Nejdřív stáhněte a aktivujte model níže.',
     requiresApiKey: false,
   },
+  {
+    id: 'claude-cli',
+    label: 'Claude (předplatné, Claude Code CLI)',
+    keyLabel: '',
+    keyPlaceholder: '',
+    keyHelpUrl: 'https://claude.com/product/claude-code',
+    keyHelpLabel: 'claude.com/product/claude-code',
+    models: ['haiku', 'sonnet', 'opus'],
+    defaultModel: 'sonnet',
+    billingNote:
+      'Použije vaše předplatné Claude (Pro/Max) přes nainstalovaný Claude Code. Spouští se bez přístupu k souborům a nástrojům. Nejdřív se přihlaste příkazem claude v terminálu.',
+    requiresApiKey: false,
+  },
 ];
+
+/** Poskytovatel nepoužívá API klíč (lokální model nebo předplatné přes CLI). */
+export function isKeylessAiProvider(provider: AiProvider): boolean {
+  return !getAiProviderDefinition(provider).requiresApiKey;
+}
+
+export function normalizeAiProvider(
+  value: unknown,
+  fallback: AiProvider
+): AiProvider {
+  return AI_PROVIDER_DEFINITIONS.some(def => def.id === value)
+    ? (value as AiProvider)
+    : fallback;
+}
 
 const DEFAULT_AI_PROVIDER = AI_PROVIDER_DEFINITIONS[0]!;
 
