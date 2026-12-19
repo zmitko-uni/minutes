@@ -13,6 +13,11 @@ GitHub Actions pak automaticky sestaví instalátor a vytvoří Release s patch 
 
 ## [Unreleased]
 
+### Added
+- (doplňte před příštím release)
+
+## [8.39.3-m1.6.5-beta.2] - 2026-12-19
+
 ### Changed
 - **Signal Desktop 8.39.3**: Minutes stojí na nejnovější stabilní verzi Signalu (dříve 8.36.0), včetně všech oprav a novinek Signalu z verzí 8.37–8.39.
 - **Minutes RingRTC 2.77.0-minutes.1**: hovorová knihovna odpovídá Signalu 8.39 (WebRTC 8037h); nahrávání zvuku a sdílené obrazovky zůstává zachované.
