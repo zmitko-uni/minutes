@@ -26,7 +26,7 @@ function draft(
     fileName: `${path}.patch`,
     size: 10,
     ...extra,
-  } as AttachmentDraftType;
+  };
 }
 
 function makeDeps(
